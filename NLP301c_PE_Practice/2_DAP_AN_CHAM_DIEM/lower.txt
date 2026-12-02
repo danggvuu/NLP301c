@@ -1,0 +1,3 @@
+this is a sample text for nlp course.
+we are learning python at fpt university!
+natural language processing is fun.

@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lộ Trình Học & Luyện Thi NLP301c Từ A - Z (FPT University)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-light: #1e293b;
+        --success: #22c55e;
+        --success-light: #064e3b;
+        --warning: #f59e0b;
+        --warning-light: #451a03;
+        --danger: #ef4444;
+        --bg: #090d16;
+        --surface: #111827;
+        --border: #1f2937;
+        --text: #f3f4f6;
+        --text-muted: #9ca3af;
+        --code-bg: #030712;
+        --code-text: #e5e7eb;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+      accent-color: var(--primary);
+    }
+
+    /* Sticky Header with Progress Bar */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-title h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-title p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-widget {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--primary-light);
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-text {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .progress-bar-container {
+      width: 140px;
+      height: 8px;
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+    }
+    .btn-danger:hover {
+      background: #fef2f2;
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: white;
+      padding: 32px;
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      max-width: 800px;
+      margin-bottom: 20px;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-white {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge-primary {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge-success {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .badge-warning {
+      background: var(--warning-light);
+      color: var(--warning);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Quick Jump Nav */
+    .nav-pills {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 28px;
+      scrollbar-width: thin;
+    }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .section-card:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-stats {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Checklist Item */
+    .checkpoint-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .checkpoint-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .checkpoint-item:hover {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .checkpoint-item.completed {
+      background: var(--success-light);
+      border-color: var(--success);
+      opacity: 0.9;
+    }
+
+    .checkpoint-item.completed .checkpoint-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .custom-checkbox {
+      margin-top: 3px;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkpoint-body {
+      flex: 1;
+    }
+
+    .checkpoint-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .checkpoint-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .checkpoint-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    /* Code Blocks */
+    .code-block-container {
+      position: relative;
+      margin: 8px 0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      border-radius: 8px;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    /* Details / Tip Box */
+    .tip-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    .tip-box strong {
+      color: var(--primary);
+    }
+
+    .warning-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--warning-light);
+      border-left: 4px solid var(--warning);
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    .warning-box strong {
+      color: var(--warning);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="top-header">
+    <div class="header-content">
+      <div class="header-title">
+        <h1>🚀 NLP301c: Lộ Trình Ôn Luyện A - Z</h1>
+        <p>Hệ thống tự học, giải đề PE & trắc nghiệm FE có lưu tiến độ</p>
+      </div>
+      <div class="header-actions">
+        <div class="progress-widget">
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+          <span class="progress-text" id="progressText">0/0 (0%)</span>
+        </div>
+        <button class="btn btn-danger" onclick="resetAllCheckpoints()" title="Reset toàn bộ tiến độ">↺ Đặt lại</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Banner -->
+    <div class="hero">
+      <h2>🎯 Chinh Phục Môn NLP301c (Thực hành PE 10/10 & FE A+)</h2>
+      <p>
+        Bản hướng dẫn chi tiết từng bước này kết nối toàn bộ dữ liệu có trong thư mục của bạn: bộ học 8 buổi chuẩn hóa <code>NLP_REBUILD</code>, kho 6 đề thi PE thực tế kèm giải mẫu, 180 câu FE trắc nghiệm và cẩm nang mẹo làm bài tránh bẫy.
+      </p>
+      <div class="hero-tags">
+        <span class="badge badge-white">8 Buổi Cơ Bản</span>
+        <span class="badge badge-white">6 Đề PE Mock</span>
+        <span class="badge badge-white">180 Câu Trắc Nghiệm FE</span>
+        <span class="badge badge-white">Auto Chấm Điểm</span>
+      </div>
+    </div>
+
+    <!-- Quick Jump Navigation -->
+    <nav class="nav-pills">
+      <a href="#stage-0" class="nav-pill">⚙️ Giai đoạn 0: Setup Môi trường</a>
+      <a href="#stage-1" class="nav-pill">📚 Giai đoạn 1: Master 8 Buổi Rebuild</a>
+      <a href="#stage-2" class="nav-pill">💻 Giai đoạn 2: Luyện Thực Chiến 6 Đề PE</a>
+      <a href="#stage-3" class="nav-pill">📝 Giai đoạn 3: Luyện Trắc Nghiệm FE</a>
+      <a href="#stage-4" class="nav-pill">🔍 Giai đoạn 4: Kho Đề Mở Rộng & Chatbot</a>
+      <a href="#stage-tips" class="nav-pill">💡 Mẹo Sống Còn Khi Thi PE</a>
+    </nav>
+
+    <!-- Filter Control -->
+    <div class="filter-bar">
+      <span style="font-size: 0.9rem; font-weight: 600; color: var(--text);">Bộ lọc hiển thị:</span>
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="setFilter('all', this)">Tất cả</button>
+        <button class="filter-btn" onclick="setFilter('todo', this)">Chưa hoàn thành</button>
+        <button class="filter-btn" onclick="setFilter('done', this)">Đã xong</button>
+      </div>
+    </div>
+
+    <!-- ================= GIAI ĐOẠN 0 ================= -->
+    <section class="section-card" id="stage-0">
+      <div class="section-header">
+        <h3 class="section-title">⚙️ Giai Đoạn 0: Chuẩn Bị & Thiết Lập Môi Trường</h3>
+        <span class="section-stats" id="stats-stage-0">0/3 hoàn thành</span>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+        Đảm bảo Python và các thư viện cần thiết đã sẵn sàng trước khi bắt đầu code bài tập.
+      </p>
+      <ul class="checkpoint-list">
+        <li class="checkpoint-item" data-id="cp-0-1">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-0-1')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">0.1 Kiểm tra phiên bản Python (>= 3.8)</span>
+              <span class="badge badge-primary">Bước 1</span>
+            </div>
+            <p class="checkpoint-desc">Mở Terminal tại thư mục này và kiểm tra python version:</p>
+            <div class="code-block-container">
+              <pre><code>python3 --version</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-0-2">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-0-2')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">0.2 Cài đặt thư viện theo requirements.txt</span>
+              <span class="badge badge-primary">Bước 2</span>
+            </div>
+            <p class="checkpoint-desc">Cài đặt các gói NLP cần thiết (NLTK, spaCy, scikit-learn, textblob...):</p>
+            <div class="code-block-container">
+              <pre><code>pip install -r requirements.txt</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <div class="tip-box">
+              <strong>Lưu ý quan trọng:</strong> Khi thi PE thực tế tại trường, máy thi thường <em>không có internet</em>, vì vậy toàn bộ bài tập cốt lõi chỉ dùng thư viện chuẩn Python (<code>re</code>, <code>collections</code>, <code>string</code>, <code>math</code>).
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-0-3">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-0-3')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">0.3 Chạy kiểm tra bộ test gốc (Test all solution)</span>
+              <span class="badge badge-primary">Bước 3</span>
+            </div>
+            <p class="checkpoint-desc">Xác nhận toàn bộ các đáp án chuẩn trong bộ học liệu đều pass 100%:</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 run_tests.py</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= GIAI ĐOẠN 1 ================= -->
+    <section class="section-card" id="stage-1">
+      <div class="section-header">
+        <h3 class="section-title">📚 Giai Đoạn 1: Luyện 8 Buổi Nền Tảng (NLP_REBUILD)</h3>
+        <span class="section-stats" id="stats-stage-1">0/8 hoàn thành</span>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+        Quy trình cho mỗi buổi: Đọc <code>theory.md</code> -> Code phần <code>TODO</code> trong <code>assignment.py</code> -> Chạy chấm tự động <code>python3 check_assignment.py &lt;N&gt;</code> -> So đáp án <code>solution.py</code>.
+      </p>
+      <ul class="checkpoint-list">
+        <!-- Buổi 1 -->
+        <li class="checkpoint-item" data-id="cp-1-1">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-1-1')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Buổi 1: Python cho NLP (Chuỗi, List, Dict, File & Counter)</span>
+              <span class="badge badge-primary">Lesson 01</span>
+            </div>
+            <p class="checkpoint-desc">Thao tác chuỗi, đảo ngược danh sách từ, thống kê file input.txt (số ký tự, từ, câu), đếm từ bằng <code>Counter</code>.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 check_assignment.py 1</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <div class="tip-box">
+              <strong>Bẫy cần nhớ:</strong> Đếm ký tự trong file là đếm <em>tất cả ký tự</em> bao gồm cả newline (<code>\n</code>). Thứ tự đảo từ là đảo thứ tự các từ trong câu chứ không đảo ký tự trong từ.
+            </div>
+          </div>
+        </li>
+
+        <!-- Buổi 2 -->
+        <li class="checkpoint-item" data-id="cp-1-2">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-1-2')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Buổi 2: Regex & Tokenization Cơ Bản</span>
+              <span class="badge badge-primary">Lesson 02</span>
+            </div>
+            <p class="checkpoint-desc">Sử dụng <code>re.findall</code>, <code>re.sub</code>. Trích xuất Hashtag (<code>#\w+</code>), Số điện thoại (10 số), Email, tách dấu câu thành token riêng.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 check_assignment.py 2</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <div class="tip-box">
+              <strong>Bẫy cần nhớ:</strong> Hashtag phải chuyển về <em>lowercase</em>, giữ nguyên thứ tự xuất hiện đầu tiên và <em>loại bỏ trùng lặp</em> (unique list).
+            </div>
+          </div>
+        </li>
+
+        <!-- Buổi 3 -->
+        <li class="checkpoint-item" data-id="cp-1-3">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-1-3')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Buổi 3: Tần Suất & Rule-based NLP</span>
+              <span class="badge badge-primary">Lesson 03</span>
+            </div>
+            <p class="checkpoint-desc">Từ đối xứng (Palindromes), Từ viết tắt (Acronym), đảo chữ (Anagrams), phát hiện tin nhắn lặp và phân loại spam cơ bản.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 check_assignment.py 3</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <div class="tip-box">
+              <strong>Bẫy cần nhớ:</strong> Palindrome kiểm tra đối xứng không phân biệt hoa thường (<code>w.lower() == w.lower()[::-1]</code>), nhưng kết quả trả về phải giữ nguyên chữ hoa/thường ban đầu.
+            </div>
+          </div>
+        </li>
+
+        <!-- Buổi 4 -->
+        <li class="checkpoint-item" data-id="cp-1-4">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-1-4')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Buổi 4: Tiền Xử Lý với NLTK (Stemming, Stopwords, N-grams)</span>
+              <span class="badge badge-primary">Lesson 04</span>
+            </div>
+            <p class="checkpoint-desc">Tách token bằng NLTK, loại bỏ stopwords tiếng Anh, so sánh PorterStemmer và LancasterStemmer, sinh Bigrams và Trigrams.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 check_assignment.py 4</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- Buổi 5 -->
+        <li class="checkpoint-item" data-id="cp-1-5">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-1-5')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Buổi 5: Phân Tích Ngôn Ngữ Học (POS, NER, Cụm Động Từ)</span>
+              <span class="badge badge-primary">Lesson 05</span>
+            </div>
+            <p class="checkpoint-desc">Gán nhãn từ loại (POS tagging), trích xuất thực thể có tên (NER), tìm cụm động từ (Verb Phrases).</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 check_assignment.py 5</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- Buổi 6 -->
+        <li class="checkpoint-item" data-id="cp-1-6">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-1-6')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Buổi 6: Vector & Độ Đo Đánh Giá (TF-IDF, Cosine, F1, Perplexity)</span>
+              <span class="badge badge-primary">Lesson 06</span>
+            </div>
+            <p class="checkpoint-desc">Tính toán Term Frequency (TF), Inverse Document Frequency (IDF), Cosine Similarity giữa 2 văn bản, tính Perplexity và F1-score.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 check_assignment.py 6</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- Buổi 7 -->
+        <li class="checkpoint-item" data-id="cp-1-7">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-1-7')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Buổi 7: Các Ứng Dụng NLP Thực Tế</span>
+              <span class="badge badge-primary">Lesson 07</span>
+            </div>
+            <p class="checkpoint-desc">Tóm tắt văn bản trích xuất (Text Summarization), sửa lỗi chính tả (Spelling Correction), trích xuất từ khóa quan trọng.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 check_assignment.py 7</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- Buổi 8 -->
+        <li class="checkpoint-item" data-id="cp-1-8">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-1-8')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Buổi 8: Chiến Thuật Phòng Thi PE & Tổng Kết</span>
+              <span class="badge badge-primary">Lesson 08</span>
+            </div>
+            <p class="checkpoint-desc">Chiến thuật làm bài thi, phân bổ thời gian (2đ + 2đ + 3đ + 3đ), xử lý test ẩn (edge cases: chuỗi rỗng, không có kết quả, dữ liệu trùng).</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 check_assignment.py 8</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= GIAI ĐOẠN 2 ================= -->
+    <section class="section-card" id="stage-2">
+      <div class="section-header">
+        <h3 class="section-title">💻 Giai Đoạn 2: Luyện Thực Chiến 6 Đề Thi Thực Hành PE</h3>
+        <span class="section-stats" id="stats-stage-2">0/6 hoàn thành</span>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+        Chạy trình giả lập đề thi PE thật với lệnh <code>python3 run_pe_mock.py</code> hoặc luyện từng Form cụ thể:
+      </p>
+      <ul class="checkpoint-list">
+        <li class="checkpoint-item" data-id="cp-2-1">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-2-1')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">PE Form 1: SU26 RE (Hashtags, Palindromes, Acronym)</span>
+              <span class="badge badge-success">Form 1</span>
+            </div>
+            <p class="checkpoint-desc">Rút trích Hashtags duy nhất, trích xuất từ đối xứng đọc xuôi ngược như nhau, hàm Acronym từ các chữ hoa.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 run_pe_mock.py --form 1</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-2-2">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-2-2')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">PE Form 2: SU26 Main (Word Frequency, Vowel Filter, Phones)</span>
+              <span class="badge badge-success">Form 2</span>
+            </div>
+            <p class="checkpoint-desc">Đếm số lần xuất hiện của từ (giữ nguyên thứ tự), lọc từ bắt đầu bằng nguyên âm, trích xuất số điện thoại hợp lệ.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 run_pe_mock.py --form 2</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-2-3">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-2-3')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">PE Form 3: SP26 NO1 RE (Swap First-Last, Count File Stats)</span>
+              <span class="badge badge-success">Form 3</span>
+            </div>
+            <p class="checkpoint-desc">Đảo thứ tự danh sách từ trong câu, hàm đọc file đếm số từ, ký tự và số câu trong đoạn văn bản.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 run_pe_mock.py --form 3</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-2-4">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-2-4')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">PE Form 4: SP26 NO2 RE (First 2 + Last 2, Anagram Check)</span>
+              <span class="badge badge-success">Form 4</span>
+            </div>
+            <p class="checkpoint-desc">Tạo chuỗi gồm 2 ký tự đầu + 2 ký tự cuối của mỗi từ, hàm kiểm tra hai chuỗi có phải Anagram (đảo chữ cái) của nhau không.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 run_pe_mock.py --form 4</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-2-5">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-2-5')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">PE Form 5: SP26 NO2 Main (Email Extract, Spam Rule Filter)</span>
+              <span class="badge badge-success">Form 5</span>
+            </div>
+            <p class="checkpoint-desc">Trích xuất danh sách địa chỉ email hợp lệ, bộ lọc luật phát hiện tin nhắn spam theo từ khóa nhạy cảm.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 run_pe_mock.py --form 5</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-2-6">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-2-6')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">PE Form 6: SP26 NO1 Main (Full Random Mock Test)</span>
+              <span class="badge badge-success">Form 6</span>
+            </div>
+            <p class="checkpoint-desc">Chạy bài thi thử ngẫu nhiên tính giờ 60 phút và đạt tối thiểu 8/10 điểm trong 2 lần liên tiếp.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 run_pe_mock.py</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= GIAI ĐOẠN 3 ================= -->
+    <section class="section-card" id="stage-3">
+      <div class="section-header">
+        <h3 class="section-title">📝 Giai Đoạn 3: Luyện Trắc Nghiệm Cuối Kỳ FE (180 Câu)</h3>
+        <span class="section-stats" id="stats-stage-3">0/5 hoàn thành</span>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+        Luyện trắc nghiệm theo từng chuyên đề hóc búa nhất trước khi làm bài thi full 60 câu:
+      </p>
+      <ul class="checkpoint-list">
+        <li class="checkpoint-item" data-id="cp-3-1">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-3-1')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Drill Topic 1: Hidden Markov Model (HMM) & Viterbi</span>
+              <span class="badge badge-warning">Lý thuyết FE</span>
+            </div>
+            <p class="checkpoint-desc">Luyện các câu hỏi về ma trận xác suất chuyển trạng thái (Transition), ma trận phát xạ (Emission), thuật toán Viterbi tìm chuỗi trạng thái tối ưu.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 exam/fe_mock.py --topic HMM --count 5</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-3-2">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-3-2')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Drill Topic 2: N-gram, Perplexity & Smoothing</span>
+              <span class="badge badge-warning">Lý thuyết FE</span>
+            </div>
+            <p class="checkpoint-desc">Các câu hỏi tính xác suất Unigram/Bigram, kỹ thuật làm mịn Laplace (Add-1 smoothing) để tránh xác suất 0, công thức độ rối Perplexity (độ đo càng thấp mô hình càng tốt).</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 exam/fe_mock.py --topic Ngram --count 5</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-3-3">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-3-3')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Drill Topic 3: TF-IDF, Vector Space & Cosine Similarity</span>
+              <span class="badge badge-warning">Lý thuyết FE</span>
+            </div>
+            <p class="checkpoint-desc">Công thức tính TF, IDF = log(N / df), tính khoảng cách Cosine góc giữa hai văn bản trong không gian vector.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 exam/fe_mock.py --topic TFIDF --count 5</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-3-4">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-3-4')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Drill Topic 4: Độ Đo Đánh Giá (Precision, Recall, F1, BLEU, ROUGE)</span>
+              <span class="badge badge-warning">Lý thuyết FE</span>
+            </div>
+            <p class="checkpoint-desc">Bảng nhầm lẫn (Confusion Matrix), tính True Positive, False Positive, F1-score hài hòa, BLEU score cho dịch máy và ROUGE cho tóm tắt.</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 exam/fe_mock.py --topic Evaluation --count 5</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-3-5">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-3-5')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Thi Thử FE Toàn Diện (60 Câu / 60 Phút)</span>
+              <span class="badge badge-warning">Full Mock FE</span>
+            </div>
+            <p class="checkpoint-desc">Làm bài thi thử 60 câu ngẫu nhiên đảo đáp án. Đặt mục tiêu đạt trên 80% (48/60 câu).</p>
+            <div class="code-block-container">
+              <pre><code>cd NLP_REBUILD && python3 exam/fe_mock.py</code></pre>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= GIAI ĐOẠN 4 ================= -->
+    <section class="section-card" id="stage-4">
+      <div class="section-header">
+        <h3 class="section-title">🔍 Giai Đoạn 4: Tài Liệu Mở Rộng, Notebooks & Chatbot</h3>
+        <span class="section-stats" id="stats-stage-4">0/4 hoàn thành</span>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+        Các nguồn bài tập tham khảo mở rộng từ sách NLTK và các dự án thực tế trong thư mục:
+      </p>
+      <ul class="checkpoint-list">
+        <li class="checkpoint-item" data-id="cp-4-1">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-4-1')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">30 Bài Tập Regex Cơ Bản & Nâng Cao</span>
+              <span class="badge badge-primary">Sample</span>
+            </div>
+            <p class="checkpoint-desc">Mở và chạy file notebook <code>Sample/NLP Exercises/Regex/Regex Code.ipynb</code> để nắm chắc mọi mẫu regex thông dụng.</p>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-4-2">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-4-2')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">5 Chương Bài Tập Sách "Natural Language Processing with Python"</span>
+              <span class="badge badge-primary">NLTK Book</span>
+            </div>
+            <p class="checkpoint-desc">Xem các file trong <code>Sample/NLP with Python and NLTK/Chapter 1-5.ipynb</code> về xử lý ngữ liệu, từ vựng, gán nhãn POS.</p>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-4-3">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-4-3')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Đọc Cheat Sheet NLTK vs spaCy vs Gensim</span>
+              <span class="badge badge-primary">Cheat Sheet</span>
+            </div>
+            <p class="checkpoint-desc">Đọc file <code>note_nltk_spacy.ipynb</code> và <code>note.ipynb</code> để phân biệt rõ ưu/nhược điểm và cú pháp của từng thư viện.</p>
+          </div>
+        </li>
+
+        <li class="checkpoint-item" data-id="cp-4-4">
+          <input type="checkbox" class="custom-checkbox" onchange="toggleCheckpoint('cp-4-4')">
+          <div class="checkpoint-body">
+            <div class="checkpoint-title-row">
+              <span class="checkpoint-title">Thử Nghiệm Chatbot Cục Bộ & Google Gemini API</span>
+              <span class="badge badge-primary">AI Lab</span>
+            </div>
+            <p class="checkpoint-desc">Xem cách xây dựng chatbot với LangChain trong <code>AI_pythoncode/chatbot.ipynb</code> và script gọi Gemini trong <code>gemini.py</code>.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= MẸO SỐNG CÒN ================= -->
+    <section class="section-card" id="stage-tips">
+      <div class="section-header">
+        <h3 class="section-title">💡 6 Mẹo Sống Còn Khi Bước Vào Phòng Thi PE</h3>
+      </div>
+      <div class="warning-box" style="margin-bottom: 16px;">
+        <strong>QUY TẮC PHÒNG THI:</strong> Máy thi PE thường ngắt mạng hoàn toàn. Đừng phụ thuộc vào <code>pip install</code> hoặc việc tải các pre-trained models lớn. Hãy làm chủ các thư viện có sẵn của Python: <code>re</code>, <code>collections</code>, <code>string</code>, <code>math</code>.
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+        <div style="background: var(--bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border);">
+          <h4 style="color: var(--primary); margin-bottom: 6px;">1. Đọc kỹ kiểu dữ liệu trả về</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Đề yêu cầu trả về <code>list</code> hay <code>str</code> hay <code>dict</code>? Rất nhiều bạn làm đúng thuật toán nhưng <code>return</code> sai kiểu dữ liệu dẫn đến 0 điểm câu đó.
+          </p>
+        </div>
+        <div style="background: var(--bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border);">
+          <h4 style="color: var(--primary); margin-bottom: 6px;">2. Thứ tự và Tính duy nhất (Unique)</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Khi đề yêu cầu "loại bỏ từ trùng và giữ nguyên thứ tự xuất hiện ban đầu", <strong>KHÔNG</strong> dùng <code>list(set(words))</code> vì <code>set</code> làm xáo trộn thứ tự. Hãy dùng kỹ thuật:
+            <code>seen = set(); res = [x for x in words if not (x in seen or seen.add(x))]</code>.
+          </p>
+        </div>
+        <div style="background: var(--bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border);">
+          <h4 style="color: var(--primary); margin-bottom: 6px;">3. Xử lý dấu câu (Punctuation)</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Dùng <code>import string</code> và <code>word.strip(string.punctuation)</code> để loại bỏ dấu câu dính ở hai đầu từ (ví dụ: <code>"Hello,"</code> -> <code>"Hello"</code>).
+          </p>
+        </div>
+        <div style="background: var(--bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border);">
+          <h4 style="color: var(--primary); margin-bottom: 6px;">4. Kiểm tra chuỗi rỗng và Edge Cases</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Luôn thêm dòng kiểm tra đầu hàm: <code>if not text: return []</code> hoặc <code>return ""</code>. Các test ẩn thường truyền chuỗi rỗng hoặc chuỗi toàn khoảng trắng.
+          </p>
+        </div>
+        <div style="background: var(--bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border);">
+          <h4 style="color: var(--primary); margin-bottom: 6px;">5. Đọc file chính xác</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Luôn dùng cú pháp <code>with open(filename, 'r', encoding='utf-8') as f:</code> để tránh lỗi rò rỉ file descriptor hoặc lỗi mã hóa font ký tự tiếng Anh/Việt.
+          </p>
+        </div>
+        <div style="background: var(--bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border);">
+          <h4 style="color: var(--primary); margin-bottom: 6px;">6. Chiến lược ăn trọn 4 điểm đầu tiên</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Câu 1 (2đ) và Câu 2 (2đ) luôn là dạng xử lý chuỗi/Regex/file cơ bản. Hãy làm xong và test kỹ 2 câu này trong 20 phút đầu để chắc chắn có điểm qua môn, sau đó dành toàn bộ thời gian còn lại cho 2 câu 3đ.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>💡 Gợi ý: Trang này tự động lưu trạng thái checkbox trên trình duyệt của bạn (qua LocalStorage). Hãy bookmark lại để theo dõi mỗi ngày!</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">📋 Đã sao chép câu lệnh vào bộ nhớ tạm!</div>
+
+  <script>
+    const STORAGE_KEY = 'nlp301c_study_progress_v2';
+    let progressState = {};
+
+    // Load progress on startup
+    function initProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          progressState = JSON.parse(saved);
+        }
+      } catch (e) {
+        progressState = {};
+      }
+
+      // Apply to checkboxes
+      const items = document.querySelectorAll('.checkpoint-item');
+      items.forEach(item => {
+        const id = item.getAttribute('data-id');
+        const checkbox = item.querySelector('.custom-checkbox');
+        if (progressState[id]) {
+          checkbox.checked = true;
+          item.classList.add('completed');
+        } else {
+          checkbox.checked = false;
+          item.classList.remove('completed');
+        }
+      });
+
+      updateProgressUI();
+    }
+
+    // Toggle checkpoint
+    function toggleCheckpoint(id) {
+      const item = document.querySelector(`.checkpoint-item[data-id="${id}"]`);
+      if (!item) return;
+
+      const checkbox = item.querySelector('.custom-checkbox');
+      const isChecked = checkbox.checked;
+
+      progressState[id] = isChecked;
+      if (isChecked) {
+        item.classList.add('completed');
+        showToast('✅ Đã hoàn thành một mục tiêu!');
+      } else {
+        item.classList.remove('completed');
+      }
+
+      saveProgress();
+      updateProgressUI();
+    }
+
+    // Save to LocalStorage
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+      } catch (e) {
+        console.error('Cannot save progress:', e);
+      }
+    }
+
+    // Update Progress UI & Counters
+    function updateProgressUI() {
+      const allItems = document.querySelectorAll('.checkpoint-item');
+      const total = allItems.length;
+      let completed = 0;
+
+      allItems.forEach(item => {
+        if (item.classList.contains('completed')) {
+          completed++;
+        }
+      });
+
+      const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = percent + '%';
+      document.getElementById('progressText').textContent = `${completed}/${total} (${percent}%)`;
+
+      // Update section stats
+      const sections = ['stage-0', 'stage-1', 'stage-2', 'stage-3', 'stage-4'];
+      sections.forEach(sId => {
+        const sectionEl = document.getElementById(sId);
+        if (!sectionEl) return;
+        const sItems = sectionEl.querySelectorAll('.checkpoint-item');
+        const sTotal = sItems.length;
+        let sDone = 0;
+        sItems.forEach(si => {
+          if (si.classList.contains('completed')) sDone++;
+        });
+        const statEl = document.getElementById('stats-' + sId);
+        if (statEl) {
+          statEl.textContent = `${sDone}/${sTotal} hoàn thành`;
+          if (sDone === sTotal && sTotal > 0) {
+            statEl.innerHTML = `🎉 ${sDone}/${sTotal} hoàn thành`;
+            statEl.style.color = 'var(--success)';
+          } else {
+            statEl.style.color = 'var(--text-muted)';
+          }
+        }
+      });
+    }
+
+    // Filter Items
+    function setFilter(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const items = document.querySelectorAll('.checkpoint-item');
+      items.forEach(item => {
+        const isDone = item.classList.contains('completed');
+        if (type === 'all') {
+          item.style.display = 'flex';
+        } else if (type === 'todo') {
+          item.style.display = isDone ? 'none' : 'flex';
+        } else if (type === 'done') {
+          item.style.display = isDone ? 'flex' : 'none';
+        }
+      });
+    }
+
+    // Copy Code Helper
+    function copyCode(btn) {
+      const pre = btn.previousElementSibling;
+      const code = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.classList.add('copied');
+        btn.innerText = 'Đã copy!';
+        showToast('📋 Đã sao chép lệnh: ' + code);
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerText = 'Copy';
+        }, 2000);
+      });
+    }
+
+    // Toast Notification
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // Reset All
+    function resetAllCheckpoints() {
+      if (confirm('Bạn có chắc chắn muốn đặt lại toàn bộ tiến độ học và luyện tập không?')) {
+        progressState = {};
+        saveProgress();
+        initProgress();
+        showToast('🔄 Đã đặt lại toàn bộ tiến độ về 0%');
+      }
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', initProgress);
+  </script>
+</body>
+</html>
