@@ -83,6 +83,11 @@
     let activeTopic = 'all';
     let activeFilter = 'all';
     let query = '';
+    let panelMode = null;
+    const panel = element('quiz-panel');
+    const controls = element('quiz-controls');
+    const languageSwitcher = document.querySelector('.language-switcher');
+    if (languageSwitcher) element('quiz-language-slot').append(languageSwitcher);
 
     const getRecord = question => answers[question.id] || { selection: [], checked: false, revealed: false };
     const isCorrect = (question, selection) => selection.length === question.answers.length && question.answers.every(answer => selection.includes(answer));
@@ -93,6 +98,48 @@
       if (!record.checked) return 'revealed';
       return isCorrect(question, record.selection) ? 'correct' : 'incorrect';
     };
+
+    function measureControls() {
+      requestAnimationFrame(() => document.documentElement.style.setProperty('--quiz-controls-height', `${Math.ceil(controls.getBoundingClientRect().height)}px`));
+    }
+
+    function syncControls() {
+      const question = byID.get(currentID);
+      const record = question ? getRecord(question) : null;
+      const canCheck = !panelMode && question?.type === 'multiple' && !record.revealed && record.selection.length > 0;
+      element('quiz-check').hidden = !canCheck;
+      element('quiz-check').disabled = !canCheck;
+      element('quiz-reveal').hidden = Boolean(canCheck);
+      element('quiz-reveal').textContent = panelMode ? t('Đề bài', 'Question') : record?.revealed ? t('Lời giải', 'Explanation') : t('Xem lời giải', 'Show answer');
+      element('quiz-reveal').setAttribute('aria-expanded', String(Boolean(panelMode)));
+      element('quiz-reveal').setAttribute('aria-controls', 'quiz-panel');
+      element('quiz-open-settings').setAttribute('aria-expanded', String(panelMode === 'settings'));
+      element('quiz-open-settings').setAttribute('aria-controls', 'quiz-panel');
+      element('quiz-panel-title').textContent = panelMode === 'settings' ? t('Tùy chọn', 'Settings') : t('Lời giải', 'Explanation');
+      element('quiz-settings').hidden = panelMode !== 'settings';
+      element('quiz-feedback').hidden = panelMode === 'settings' || !record?.revealed;
+      measureControls();
+    }
+
+    function closePanel(refocus = true) {
+      panelMode = null;
+      element('quiz-controls-home').append(controls);
+      document.body.classList.remove('quiz-panel-open');
+      if (panel.open) panel.close();
+      syncControls();
+      if (refocus) (element('quiz-check').hidden ? element('quiz-reveal') : element('quiz-check')).focus({ preventScroll: true });
+    }
+
+    function openPanel(mode) {
+      panelMode = mode;
+      element('quiz-panel-controls').append(controls);
+      document.body.classList.add('quiz-panel-open');
+      syncControls();
+      if (!panel.open) panel.showModal();
+      element('quiz-panel-body').scrollTop = 0;
+      (mode === 'feedback' ? element('quiz-feedback') : element('quiz-close-panel')).focus({ preventScroll: true });
+      measureControls();
+    }
 
     function save() {
       try {
@@ -107,6 +154,17 @@
 
     function updateLabels() {
       const labels = {
+        'quiz-title': ['Trắc nghiệm FE', 'FE practice quiz'],
+        'quiz-open-settings': ['Tùy chọn', 'Settings'],
+        'quiz-close-panel': ['Đóng', 'Close'],
+        'label-answer-details': ['Đáp án đầy đủ và nguồn', 'Full answer and sources'],
+        'quiz-help': ['Chọn đáp án để mở lời giải. Thanh dưới cùng luôn có nút chuyển câu và đổi ngôn ngữ.', 'Choose an answer to open its explanation. The bottom bar keeps question navigation and language controls within reach.'],
+        'quiz-nav-home': ['Trang chủ & FE', 'Home & FE theory'],
+        'quiz-nav-roadmap': ['Lộ trình A–Z', 'A–Z learning roadmap'],
+        'quiz-nav-exams': ['Kho đề PE / FE', 'PE / FE exam guide'],
+        'quiz-nav-quiz': ['Trắc nghiệm FE', 'FE practice quiz'],
+        'quiz-corrections-link': ['Đọc các đính chính của bộ thẻ', 'Read the flashcard corrections'],
+        'quiz-save-help': ['Tiến độ chỉ lưu trên trình duyệt đang dùng, không đồng bộ giữa các thiết bị.', 'Progress is saved in this browser only and does not sync between devices.'],
         'label-seen': ['Đã xem', 'Reviewed'],
         'label-correct': ['Đúng / đã chấm', 'Correct / graded'],
         'label-unseen': ['Chưa xem', 'Not reviewed'],
@@ -118,12 +176,12 @@
         'quiz-source-order': ['Thứ tự gốc', 'Source order'],
         'quiz-reset': ['Làm lại toàn bộ', 'Reset this quiz'],
         'label-answers': ['Các lựa chọn', 'Answer choices'],
-        'quiz-check': ['Kiểm tra đáp án', 'Check answers'],
+        'quiz-check': ['Kiểm tra', 'Check'],
         'quiz-reveal': ['Xem đáp án và giải thích', 'Show answer and explanation'],
         'quiz-retry': ['Làm lại câu này', 'Retry this question'],
         'quiz-theory': ['Ôn phần lý thuyết', 'Review the theory'],
-        'quiz-previous': ['Câu trước', 'Previous'],
-        'quiz-next': ['Câu tiếp', 'Next'],
+        'quiz-previous': ['Trước', 'Previous'],
+        'quiz-next': ['Tiếp', 'Next'],
         'label-navigator': ['Đến câu bất kỳ', 'Jump to a question'],
         'label-source': ['Về bộ câu hỏi và cách chấm', 'About this bank and grading'],
         'quiz-grid-legend': ['Chọn một số để mở câu. Xanh: đúng; đỏ: sai; vàng: đã xem hoặc cần đối chiếu. Nhãn của từng nút cũng ghi kết quả.', 'Choose a number to open a question. Green: correct; red: incorrect; amber: revealed or needs review. Each button also has a result label.']
@@ -132,6 +190,9 @@
       app.setAttribute('aria-label', t('Bài luyện trắc nghiệm', 'Multiple-choice practice'));
       document.querySelector('.quiz-stats').setAttribute('aria-label', t('Tiến độ luyện tập', 'Practice progress'));
       element('quiz-pagination').setAttribute('aria-label', t('Chuyển câu hỏi', 'Question navigation'));
+      element('quiz-previous').setAttribute('aria-label', t('Câu trước', 'Previous question'));
+      element('quiz-next').setAttribute('aria-label', t('Câu tiếp', 'Next question'));
+      document.querySelector('.portal-nav').setAttribute('aria-label', t('Các trang học NLP', 'NLP study pages'));
       element('quiz-search').placeholder = t('Tìm từ khóa hoặc mã Q009', 'Search a keyword or ID such as Q009');
       const option = (value, label) => { const node = document.createElement('option'); node.value = value; node.textContent = label; return node; };
       element('quiz-topic').replaceChildren(option('all', t('Tất cả chủ đề', 'All topics')), ...Object.entries(topics).filter(([key]) => bank.some(question => question.topic === key)).map(([key, values]) => option(key, t(...values))));
@@ -155,6 +216,7 @@
       element('stat-seen').textContent = `${seen}/${bank.length}`;
       element('stat-correct').textContent = `${correct}/${graded.length}`;
       element('stat-unseen').textContent = bank.length - seen;
+      element('quiz-session-summary').textContent = `${seen}/${bank.length} ${t('đã xem', 'reviewed')}`;
       element('quiz-progress').max = bank.length;
       element('quiz-progress').value = seen;
       element('quiz-progress').setAttribute('aria-label', t(`Đã xem ${seen} trên ${bank.length} câu`, `Reviewed ${seen} of ${bank.length} questions`));
@@ -181,7 +243,12 @@
       element('quiz-card').hidden = empty;
       element('quiz-pagination').hidden = empty;
       element('quiz-empty').hidden = !empty;
-      if (empty) return;
+      element('quiz-matches').textContent = t(`${viewIDs.length} câu phù hợp`, `${viewIDs.length} matching questions`);
+      if (empty) {
+        element('quiz-page-count').textContent = '0 / 0';
+        syncControls();
+        return;
+      }
       const record = getRecord(question);
       const index = viewIDs.indexOf(currentID);
       const outcome = result(question);
@@ -194,7 +261,7 @@
         ? t(`Chọn ${question.answers.length} đáp án, rồi bấm Kiểm tra.`, `Select ${question.answers.length} answers, then choose Check answers.`)
         : question.type === 'review'
           ? t('Câu cần đối chiếu: bấm một lựa chọn để đọc giải thích, không tính đúng/sai.', 'Needs review: choose an option to read the explanation; this question is not scored.')
-          : t('Chọn một đáp án. Kết quả và giải thích hiện ngay sau khi bấm.', 'Choose one answer. Your result and explanation appear immediately.');
+          : t('Chọn một đáp án.', 'Choose one answer.');
       element('quiz-options').replaceChildren(...question.options.map((choice, choiceIndex) => {
         const selected = record.selection.includes(choiceIndex);
         const correct = record.revealed && question.type !== 'review' && question.answers.includes(choiceIndex);
@@ -232,9 +299,6 @@
         node.append(letter, body);
         return node;
       }));
-      element('quiz-check').hidden = question.type !== 'multiple' || record.revealed;
-      element('quiz-check').disabled = !record.selection.length;
-      element('quiz-reveal').hidden = record.revealed;
       element('quiz-draft-note').textContent = question.type === 'multiple' && !record.revealed && record.selection.length
         ? t(`Đã chọn ${record.selection.length}/${question.answers.length} đáp án.`, `${record.selection.length}/${question.answers.length} answers selected.`) : '';
       element('quiz-feedback').hidden = !record.revealed;
@@ -243,6 +307,9 @@
         element('quiz-feedback').dataset.result = outcome;
         element('quiz-feedback').lang = language();
         element('quiz-feedback-title').textContent = t(...titles[outcome]);
+        element('quiz-short-answer').textContent = question.type === 'review'
+          ? t('Không chấm điểm câu này.', 'This question is not scored.')
+          : t('Đáp án: ', 'Answer: ') + question.answers.map(answer => letters[answer]).join(', ');
         element('quiz-answer').textContent = question.type === 'review'
           ? t('Chưa đặt đáp án để chấm tự động cho câu này.', 'No automatically graded answer is assigned to this question.')
           : t('Đáp án học tập: ', 'Study answer: ') + question.answers.map(answer => `${letters[answer]}. ${question.options[answer]}`).join('\n');
@@ -269,6 +336,7 @@
       element('quiz-page-count').textContent = `${index + 1} / ${viewIDs.length}`;
       element('quiz-previous').disabled = index <= 0;
       element('quiz-next').disabled = index >= viewIDs.length - 1;
+      syncControls();
     }
 
     function refreshView() {
@@ -291,11 +359,7 @@
       renderStats();
       renderNavigator();
       save();
-      if (showFeedback) {
-        element('quiz-feedback').focus({ preventScroll: true });
-        const bounds = element('quiz-feedback').getBoundingClientRect();
-        if (bounds.top > innerHeight - 80) element('quiz-feedback').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
-      }
+      if (showFeedback) openPanel('feedback');
     }
 
     function choose(choice) {
@@ -312,7 +376,9 @@
 
     function goTo(id) {
       if (!viewIDs.includes(id)) return;
+      closePanel(false);
       currentID = id;
+      element('quiz-answer-details').open = false;
       renderQuestion();
       renderNavigator();
       save();
@@ -331,13 +397,18 @@
       refreshAnswer(true);
     });
     element('quiz-reveal').addEventListener('click', () => {
+      if (panel.open) { closePanel(); return; }
       const question = byID.get(currentID);
+      if (!question) return;
+      if (getRecord(question).revealed) { openPanel('feedback'); return; }
       answers[question.id] = { selection: [...getRecord(question).selection], checked: false, revealed: true };
       refreshAnswer(true);
     });
     element('quiz-retry').addEventListener('click', () => {
+      closePanel(false);
       delete answers[currentID];
       refreshAnswer(false);
+      element('quiz-card').scrollIntoView({ block: 'start', behavior: 'auto' });
       element('quiz-options').querySelector('[data-choice]')?.focus({ preventScroll: true });
     });
     element('quiz-previous').addEventListener('click', () => goTo(viewIDs[viewIDs.indexOf(currentID) - 1]));
@@ -354,8 +425,9 @@
       }
       currentID = null;
       refreshView();
+      goTo(currentID);
     });
-    element('quiz-source-order').addEventListener('click', () => { order = [...originalOrder]; currentID = null; refreshView(); });
+    element('quiz-source-order').addEventListener('click', () => { order = [...originalOrder]; currentID = null; refreshView(); goTo(currentID); });
     element('quiz-reset').addEventListener('click', () => {
       if (!window.confirm(t('Xóa toàn bộ câu trả lời đã lưu của bài quiz này? Tiến độ lộ trình học không bị ảnh hưởng.', 'Reset all saved answers for this quiz? Your learning-roadmap progress will be kept.'))) return;
       for (const id of Object.keys(answers)) delete answers[id];
@@ -368,7 +440,18 @@
       updateLabels();
       renderStats();
       refreshView();
+      goTo(currentID);
     });
+    element('quiz-open-settings').addEventListener('click', () => panelMode === 'settings' ? closePanel() : openPanel('settings'));
+    element('quiz-close-panel').addEventListener('click', () => closePanel());
+    panel.addEventListener('cancel', event => { event.preventDefault(); closePanel(); });
+    panel.addEventListener('close', () => { if (!panel.open && panelMode) closePanel(false); });
+    panel.addEventListener('click', event => {
+      if (event.target !== panel) return;
+      const bounds = panel.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closePanel();
+    });
+    window.addEventListener('resize', measureControls, { passive: true });
     document.addEventListener('nlp:languagechange', () => {
       updateLabels();
       renderQuestion();
