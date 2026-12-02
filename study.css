@@ -164,7 +164,7 @@
 .study-note { padding: 18px 22px; border-left: 3px solid #2563eb; background: var(--study-tint); font-size: 0.95rem; }
 
 .theory-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 24px; margin-top: 28px; }
-.theory-toc { position: sticky; top: 20px; padding: 18px; border: 1px solid var(--study-line); border-radius: 12px; background: var(--study-surface); font-size: 0.85rem; }
+.theory-toc { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; padding: 18px; border: 1px solid var(--study-line); border-radius: 12px; background: var(--study-surface); font-size: 0.85rem; }
 .theory-toc h3 { font-size: 1rem; }
 .theory-toc ol { margin: 0; }
 .theory-toc a { display: block; padding: 5px 0; }
@@ -173,6 +173,8 @@
 .topic + .topic { margin-top: 20px; }
 .study-page .topic-number { margin-bottom: 8px; color: var(--study-blue); font-size: 0.78rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.06em; }
 .topic h3 { font-size: 1.35rem; }
+.topic h4 { margin: 24px 0 12px; font-size: 1.05rem; line-height: 1.5; }
+.study-page .question-coverage { margin-bottom: 20px; color: var(--study-muted); font-size: 0.82rem; }
 .study-page code { padding: 2px 5px; border-radius: 4px; background: var(--study-tint); color: var(--study-text); font: 0.9em/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
 .formula { max-width: 100%; margin: 20px 0; padding: 16px; border: 1px solid var(--study-line); border-radius: 8px; background: var(--study-bg); overflow-x: auto; font-size: 0.85rem; }
 .formula code { padding: 0; background: none; overflow-wrap: normal; }
@@ -199,7 +201,7 @@
   .study-section { margin-top: 36px; }
   .resource-grid, .theory-layout { grid-template-columns: minmax(0, 1fr); }
   .resource-card { padding: 20px; }
-  .theory-toc { position: static; }
+  .theory-toc { position: static; max-height: none; overflow-y: visible; }
   .theory-toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   .theory-toc li { margin-top: 0; }
   .theory-toc a { min-height: 44px; }

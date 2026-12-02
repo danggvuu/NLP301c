@@ -648,7 +648,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
 
 # PHẦN II: TỔNG HỢP 3 ĐỀ THI CUỐI KỲ FE (180 CÂU TRẮC NGHIỆM)
 
-> **Lưu ý về nguồn:** phần này lưu các cụm kiến thức theo nhãn đề và cấu trúc 60 câu/đề được tài liệu nêu; không chứa nguyên văn 180 câu hỏi riêng biệt để kiểm chứng. Bộ câu hỏi trắc nghiệm đầy đủ hiện có trong repo là 60 câu tự luyện ở `NLP_REBUILD/exam/fe_mock.py`. Bản lý thuyết đã rà soát và ánh xạ theo từng câu mock nằm ở [trang chủ học FE](index.html#ly-thuyet-fe).
+> **Lưu ý về nguồn:** phần này lưu các cụm kiến thức theo nhãn đề và cấu trúc 60 câu/đề được tài liệu nêu; không chứa nguyên văn 180 câu hỏi riêng biệt để kiểm chứng. Bộ câu hỏi trắc nghiệm đầy đủ hiện có trong repo là 60 câu tự luyện ở `NLP_REBUILD/exam/fe_mock.py`. Bản lý thuyết đã rà soát và ánh xạ theo từng câu mock nằm ở [trang chủ học FE](https://danggvuu.github.io/NLP302c/#ly-thuyet-fe).
 
 > **Cấu trúc bài thi FE môn NLP301c:**
 > - Hình thức thi: Trắc nghiệm khách quan trên máy (EOS / Exam Client).
