@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tự học NLP301c trên điện thoại: lý thuyết FE, ví dụ, câu hỏi tự kiểm tra, lộ trình 8 buổi và tài liệu PE.">
+  <meta name="theme-color" content="#2563eb">
+  <title>NLP301c | Học lý thuyết FE trên điện thoại</title>
+  <link rel="stylesheet" href="study.css">
+</head>
+<body class="study-page">
+  <a class="skip-link" href="#noi-dung">Đến nội dung học</a>
+  <nav class="portal-nav" aria-label="Các trang học NLP">
+    <a href="index.html" aria-current="page">Trang chủ &amp; FE</a>
+    <a href="HUONG_DAN_HOC_VA_LUYEN_THI_A_TO_Z.html">Lộ trình A–Z</a>
+    <a href="De_Thi_NLP301c_PE_FE.html">Kho đề PE / FE</a>
+  </nav>
+
+  <main class="study-container" id="noi-dung">
+    <header class="study-hero">
+      <p class="eyebrow">NLP301c / Sổ tay tự học</p>
+      <h1>Mỗi lần mở điện thoại,<br>học một chủ đề NLP.</h1>
+      <p>Lý thuyết cho kỳ thi <strong>FE (Final Exam)</strong>, có ví dụ và câu hỏi tự kiểm tra. Chọn một mục, đọc trong 10–15 phút, rồi tự giải thích lại trước khi xem đáp án.</p>
+      <div class="study-actions">
+        <a class="study-button" href="#ly-thuyet-fe">Bắt đầu học FE</a>
+        <a class="study-button secondary" href="#tai-lieu">Mở toàn bộ tài liệu</a>
+      </div>
+      <p class="hero-note">Đọc trực tiếp trên Safari hoặc Chrome. Trang chủ dùng HTML/CSS, không cần cài Python hay đăng nhập.</p>
+    </header>
+
+    <section class="study-section" aria-labelledby="bat-dau">
+      <p class="eyebrow">Bắt đầu từ đây</p>
+      <h2 id="bat-dau">Một chỗ cho cả lý thuyết và luyện đề</h2>
+      <div class="resource-grid">
+        <a class="resource-card" href="#ly-thuyet-fe">
+          <span class="card-label">Đọc trên điện thoại</span>
+          <h3>12 chủ đề lý thuyết FE</h3>
+          <p>Khái niệm, công thức, ví dụ và chỗ dễ nhầm. Mỗi chủ đề có một câu tự kiểm tra.</p>
+        </a>
+        <a class="resource-card" href="HUONG_DAN_HOC_VA_LUYEN_THI_A_TO_Z.html">
+          <span class="card-label">Học theo thứ tự</span>
+          <h3>Lộ trình A–Z</h3>
+          <p>Checklist 8 buổi nền tảng, luyện PE và ôn FE. Tiến độ lưu trên trình duyệt đang dùng.</p>
+        </a>
+        <a class="resource-card" href="De_Thi_NLP301c_PE_FE.html#group-fe">
+          <span class="card-label">Ôn theo nhóm đề</span>
+          <h3>Tổng hợp nội dung FE</h3>
+          <p>Mở thẳng phần FE của cẩm nang cũ để đối chiếu các nhóm kiến thức.</p>
+        </a>
+        <a class="resource-card" href="De_Thi_NLP301c_PE_FE.html#group-pe">
+          <span class="card-label">Đọc đề và cách giải</span>
+          <h3>6 đề thực hành PE</h3>
+          <p>Đọc yêu cầu và code Python mẫu trên điện thoại; tự code và chạy test khi về máy tính.</p>
+        </a>
+      </div>
+      <aside class="study-note">
+        <strong>Cách học đề xuất:</strong> mỗi ngày 2 chủ đề bên dưới. Đọc định nghĩa, che ví dụ để tự làm, rồi mở “Tự kiểm tra”. Tài liệu này là bản ôn tập từ repo, không thay thế đề cương hoặc thông báo thi của giảng viên.
+      </aside>
+    </section>
+
+    <section class="study-section" id="ly-thuyet-fe" aria-labelledby="tieu-de-fe">
+      <p class="eyebrow">Hiểu trước, nhớ sau</p>
+      <h2 id="tieu-de-fe">Lý thuyết FE theo 12 chủ đề</h2>
+      <p class="section-intro">Học theo thứ tự từ 01 đến 12 nếu mới bắt đầu. Chạm tên chủ đề trong mục lục để quay lại phần đang ôn.</p>
+      <div class="theory-layout">
+        <nav class="theory-toc" aria-label="Mục lục lý thuyết FE">
+          <h3>Mục lục</h3>
+          <ol>
+            <li><a href="#tien-xu-ly">Tiền xử lý</a></li>
+            <li><a href="#hinh-thai">Stemming &amp; morphology</a></li>
+            <li><a href="#ngram">N-gram &amp; perplexity</a></li>
+            <li><a href="#hmm">HMM &amp; Viterbi</a></li>
+            <li><a href="#vector">TF-IDF &amp; phân loại</a></li>
+            <li><a href="#embedding">Word embeddings</a></li>
+            <li><a href="#cu-phap">POS, NER &amp; parsing</a></li>
+            <li><a href="#ngu-nghia">WordNet &amp; WSD</a></li>
+            <li><a href="#chu-de">Topic modeling</a></li>
+            <li><a href="#attention">RNN đến Transformer</a></li>
+            <li><a href="#danh-gia">Đánh giá mô hình</a></li>
+            <li><a href="#dien-ngon">Tóm tắt &amp; diễn ngôn</a></li>
+          </ol>
+        </nav>
+
+        <div class="theory-content">
+          <article class="topic" id="tien-xu-ly">
+            <p class="topic-number">Chủ đề 01</p>
+            <h3>Tiền xử lý: token, type và stopword</h3>
+            <p><strong>Token</strong> là một lần xuất hiện của đơn vị sau khi tách văn bản; <strong>type</strong> là đơn vị khác nhau. <strong>Vocabulary</strong> là tập các type. Cách tách token phải được xác định trước khi đếm.</p>
+            <div class="worked-example"><strong>Ví dụ:</strong> tách theo khoảng trắng, “to be or not to be” có 6 token và 4 type: <code>to, be, or, not</code>.</div>
+            <p><strong>Word tokenization</strong> tách từ/đơn vị; <strong>sentence segmentation</strong> tách câu. Pipeline thường gặp: chuẩn hóa chữ → tokenize → xử lý dấu câu → lọc stopword → stemming hoặc lemmatization.</p>
+            <p class="study-pitfall"><strong>Dễ nhầm:</strong> không phải bài nào cũng bỏ stopword hay lowercase. Bỏ “not” có thể làm sai ý nghĩa khi phân tích cảm xúc; chữ hoa có ích cho NER.</p>
+            <details class="self-check"><summary>Tự kiểm tra: “NLP is fun NLP” có mấy token, mấy type?</summary><p>Tách bằng khoảng trắng và giữ nguyên chữ: <strong>4 token, 3 type</strong>. “NLP” xuất hiện hai lần nhưng chỉ là một type.</p></details>
+          </article>
+
+          <article class="topic" id="hinh-thai">
+            <p class="topic-number">Chủ đề 02</p>
+            <h3>Stemming, lemmatization và morphology</h3>
+            <p><strong>Stemming</strong> cắt tiền tố/hậu tố theo quy tắc; kết quả có thể không phải từ trong từ điển. <strong>Lemmatization</strong> đưa từ về lemma, thường dùng từ điển và thông tin từ loại.</p>
+            <div class="worked-example"><code>studies → studi</code> với Porter stemming; <code>studies → study</code> với lemmatization. <code>better → good</code> cần xác định đúng từ loại/quy tắc.</div>
+            <p><strong>Inflection</strong> biểu thị đặc điểm ngữ pháp: <code>walk → walked</code>, <code>book → books</code>, thường giữ từ loại. <strong>Derivation</strong> tạo từ mới và có thể đổi từ loại: <code>teach → teacher</code>, <code>happy → happiness</code>.</p>
+            <p class="study-pitfall"><strong>Dễ nhầm:</strong> derivation không bắt buộc đổi từ loại: <code>happy → unhappy</code> vẫn là tính từ.</p>
+            <details class="self-check"><summary>Tự kiểm tra: “playing → play” và “happy → happiness” thuộc hai kiểu nào?</summary><p>Đổi dạng ngữ pháp <code>playing → play</code> liên quan đến inflection/lemma. Tạo danh từ <code>happiness</code> từ tính từ <code>happy</code> là derivation.</p></details>
+          </article>
+
+          <article class="topic" id="ngram">
+            <p class="topic-number">Chủ đề 03</p>
+            <h3>N-gram, smoothing và perplexity</h3>
+            <p><strong>N-gram</strong> là chuỗi n token liên tiếp. Mô hình bigram dự đoán từ hiện tại từ 1 từ trước; trigram dùng 2 từ trước. <code>C(...)</code> là số lần xuất hiện; <code>|V|</code> là kích thước vocabulary.</p>
+            <pre class="formula"><code>MLE bigram:
+P(w | h) = C(h, w) / C(h)
+
+Laplace (add-1):
+P(w | h) = (C(h, w) + 1) / (C(h) + |V|)
+
+Perplexity:
+PP = (1 / P(w1, ..., wN))^(1/N)</code></pre>
+            <div class="worked-example">Nếu <code>C(I, love)=3</code>, <code>C(I)=10</code>, thì MLE bằng <strong>0.3</strong>. Nếu <code>|V|=5</code>, add-1 cho <code>(3+1)/(10+5)=4/15</code>.</div>
+            <p><strong>Smoothing</strong> phân bổ xác suất cho n-gram chưa thấy. Kneser–Ney dùng cả thông tin từ xuất hiện sau bao nhiêu ngữ cảnh khác nhau. <strong>Perplexity thấp hơn</strong> nghĩa là mô hình ít bất ngờ hơn trên cùng tập đánh giá, cùng cách tokenization.</p>
+            <p class="study-pitfall"><strong>Dễ nhầm:</strong> mẫu số add-1 cộng <code>|V|</code>, không cộng 1. Không so perplexity trực tiếp giữa hai bộ tokenizer khác nhau.</p>
+            <details class="self-check"><summary>Tự kiểm tra: xác suất của chuỗi 2 token là 0.25 thì perplexity bằng bao nhiêu?</summary><p><code>PP = (1/0.25)^(1/2) = 2</code>. Nếu mô hình không smoothing gán xác suất 0 cho chuỗi, perplexity là vô hạn.</p></details>
+          </article>
+
+          <article class="topic" id="hmm">
+            <p class="topic-number">Chủ đề 04</p>
+            <h3>HMM, POS tagging và Viterbi</h3>
+            <p>Trong HMM cho POS tagging, <strong>observations</strong> là từ nhìn thấy, <strong>hidden states</strong> là nhãn từ loại cần suy ra. <strong>Transition</strong> là xác suất nhãn sau theo nhãn trước; <strong>emission</strong> là xác suất sinh từ khi biết nhãn.</p>
+            <pre class="formula"><code>A[i,j] = P(tag_j | tag_i)
+B[j,w] = P(word_w | tag_j)
+
+Viterbi:
+v_t(j) = max_i(v_(t-1)(i) * A[i,j]) * B[j,w_t]</code></pre>
+            <p><strong>Viterbi</strong> dùng quy hoạch động và backpointer để tìm chuỗi state có xác suất lớn nhất; độ phức tạp thường là <code>O(T × |S|²)</code>. <strong>Forward</strong> cộng trên các đường đi để tính likelihood; <strong>forward-backward</strong> tính posterior và hỗ trợ Baum–Welch/EM để học tham số.</p>
+            <p class="study-pitfall"><strong>Dễ nhầm:</strong> Viterbi lấy <code>max</code> cho đường đi tốt nhất; Forward lấy tổng trên các đường đi. Transition và emission có chiều điều kiện khác nhau.</p>
+            <details class="self-check"><summary>Tự kiểm tra: P(“book” | NOUN) là transition hay emission?</summary><p><strong>Emission</strong>: xác suất quan sát từ “book” khi hidden state là NOUN. <code>P(VERB | NOUN)</code> mới là transition.</p></details>
+          </article>
+
+          <article class="topic" id="vector">
+            <p class="topic-number">Chủ đề 05</p>
+            <h3>Bag-of-words, TF-IDF và phân loại</h3>
+            <p><strong>Bag-of-words</strong> biểu diễn tài liệu bằng số lần xuất hiện từ, thường bỏ qua thứ tự. <strong>TF-IDF</strong> tăng trọng số từ phổ biến trong một tài liệu nhưng hiếm trên cả tập.</p>
+            <pre class="formula"><code>Một quy ước TF-IDF cơ bản:
+TF(t,d) = count(t,d) / số token trong d
+IDF(t) = log(N / DF(t))
+TF-IDF = TF * IDF
+
+cos(u,v) = dot(u,v) / (norm(u) * norm(v))</code></pre>
+            <div class="worked-example">Có 100 tài liệu; từ “neuron” nằm trong 2 tài liệu thì <code>IDF=log(50)</code>. Từ xuất hiện trong cả 100 tài liệu có <code>IDF=log(1)=0</code> theo công thức cơ bản trên.</div>
+            <p><strong>Cosine</strong> so hướng của hai vector; cần xử lý riêng vector có norm bằng 0. <strong>Naive Bayes</strong> giả định các feature độc lập có điều kiện khi đã biết class, rồi chọn class có posterior lớn nhất.</p>
+            <p class="study-pitfall"><strong>Dễ nhầm:</strong> thư viện có thể dùng TF thô, IDF smoothing hoặc chuẩn hóa L2; luôn theo công thức đề cho. Chỉ fit vocabulary/IDF trên tập train để tránh rò rỉ dữ liệu test.</p>
+            <details class="self-check"><summary>Tự kiểm tra: từ xuất hiện trong ít tài liệu có IDF cao hay thấp?</summary><p><strong>Cao hơn</strong> khi giữ nguyên N. Từ đó thường giúp phân biệt tài liệu tốt hơn từ có mặt ở hầu hết tài liệu.</p></details>
+          </article>
+
+          <article class="topic" id="embedding">
+            <p class="topic-number">Chủ đề 06</p>
+            <h3>Word embeddings: CBOW và Skip-gram</h3>
+            <p><strong>Embedding</strong> ánh xạ từ thành vector số thực đặc. Khác one-hot, embedding học được có thể đặt các từ có cách dùng tương tự gần nhau.</p>
+            <div class="worked-example">Trong “I love natural language processing”: lấy “natural” làm từ trung tâm. <strong>CBOW</strong> dùng các từ ngữ cảnh để dự đoán “natural”; <strong>Skip-gram</strong> dùng “natural” để dự đoán các từ ngữ cảnh.</div>
+            <p>Ghi nhớ chiều dự đoán: <strong>CBOW = context → center</strong>; <strong>Skip-gram = center → context</strong>. Negative sampling và hierarchical softmax là các cách giảm chi phí huấn luyện Word2Vec.</p>
+            <p class="study-pitfall"><strong>Dễ nhầm:</strong> Word2Vec cổ điển cho một từ một vector cố định. Embedding theo ngữ cảnh có thể biểu diễn “bank” khác nhau trong “river bank” và “bank account”.</p>
+            <details class="self-check"><summary>Tự kiểm tra: từ một từ trung tâm dự đoán các từ xung quanh là mô hình nào?</summary><p><strong>Skip-gram.</strong> Đừng đảo chiều với CBOW.</p></details>
+          </article>
+
+          <article class="topic" id="cu-phap">
+            <p class="topic-number">Chủ đề 07</p>
+            <h3>POS, NER, dependency và CKY</h3>
+            <p><strong>POS</strong> gán từ loại như NOUN, VERB, ADJ. <strong>NER</strong> nhận diện thực thể như PERSON, ORG, GPE. <strong>Dependency parsing</strong> tìm quan hệ head–dependent; <strong>constituency parsing</strong> nhóm các từ thành ngữ đoạn NP, VP...</p>
+            <ul>
+              <li><code>nsubj</code>: chủ ngữ; <code>dobj</code> trong một số hệ nhãn hoặc <code>obj</code>: tân ngữ; <code>amod</code>: tính từ bổ nghĩa.</li>
+              <li>IOB: <code>B-PER</code> bắt đầu thực thể người; <code>I-PER</code> tiếp tục thực thể; <code>O</code> nằm ngoài.</li>
+              <li>CNF thường có luật <code>A → BC</code> hoặc <code>A → a</code>; một số định nghĩa cho phép thêm <code>S → ε</code> với điều kiện riêng.</li>
+              <li>CKY phân tích bottom-up bằng quy hoạch động với grammar CNF; độ phức tạp điển hình <code>O(n³ × |G|)</code>.</li>
+            </ul>
+            <div class="worked-example">“Lan works at FPT”: “Lan” có thể là <code>PROPN</code> theo POS, <code>PERSON</code> theo NER, và chủ ngữ theo dependency. Ba nhãn trả lời ba câu hỏi khác nhau.</div>
+            <details class="self-check"><summary>Tự kiểm tra: nhận diện “New York” là địa danh thuộc POS hay NER?</summary><p><strong>NER.</strong> POS nói về từ loại; NER nhận diện cụm thực thể và loại thực thể.</p></details>
+          </article>
+
+          <article class="topic" id="ngu-nghia">
+            <p class="topic-number">Chủ đề 08</p>
+            <h3>WordNet, quan hệ nghĩa và WSD</h3>
+            <p><strong>Synset</strong> là nhóm từ đồng nghĩa gắn với một nghĩa cụ thể trong WordNet. Một từ đa nghĩa có thể thuộc nhiều synset. <strong>Word Sense Disambiguation (WSD)</strong> chọn nghĩa phù hợp với ngữ cảnh.</p>
+            <ul>
+              <li><strong>Hypernym:</strong> khái niệm khái quát hơn. “Animal” là hypernym của “dog”.</li>
+              <li><strong>Hyponym:</strong> khái niệm cụ thể hơn. “Dog” là hyponym của “animal”.</li>
+              <li><strong>Meronym:</strong> quan hệ bộ phận, như “wheel” là bộ phận của “car”.</li>
+              <li><strong>Lesk:</strong> chọn nghĩa dựa trên mức trùng khớp giữa định nghĩa của nghĩa đó và ngữ cảnh.</li>
+            </ul>
+            <p class="study-pitfall"><strong>Dễ nhầm:</strong> “dog là một loại animal” là quan hệ is-a; “wheel là bộ phận của car” là part-of.</p>
+            <details class="self-check"><summary>Tự kiểm tra: với “rose” và “flower”, từ nào là hypernym?</summary><p><strong>Flower</strong> là hypernym vì rộng hơn; rose là hyponym vì là một loại flower.</p></details>
+          </article>
+
+          <article class="topic" id="chu-de">
+            <p class="topic-number">Chủ đề 09</p>
+            <h3>Topic modeling: LDA và LSA</h3>
+            <p><strong>LDA (Latent Dirichlet Allocation)</strong> mô hình hóa mỗi document là phân phối trên nhiều topic, mỗi topic là phân phối trên vocabulary. Đây là topic modeling, không phải nhãn từ loại hay supervised classification.</p>
+            <pre class="formula"><code>theta_d: phân phối topic của document d
+phi_k:   phân phối từ của topic k
+alpha:   Dirichlet prior cho theta
+beta/eta: Dirichlet prior cho phi</code></pre>
+            <p>Trong trường hợp prior đối xứng, <strong>alpha nhỏ</strong> khuyến khích document tập trung vào ít topic; <strong>beta nhỏ</strong> khuyến khích topic tập trung vào ít từ. Prior lớn hơn hướng tới phân phối đều hơn.</p>
+            <p><strong>LSA</strong> dùng phân rã SVD, thường trên ma trận TF-IDF, để tìm không gian chủ đề tiềm ẩn. LSA là cách phân rã ma trận; LDA là mô hình sinh xác suất.</p>
+            <details class="self-check"><summary>Tự kiểm tra: alpha của LDA liên quan document–topic hay topic–word?</summary><p><strong>Document–topic.</strong> Beta/eta liên quan topic–word. Một document không bị bắt buộc chỉ có một topic.</p></details>
+          </article>
+
+          <article class="topic" id="attention">
+            <p class="topic-number">Chủ đề 10</p>
+            <h3>Từ RNN, LSTM đến Attention và Transformer</h3>
+            <p><strong>RNN</strong> cập nhật hidden state theo từng bước chuỗi; có thể gặp vanishing/exploding gradient và khó học phụ thuộc xa. <strong>LSTM</strong> thêm cell state cùng các cổng forget, input, output để điều khiển luồng thông tin.</p>
+            <pre class="formula"><code>Scaled dot-product attention:
+Attention(Q,K,V) = softmax(QK^T / sqrt(d_k))V</code></pre>
+            <p><strong>Q (query)</strong> so với <strong>K (key)</strong> để tạo điểm liên quan; softmax chuyển điểm thành trọng số; trọng số dùng để trộn <strong>V (value)</strong>. Chia cho <code>sqrt(d_k)</code> giúp kiểm soát độ lớn của dot product.</p>
+            <p><strong>Self-attention</strong> lấy Q, K, V từ cùng chuỗi. Multi-head học nhiều kiểu quan hệ. Transformer dùng thông tin vị trí để biểu diễn thứ tự; causal mask ngăn token nhìn tương lai khi cần dự đoán tự hồi quy.</p>
+            <p class="study-pitfall"><strong>Dễ nhầm:</strong> huấn luyện Transformer có thể xử lý nhiều vị trí song song; sinh tự hồi quy vẫn thường phải tạo token lần lượt.</p>
+            <details class="self-check"><summary>Tự kiểm tra: forget gate của LSTM quyết định điều gì?</summary><p>Điều chỉnh phần thông tin từ <strong>cell state cũ</strong> được giữ lại. Input gate điều khiển cập nhật mới; output gate điều khiển thông tin đưa ra hidden state.</p></details>
+          </article>
+
+          <article class="topic" id="danh-gia">
+            <p class="topic-number">Chủ đề 11</p>
+            <h3>Precision, recall, F1, BLEU và ROUGE</h3>
+            <p><strong>TP</strong>: dự đoán dương đúng; <strong>FP</strong>: dự đoán dương sai; <strong>FN</strong>: mẫu dương thật bị bỏ sót. Precision hỏi “trong số dự đoán dương, đúng bao nhiêu?”; recall hỏi “bắt được bao nhiêu mẫu dương thật?”.</p>
+            <pre class="formula"><code>Precision = TP / (TP + FP)
+Recall    = TP / (TP + FN)
+F1        = 2 * Precision * Recall / (Precision + Recall)</code></pre>
+            <div class="worked-example"><code>TP=8, FP=2, FN=4</code>: precision = <code>8/10 = 0.8</code>; recall = <code>8/12 ≈ 0.667</code>; F1 ≈ <code>0.727</code>.</div>
+            <p><strong>BLEU</strong> thường dùng đánh giá dịch máy: modified n-gram precision kết hợp brevity penalty để phạt câu quá ngắn. <strong>ROUGE</strong> thường dùng đánh giá tóm tắt, so độ trùng lặp với tham chiếu; có các biến thể và có thể báo precision/recall/F1.</p>
+            <p class="study-pitfall"><strong>Dễ nhầm:</strong> F1 là trung bình điều hòa, không phải <code>(P+R)/2</code>. BLEU/ROUGE không đảm bảo văn bản đúng sự thật hoặc giữ đủ ý nghĩa.</p>
+            <details class="self-check"><summary>Tự kiểm tra: P=1 và R=0.5 thì F1 có bằng 0.75 không?</summary><p>Không. <code>F1=2×1×0.5/(1+0.5)=2/3≈0.667</code>. 0.75 là trung bình số học.</p></details>
+          </article>
+
+          <article class="topic" id="dien-ngon">
+            <p class="topic-number">Chủ đề 12</p>
+            <h3>Tóm tắt, coreference và tính mạch lạc</h3>
+            <p><strong>Extractive summarization</strong> chọn các câu/đoạn có sẵn. <strong>Abstractive summarization</strong> tạo cách diễn đạt mới. Pipeline extractive đơn giản: tách câu → biểu diễn/chấm điểm → chọn top K → sắp lại theo thứ tự gốc.</p>
+            <p><strong>Coreference resolution</strong> tìm các biểu thức cùng trỏ đến một thực thể. <strong>Anaphora resolution</strong> xử lý biểu thức tham chiếu về trước, ví dụ tìm “she” nói đến ai.</p>
+            <div class="worked-example">“Lan bought a book. She read it.” Trong cách hiểu thông thường, “She” trỏ về Lan và “it” trỏ về cuốn sách.</div>
+            <p><strong>Cohesion</strong> là liên kết thể hiện bằng từ ngữ/ngữ pháp, như đại từ và từ nối. <strong>Coherence</strong> là tính mạch lạc về nghĩa và logic giữa các phần văn bản.</p>
+            <p class="study-pitfall"><strong>Dễ nhầm:</strong> nhiều từ nối không đảm bảo đoạn văn có logic; chọn câu điểm cao rồi giữ thứ tự điểm có thể làm bản tóm tắt khó đọc.</p>
+            <details class="self-check"><summary>Tự kiểm tra: lấy nguyên 3 câu từ văn bản gốc là extractive hay abstractive?</summary><p><strong>Extractive.</strong> Abstractive có thể diễn đạt lại hoặc sinh câu mới; không chỉ lấy nguyên các câu gốc.</p></details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="study-section" id="tai-lieu" aria-labelledby="tieu-de-tai-lieu">
+      <p class="eyebrow">Kho tài liệu của repo</p>
+      <h2 id="tieu-de-tai-lieu">Đọc tiếp và luyện thực hành</h2>
+      <p class="section-intro">Các bài Markdown và notebook bên dưới mở bản hiển thị trên GitHub để dễ đọc trên điện thoại. Chúng phản ánh phiên bản đã push lên nhánh main.</p>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <h3>8 buổi học nền tảng</h3>
+          <ol class="resource-list">
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/lessons/01_foundations/theory.md">Python cho NLP</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/lessons/02_regex_tokenization/theory.md">Regex và tokenization</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/lessons/03_frequency_rules/theory.md">Frequency và rule-based NLP</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/lessons/04_nltk_preprocessing/theory.md">NLTK và tiền xử lý</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/lessons/05_linguistics/theory.md">POS, NER và dependency</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/lessons/06_vectors_metrics/theory.md">Vector, xác suất và metric</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/lessons/07_applications/theory.md">Ứng dụng NLP</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/lessons/08_exam_strategy/theory.md">Chiến thuật thi PE/FE</a></li>
+          </ol>
+        </div>
+        <div class="resource-card">
+          <h3>Luyện đề và mã nguồn</h3>
+          <ul class="resource-list">
+            <li><a href="De_Thi_NLP301c_PE_FE.html#group-cheatsheet">Bảng tra và công thức trong cẩm nang</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/START_HERE.md">Bắt đầu bộ NLP_REBUILD</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/README.md">Lệnh chạy bài tập và test</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/exam/README.md">Hướng dẫn luyện đề mock</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/exam/fe_mock.py">60 câu FE có giải thích (chạy Python trên máy tính)</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP301c_PE_Practice/1_DE_BAI_VA_LUYEN_TAP/DE_BAI.md">Bài tập PE để tự làm</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/De_Thi_NLP301c_PE_FE_Tong_Hop.md">Bản Markdown tổng hợp đề</a></li>
+            <li><a href="De_Thi_NLP301c_PE_FE.pdf">Bản PDF tổng hợp</a></li>
+          </ul>
+        </div>
+        <div class="resource-card">
+          <h3>Notebook và tài liệu bổ sung</h3>
+          <ul class="resource-list">
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/note_nltk_spacy.ipynb">Notebook NLTK / spaCy</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/note.ipynb">Notebook ghi chú</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/tree/main/Sample">Thư mục bài mẫu</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/PROGRESS.md">Nhật ký tiến độ và lỗi sai</a></li>
+            <li><a href="https://github.com/danggvuu/NLP302c">Toàn bộ repository</a></li>
+          </ul>
+          <p>GitHub Pages phục vụ trang tĩnh. Đọc code được trên điện thoại; chạy bài Python và test cần môi trường Python riêng.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="study-section" id="hoc-mo-rong" aria-labelledby="tieu-de-mo-rong">
+      <p class="eyebrow">Khi cần hiểu sâu hơn</p>
+      <h2 id="tieu-de-mo-rong">Các website học NLP nên mở cùng</h2>
+      <p class="section-intro">Nguồn tiếng Anh từ tác giả hoặc dự án chính thức. Chọn đúng phần đang học; không cần đọc hết trước khi làm bài trong repo.</p>
+      <ul class="external-resources">
+        <li><a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing</a><span>Sách của Jurafsky &amp; Martin: n-gram, embeddings, HMM, parsing, Transformer và diễn ngôn.</span></li>
+        <li><a href="https://www.nltk.org/book/">NLTK Book</a><span>Python cho xử lý ngôn ngữ, corpus, tagging, phân loại và phân tích câu.</span></li>
+        <li><a href="https://spacy.io/usage/spacy-101">spaCy 101</a><span>Ví dụ về token, POS, dependency, NER và pipeline.</span></li>
+        <li><a href="https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction">scikit-learn: Text feature extraction</a><span>Đối chiếu CountVectorizer, TF-IDF và các quy ước tính trong thư viện.</span></li>
+        <li><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face LLM Course</a><span>Học thêm Transformer và ứng dụng sau phần NLP nền tảng; cần kiến thức Python.</span></li>
+      </ul>
+    </section>
+
+    <section class="study-section phone-guide" aria-labelledby="hoc-dien-thoai">
+      <h2 id="hoc-dien-thoai">Để học trên điện thoại</h2>
+      <ol>
+        <li>Sau khi deploy, mở địa chỉ GitHub Pages trong Safari hoặc Chrome.</li>
+        <li>Thêm trang vào màn hình chính hoặc bookmark để mở lại nhanh. Trong Safari, tìm ở menu chia sẻ; trong Chrome, tìm trong menu trình duyệt.</li>
+        <li>Mỗi lần học, chọn một chủ đề trong mục lục; làm câu tự kiểm tra trước khi mở đáp án.</li>
+      </ol>
+      <p>Trang hoạt động qua mạng, chưa hỗ trợ học offline. Tiến độ ở trang A–Z chỉ lưu trong trình duyệt hiện tại, không tự đồng bộ giữa điện thoại và máy tính.</p>
+      <a href="https://github.com/danggvuu/NLP302c/blob/main/README.md">Xem README hướng dẫn deploy GitHub Pages từng bước</a>
+    </section>
+  </main>
+
+  <footer class="study-footer">
+    <p>NLP301c / Tài liệu tự học PE &amp; FE</p>
+    <a href="#noi-dung">Về đầu trang</a>
+  </footer>
+</body>
+</html>

@@ -557,15 +557,26 @@
         /* Responsive Mobile */
         @media (max-width: 768px) {
             .header-inner { flex-direction: column; align-items: stretch; }
-            .search-box { max-width: 100%; }
+            .brand-cluster { flex-wrap: wrap; }
+            .search-box { max-width: 100%; min-width: 0; }
+            .search-box input { font-size: 16px; }
             .hero { padding: 22px 18px; }
             .hero h1 { font-size: 1.45rem; }
             .exam-body { padding: 16px; }
             .q-content { padding: 14px; }
+            .styled-table { display: block; overflow-x: auto; }
+            .styled-table th, .styled-table td { min-width: 150px; }
         }
+        .content-group { scroll-margin-top: 240px; }
     </style>
+    <link rel="stylesheet" href="study.css">
 </head>
 <body>
+    <nav class="portal-nav" aria-label="Các trang học NLP">
+        <a href="index.html">Trang chủ &amp; FE</a>
+        <a href="HUONG_DAN_HOC_VA_LUYEN_THI_A_TO_Z.html">Lộ trình A–Z</a>
+        <a href="De_Thi_NLP301c_PE_FE.html" aria-current="page">Kho đề PE / FE</a>
+    </nav>
 
     <!-- Sticky Navigation -->
     <header class="top-header">
@@ -600,16 +611,16 @@
 
         <!-- Navigation Tabs -->
         <nav class="tab-nav" role="tablist">
-            <button class="tab-btn active" onclick="switchTab('all', this)">
+            <button class="tab-btn active" data-mode="all" role="tab" aria-selected="true" aria-controls="mainContent" onclick="switchTab('all', this)">
                 📚 Tất Cả Nội Dung <span class="tab-count">9 Đề</span>
             </button>
-            <button class="tab-btn" onclick="switchTab('pe', this)">
+            <button class="tab-btn" data-mode="pe" role="tab" aria-selected="false" aria-controls="group-pe" onclick="switchTab('pe', this)">
                 💻 Đề Thi Thực Hành PE <span class="tab-count">6 Đề (24 Câu)</span>
             </button>
-            <button class="tab-btn" onclick="switchTab('fe', this)">
+            <button class="tab-btn" data-mode="fe" role="tab" aria-selected="false" aria-controls="group-fe" onclick="switchTab('fe', this)">
                 📝 Đề Thi Cuối Kỳ FE <span class="tab-count">3 Đề (180 Câu)</span>
             </button>
-            <button class="tab-btn" onclick="switchTab('cheatsheet', this)">
+            <button class="tab-btn" data-mode="cheatsheet" role="tab" aria-selected="false" aria-controls="group-cheatsheet" onclick="switchTab('cheatsheet', this)">
                 ⚡ Cẩm Nang &amp; Công Thức <span class="tab-count">Cheat Sheet</span>
             </button>
         </nav>
@@ -1829,8 +1840,12 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
     <!-- Script for Tabs, Copy, Search, Collapse -->
     <script>
         function switchTab(mode, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
 
             const groupPE = document.getElementById('group-pe');
             const groupFE = document.getElementById('group-fe');
@@ -1853,6 +1868,9 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                 groupFE.style.display = 'none';
                 groupCS.style.display = 'block';
             }
+            const hash = mode === 'all' ? '' : '#group-' + mode;
+            history.replaceState(null, '', location.pathname + location.search + hash);
+            filterContent();
         }
 
         function toggleCard(header) {
@@ -1888,7 +1906,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
             const cards = document.querySelectorAll('.question-card, .fe-topic-card, .exam-section');
 
             cards.forEach(card => {
-                const text = card.innerText.toLowerCase();
+                const text = card.textContent.toLowerCase();
                 const tags = card.getAttribute('data-tags') || '';
                 if (!q || text.includes(q) || tags.includes(q)) {
                     card.style.display = '';
@@ -1897,6 +1915,15 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                 }
             });
         }
+
+        function selectTabFromHash() {
+            const mode = location.hash.replace('#group-', '');
+            const button = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.dataset.mode === mode);
+            if (button) switchTab(mode, button);
+        }
+
+        window.addEventListener('hashchange', selectTabFromHash);
+        selectTabFromHash();
     </script>
 </body>
 </html>
