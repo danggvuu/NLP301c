@@ -592,7 +592,7 @@
                 <span class="brand-badge">FU EXAM ARCHIVE</span>
                 <div>
                     <div class="brand-title">NLP301c: Toàn Bộ Đề Thi PE & FE</div>
-                    <div class="brand-sub">Tổng hợp đầy đủ 6 Đề PE (Code Python) + 3 Đề FE (180 Câu Trắc Nghiệm)</div>
+                    <div class="brand-sub">6 Đề PE (Code Python) + 3 Nhóm Nội Dung FE</div>
                 </div>
             </div>
             <div class="search-box">
@@ -607,10 +607,10 @@
         <div class="hero">
             <span class="hero-tag">🎓 NATURAL LANGUAGE PROCESSING (FPT UNIVERSITY)</span>
             <h1>Cẩm Nang Trọn Bộ Đề Thi Môn NLP301c</h1>
-            <p>Trích xuất đầy đủ và biên tập chi tiết từ cộng đồng FuExam. Gồm 6 đề thực hành Practical Exam (PE) kèm code Python chuẩn chỉ, giải thích thuật toán, test case mẫu; cùng 3 đề Final Exam (FE) 180 câu trắc nghiệm lý thuyết trọng tâm và công thức tính nhanh.</p>
+            <p>Kho ôn tập gồm 6 đề thực hành PE kèm code Python mẫu, giải thích và test case; phần FE bên dưới là các cụm kiến thức được tổng hợp theo 3 nhãn đề, không phải nguyên văn 180 câu hỏi riêng biệt. Xem trang chủ để học lý thuyết đã đối chiếu với 60 câu mock có đáp án.</p>
             <div class="hero-stats">
                 <div class="stat-badge">💻 <strong>6 Đề PE</strong> Full Code & Test</div>
-                <div class="stat-badge">📝 <strong>3 Đề FE</strong> 180 Câu Trắc Nghiệm</div>
+                <div class="stat-badge">📝 <strong>3 Nhóm FE</strong> Tóm tắt kiến thức</div>
                 <div class="stat-badge">⚡ <strong>100%</strong> Python 3 Chuẩn</div>
                 <div class="stat-badge">📱 <strong>Responsive</strong> Hỗ trợ Laptop & Điện Thoại</div>
             </div>
@@ -625,7 +625,7 @@
                 💻 Đề Thi Thực Hành PE <span class="tab-count">6 Đề (24 Câu)</span>
             </button>
             <button class="tab-btn" data-mode="fe" role="tab" aria-selected="false" aria-controls="group-fe" onclick="switchTab('fe', this)">
-                📝 Đề Thi Cuối Kỳ FE <span class="tab-count">3 Đề (180 Câu)</span>
+                📝 Nội Dung Ôn FE <span class="tab-count">3 Nhóm</span>
             </button>
             <button class="tab-btn" data-mode="cheatsheet" role="tab" aria-selected="false" aria-controls="group-cheatsheet" onclick="switchTab('cheatsheet', this)">
                 ⚡ Cẩm Nang &amp; Công Thức <span class="tab-count">Cheat Sheet</span>
@@ -1501,7 +1501,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
             <!-- ============================================== -->
             <div class="content-group" id="group-fe">
                 <h2 style="font-size:1.4rem; font-weight:800; color:var(--dark); margin: 32px 0 16px 0; display:flex; align-items:center; gap:8px;">
-                    📝 PHẦN II: TỔNG HỢP 3 ĐỀ THI CUỐI KỲ FE (180 CÂU TRẮC NGHIỆM TRỌNG TÂM)
+                    📝 PHẦN II: BA NHÓM NỘI DUNG ÔN TẬP FE
                 </h2>
 
                 <!-- ĐỀ FE 1: SU26 RE -->
@@ -1563,7 +1563,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                                 <div class="fe-item-desc">
                                     <strong>Laplace (Add-1):</strong> Thêm 1 vào tử số và \(|V|\) vào mẫu số:
                                     <div class="formula-callout">\(P_{\text{Laplace}}(w_i | w_{i-1}) = \frac{C(w_{i-1}, w_i) + 1}{C(w_{i-1}) + |V|}\)</div>
-                                    <strong>Kneser-Ney Smoothing:</strong> Kỹ thuật làm mượt N-gram hiệu quả nhất, tính toán dựa trên xác suất tiếp nối (Continuation Probability).
+                                    <strong>Kneser-Ney Smoothing:</strong> Kết hợp discounting với xác suất tiếp nối theo số ngữ cảnh khác nhau. Hiệu quả phụ thuộc dữ liệu và cách đánh giá, không phải luôn tốt nhất cho mọi thiết lập.
                                 </div>
                             </div>
                         </div>
@@ -1603,7 +1603,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                                 <div class="fe-item-title">Word2Vec: Skip-Gram vs CBOW</div>
                                 <div class="fe-item-desc">
                                     <strong>CBOW (Continuous Bag-of-Words):</strong> Dự đoán từ trung tâm dựa vào ngữ cảnh xung quanh. Huấn luyện nhanh hơn trên tập dữ liệu lớn.<br>
-                                    <strong>Skip-Gram:</strong> Từ từ trung tâm dự đoán các từ ngữ cảnh. Hoạt động cực tốt với tập dữ liệu nhỏ và biểu diễn tốt các từ hiếm (rare words).<br>
+                                    <strong>Skip-Gram:</strong> Từ trung tâm dự đoán các từ ngữ cảnh. Chất lượng biểu diễn từ hiếm phụ thuộc dữ liệu, lấy mẫu và huấn luyện; không đảm bảo tốt chỉ vì corpus nhỏ.<br>
                                     Tối ưu hóa tính toán: <em>Negative Sampling</em> và <em>Hierarchical Softmax</em>.
                                 </div>
                             </div>

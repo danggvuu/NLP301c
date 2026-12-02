@@ -648,6 +648,8 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
 
 # PHẦN II: TỔNG HỢP 3 ĐỀ THI CUỐI KỲ FE (180 CÂU TRẮC NGHIỆM)
 
+> **Lưu ý về nguồn:** phần này lưu các cụm kiến thức theo nhãn đề và cấu trúc 60 câu/đề được tài liệu nêu; không chứa nguyên văn 180 câu hỏi riêng biệt để kiểm chứng. Bộ câu hỏi trắc nghiệm đầy đủ hiện có trong repo là 60 câu tự luyện ở `NLP_REBUILD/exam/fe_mock.py`. Bản lý thuyết đã rà soát và ánh xạ theo từng câu mock nằm ở [trang chủ học FE](index.html#ly-thuyet-fe).
+
 > **Cấu trúc bài thi FE môn NLP301c:**
 > - Hình thức thi: Trắc nghiệm khách quan trên máy (EOS / Exam Client).
 > - Số lượng câu hỏi: **60 câu / đề**.
@@ -672,7 +674,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
      $$P(w_i | w_{i-1}) = \frac{C(w_{i-1}, w_i)}{C(w_{i-1})}$$
    - *Độ đo Perplexity (PP):* Đánh giá chất lượng mô hình ngôn ngữ:
      $$PP(W) = P(w_1, w_2, ..., w_N)^{-\frac{1}{N}}$$
-     *(Mô hình càng tốt thì Perplexity càng thấp).*
+     *(Perplexity thấp hơn tốt hơn về dự đoán xác suất khi so trên cùng dữ liệu held-out, tokenizer, vocabulary/OOV policy và quy ước đếm token).*
    - *Kỹ thuật làm mượt (Smoothing):* Laplace (Add-1), Add-$k$, Good-Turing, Kneser-Ney Smoothing (xét khả năng xuất hiện như một từ tiếp nối mới).
 
 3. **Câu 21 – 30: Gán nhãn từ loại (POS Tagging) & Hidden Markov Model (HMM)**
@@ -685,7 +687,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
      $$\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \log\left(\frac{|D|}{|\{d \in D : t \in d\}|}\right)$$
    - *Naïve Bayes Classifier:* Giả định độc lập có điều kiện giữa các từ khi biết lớp $C$.
    - *Word2Vec:*
-     + Skip-gram: Từ từ trung tâm dự đoán từ ngữ cảnh ($w_t \rightarrow w_{t-k}, ..., w_{t+k}$). Phù hợp với tập dữ liệu nhỏ và từ hiếm.
+     + Skip-gram: Từ trung tâm dự đoán từ ngữ cảnh ($w_t \rightarrow w_{t-k}, ..., w_{t+k}$). Kết quả với từ hiếm phụ thuộc corpus, lấy mẫu và huấn luyện; không được bảo đảm chỉ vì dữ liệu nhỏ.
      + CBOW (Continuous Bag-of-Words): Từ ngữ cảnh dự đoán từ trung tâm. Tốc độ huấn luyện nhanh hơn.
      + Negative Sampling & Hierarchical Softmax để tối ưu tính toán.
 
