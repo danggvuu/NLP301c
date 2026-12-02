@@ -36,8 +36,8 @@
       <div class="resource-grid">
         <a class="resource-card" href="#ly-thuyet-fe">
           <span class="card-label">Đọc trên điện thoại</span>
-          <h3>16 chủ đề lý thuyết FE</h3>
-          <p>Đối chiếu 60 câu mock: giải thích bản chất, ví dụ từng bước, công thức và câu tự kiểm tra.</p>
+          <h3>24 chủ đề lý thuyết FE</h3>
+          <p>16 chủ đề từ 60 câu mock và 8 phần bổ sung từ bộ thẻ: giải thích bản chất, ví dụ, công thức và 56 câu tự kiểm tra.</p>
         </a>
         <a class="resource-card" href="HUONG_DAN_HOC_VA_LUYEN_THI_A_TO_Z.html">
           <span class="card-label">Học theo thứ tự</span>
@@ -62,10 +62,11 @@
 
     <section class="study-section" id="ly-thuyet-fe" aria-labelledby="tieu-de-fe">
       <p class="eyebrow">Hiểu trước, nhớ sau</p>
-      <h2 id="tieu-de-fe">Lý thuyết FE theo 16 chủ đề</h2>
+      <h2 id="tieu-de-fe">Lý thuyết FE theo 24 chủ đề</h2>
       <p class="section-intro">Mỗi phần nêu điều cần hiểu, cách làm ví dụ và lỗi thường gặp. Mã câu mock dùng thứ tự gốc trong QUESTIONS, không phải số thứ tự của một lượt làm đề đã xáo.</p>
       <aside class="study-note" id="pham-vi-fe">
         <strong>Phạm vi đối chiếu:</strong> 60 câu trắc nghiệm trong <a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/exam/fe_mock.py">fe_mock.py</a> và các cụm kiến thức FE trong <a href="https://github.com/danggvuu/NLP302c/blob/main/De_Thi_NLP301c_PE_FE_Tong_Hop.md#phần-ii-tổng-hợp-3-đề-thi-cuối-kỳ-fe-180-câu-trắc-nghiệm">bản tổng hợp đề</a>. Bản tổng hợp không cung cấp nguyên văn 180 câu hỏi riêng biệt; không thể coi đó là 180 câu đã được kiểm chứng. Đây là tài liệu tự học, cần đối chiếu thêm đề cương của giảng viên.
+        <p>Từ chủ đề 17: bổ sung theo bản sao bộ thẻ NLP301c có nhãn “195 thuật ngữ” do người học cung cấp. Bản sao có câu lặp, đáp án đáng ngờ và đoạn mất ký hiệu; số 195 không được coi là 195 câu độc lập đã xác minh. Xem <a href="#dinh-chinh-the">các thẻ cần đính chính</a> trước khi học thuộc đáp án.</p>
       </aside>
       <div class="theory-layout">
         <nav class="theory-toc" aria-label="Mục lục lý thuyết FE">
@@ -87,7 +88,16 @@
             <li><a href="#attention">Attention &amp; Transformer</a></li>
             <li><a href="#danh-gia">F1, BLEU &amp; ROUGE</a></li>
             <li><a href="#dien-ngon">Tóm tắt &amp; diễn ngôn</a></li>
+            <li><a href="#nlp-tong-quan">NLP, NLU/NLG &amp; approaches</a></li>
+            <li><a href="#corpus-pipeline">Corpus &amp; pipeline</a></li>
+            <li><a href="#hinh-thai-mo-rong">Morpheme &amp; morphotactics</a></li>
+            <li><a href="#regex-automata">Regex, FSA &amp; FST</a></li>
+            <li><a href="#mo-ho-ngu-canh">Ambiguity &amp; pragmatics</a></li>
+            <li><a href="#tac-vu-ngon-ngu">Parsing, IR/IE &amp; speech</a></li>
+            <li><a href="#xac-suat-dem">Xác suất &amp; đếm N-gram</a></li>
+            <li><a href="#bieu-dien-hoc-may">Biểu diễn, SVD &amp; K-means</a></li>
           </ol>
+          <a href="#dinh-chinh-the">Đáp án cần kiểm tra lại</a>
         </nav>
 
         <div class="theory-content">
@@ -155,7 +165,7 @@ PP = P(w1,...,wN)^(-1/N)
             <p><strong>Các tên cần phân biệt trong bản tổng hợp:</strong> add-k dùng <code>(C(h,w)+k)/(C(h)+k|V|)</code>; Good–Turing dùng thống kê “có bao nhiêu sự kiện xuất hiện r lần” để điều chỉnh count. Backoff lùi về context ngắn hơn khi cần; interpolation trộn dự đoán từ nhiều độ dài context với các trọng số thích hợp.</p>
             <div class="worked-example"><strong>Laplace:</strong> dùng số đếm ở chủ đề 03 và <code>|V|=5</code>: <code>P(love|I)=(3+1)/(10+5)=4/15</code>. Một từ chưa từng theo sau “I” có xác suất <code>1/15</code>, không còn bằng 0.</div>
             <p><strong>Kneser–Ney</strong> kết hợp discounting với continuation probability: một từ xuất hiện sau nhiều ngữ cảnh khác nhau là ứng viên tiếp nối tổng quát hơn. Không chỉ nhìn tổng số lần từ xuất hiện; ví dụ một từ rất hay xuất hiện trong một cụm cố định chưa chắc phù hợp với nhiều context.</p>
-            <p><strong>Perplexity</strong> đo mức bất ngờ trung bình khi mô hình dự đoán chuỗi. Trên cùng dữ liệu test, cùng tokenizer/vocabulary và quy ước đếm N, PP thấp hơn là tốt hơn về dự đoán xác suất. Nó không trực tiếp đo độ đúng của nội dung câu trả lời.</p>
+            <p><strong>Perplexity</strong> đo mức bất ngờ trung bình khi mô hình dự đoán chuỗi. Trên cùng dữ liệu test, cùng tokenizer/vocabulary, chính sách xử lý từ ngoài từ vựng (OOV) và quy ước đếm N, PP thấp hơn là tốt hơn về dự đoán xác suất. Nó không trực tiếp đo độ đúng của nội dung câu trả lời.</p>
             <div class="worked-example"><strong>Tính PP:</strong> chuỗi 2 token có xác suất <code>0.25</code> thì <code>PP=(1/0.25)^(1/2)=2</code>. Nếu xác suất chỉ còn <code>0.0625</code>, cùng N=2 cho PP=4: mô hình bất ngờ hơn.</div>
             <p class="study-pitfall"><strong>Dễ nhầm:</strong> một xác suất thành phần bằng 0 làm xác suất cả chuỗi bằng 0 và PP vô hạn theo giới hạn. Không kết luận mô hình tốt vì PP train thấp; cần held-out/test. Log cơ số 2 đi với <code>2^H</code>, log tự nhiên đi với <code>exp(H)</code>.</p>
             <details class="self-check"><summary>Tự kiểm tra 1: vì sao mẫu số Laplace cộng |V| chứ không cộng 1?</summary><p>Vì có <strong>|V| ứng viên</strong>, mỗi ứng viên được cộng 1 vào count. Nếu chỉ cộng 1 ở mẫu số, tổng xác suất của các từ nói chung không bằng 1.</p></details>
@@ -397,8 +407,166 @@ BP = exp(1 - r/c)       if 0 &lt; c &lt;= r</code></pre>
             <details class="self-check"><summary>Tự kiểm tra 1: lấy nguyên 3 câu từ văn bản gốc là extractive hay abstractive?</summary><p><strong>Extractive.</strong> Viết lại bằng câu mới là hướng abstractive. Việc chọn lại thứ tự câu có thể ảnh hưởng tính mạch lạc.</p></details>
             <details class="self-check"><summary>Tự kiểm tra 2: tìm “she” đang chỉ ai thuộc anaphora hay TF-IDF?</summary><p><strong>Anaphora resolution.</strong> “Ai/cái gì được trỏ về” là antecedent. TF-IDF là phương pháp biểu diễn/trọng số term, không giải trực tiếp bài toán tham chiếu.</p></details>
           </article>
+
+          <article class="topic supplemental-topic" id="nlp-tong-quan" data-source="user-flashcards">
+            <p class="topic-number">Bổ sung 17</p>
+            <h3>NLP: cách tiếp cận, các mức phân tích và NLU/NLG</h3>
+            <p><strong>NLP (Natural Language Processing)</strong> nghiên cứu cách máy tính xử lý ngôn ngữ con người; liên quan AI, khoa học máy tính và ngôn ngữ học. Ứng dụng gồm dịch máy, phân loại, hỏi đáp, tìm kiếm, trích xuất và tóm tắt. NLU là hiểu/phân tích ngôn ngữ; NLG là tạo ngôn ngữ.</p>
+            <ul>
+              <li><strong>Symbolic / rule-based:</strong> biểu diễn tri thức bằng luật, từ điển và cấu trúc ký hiệu.</li>
+              <li><strong>Statistical / corpus-based:</strong> ước lượng mô hình từ dữ liệu và xác suất.</li>
+              <li><strong>Connectionist / neural:</strong> học biểu diễn và trọng số trong mạng neural.</li>
+              <li><strong>Hybrid:</strong> kết hợp các cách trên. Các nhóm không hoàn toàn tách biệt: mạng neural cũng có thể là mô hình xác suất học từ corpus.</li>
+            </ul>
+            <p><strong>Các mức phân tích:</strong> morphology/lexical xét cấu tạo và đơn vị từ; syntax xét cấu trúc câu; semantics xét nghĩa; discourse xét liên kết giữa các câu; pragmatics xét ý nghĩa trong tình huống giao tiếp. Đây là các mức phân tích, khác với danh sách cách tiếp cận symbolic/statistical/neural/hybrid.</p>
+            <p><strong>Ngôn ngữ nói:</strong> phonetics nghiên cứu việc tạo ra, truyền và cảm nhận âm lời nói; phonology nghiên cứu hệ thống âm và các mẫu/quy tắc của chúng trong một ngôn ngữ. Alan Turing là tác giả phép thử hội thoại thường gọi là Turing test; một cuộc hội thoại thuyết phục không tự chứng minh hệ thống hiểu đúng mọi điều.</p>
+            <p class="study-pitfall">“Outcome thinking” trong một số bộ thẻ thuộc cách dùng chữ NLP cho Neuro-Linguistic Programming. Không đồng nhất nó với Natural Language Processing trong môn AI. Các câu về mã sửa lỗi và giải mã convolutional code là bối cảnh viễn thông; Viterbi có ứng dụng ở đó nhưng không biến mọi câu về mã hóa thành lý thuyết ngôn ngữ.</p>
+            <details class="self-check"><summary>Tự kiểm tra 1: symbolic/statistical/neural là approaches hay các tầng cú pháp?</summary><p>Là các cách tiếp cận. Morphology, syntax, semantics, discourse và pragmatics là các mức/phạm vi phân tích.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 2: NLU và NLG khác nhau thế nào?</summary><p>NLU hướng tới phân tích/hiểu đầu vào; NLG hướng tới tạo đầu ra ngôn ngữ. Một hệ thống hội thoại có thể cần cả hai.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 3: phonology có phải nghiên cứu cấu tạo từ không?</summary><p>Không. Phonology xét hệ thống âm; morphology xét cấu tạo từ. Syntax xét cấu trúc câu, semantics/pragmatics xét nghĩa và cách hiểu trong ngữ cảnh.</p></details>
+            <p class="question-coverage">Nguồn đối chiếu: <a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing</a>; <a href="https://academic.oup.com/mind/article/LIX/236/433/986238">Turing, Computing Machinery and Intelligence (1950)</a>.</p>
+          </article>
+
+          <article class="topic supplemental-topic" id="corpus-pipeline" data-source="user-flashcards">
+            <p class="topic-number">Bổ sung 18</p>
+            <h3>Corpus, chuẩn hóa và pipeline phân loại văn bản</h3>
+            <p><strong>Corpus</strong> là tập dữ liệu ngôn ngữ được thu thập để nghiên cứu/xử lý, có thể là văn bản, lời nói hoặc bản chép lời; có hoặc không có annotation. Lexicon là kho mục từ/thông tin từ vựng; vocabulary là tập đơn vị mà một mô hình dùng. Review của khách hàng là dữ liệu văn bản phi cấu trúc, khác với một cột tuổi hoặc điểm đánh giá số.</p>
+            <p><strong>Preprocessing</strong> chuẩn bị dữ liệu: xử lý lỗi mã hóa, tách từ/câu, chuẩn hóa chữ, dấu câu và hình thái theo mục tiêu. Sentiment analysis là tác vụ dự đoán cảm xúc/đánh giá, không chỉ là một bước làm sạch. Chuẩn hóa có thể gộp nhiều dạng từ và giảm số feature, nhưng cũng có thể làm mất thông tin.</p>
+            <div class="worked-example">“run”, “runs”, “running” có thể được gộp về cùng lemma trong ngữ cảnh thích hợp. Điều này giảm số dạng phải biểu diễn; không có nghĩa mọi stemming đều cho từ có nghĩa hoặc mọi tác vụ đều nên lowercase.</div>
+            <p><strong>Pipeline phân loại:</strong> xác định nhãn và tiêu chí annotation; làm sạch phù hợp; biểu diễn thành feature; huấn luyện; chọn siêu tham số trên validation; cuối cùng đánh giá test. Thứ tự một số bước phụ thuộc thiết kế dữ liệu. Chuỗi cleaning → annotation → predictors → training → tuning trong thẻ là một ví dụ, không phải quy luật duy nhất.</p>
+            <p><strong>Tránh leakage:</strong> chia dữ liệu trước các bước học thống kê từ corpus; chỉ fit vocabulary, IDF, bộ chuẩn hóa học được và các phép giảm chiều trên train. Không dùng test để chọn mô hình. Corpus train quá hẹp có thể không tổng quát sang miền khác; thêm nhiều tầng mạng không tự bảo đảm kết quả tốt hơn.</p>
+            <p><strong>Supervised machine translation</strong> thường học từ parallel corpus gồm các câu nguồn–đích được căn chỉnh. Từ điển song ngữ có thể hỗ trợ, nhưng không thay thế chung cho dữ liệu cặp câu. “Labelled text” là lựa chọn gần đúng hơn nếu bộ đáp án chỉ cho plain text/labelled text/dictionary/vectors.</p>
+            <details class="self-check"><summary>Tự kiểm tra 1: corpus có phải danh sách tham số của mô hình không?</summary><p>Không. Corpus là dữ liệu ngôn ngữ; tham số là các giá trị mô hình học được hoặc được thiết lập. Corpus và lexicon cũng không phải cùng một khái niệm.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 2: fit TF-IDF trên toàn bộ train và test rồi chia có an toàn không?</summary><p>Không. Vocabulary và IDF đã nhìn thấy dữ liệu test. Fit trên train rồi dùng cùng phép biến đổi cho validation/test.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 3: dịch máy có giám sát chỉ cần một từ điển không?</summary><p>Không. Thiết lập điển hình cần các cặp câu hoặc đoạn nguồn–đích tương ứng; từ điển chỉ là một loại tài nguyên bổ trợ.</p></details>
+            <p class="question-coverage">Nguồn đối chiếu: <a href="https://www.nltk.org/book/ch02.html">NLTK Book: corpora</a>; <a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn: data leakage</a>; <a href="https://web.stanford.edu/~jurafsky/slp3/">SLP: machine translation</a>.</p>
+          </article>
+
+          <article class="topic supplemental-topic" id="hinh-thai-mo-rong" data-source="user-flashcards">
+            <p class="topic-number">Bổ sung 19</p>
+            <h3>Free/bound morphemes, morphotactics và phân tích hình thái</h3>
+            <p><strong>Free morpheme</strong> có thể đứng độc lập, như “book”; bound morpheme cần gắn với thành phần khác, như “un-”, “-s”, “-able”. Lexical/content morphemes gắn với nội dung từ vựng; functional/grammatical morphemes biểu thị quan hệ/chức năng ngữ pháp. Free/bound và lexical/functional là hai cách phân loại khác nhau.</p>
+            <p><strong>Open/closed class:</strong> danh từ, động từ, tính từ thường thuộc lớp mở; đại từ, mạo từ và liên từ thường thuộc lớp đóng. “the” là từ chức năng có thể đứng riêng trong văn bản, nên functional không đồng nghĩa bound. Phân loại một từ cụ thể vẫn cần ngữ cảnh và hệ nhãn.</p>
+            <p><strong>Morphotactics</strong> mô tả những morpheme nào có thể kết hợp và theo thứ tự nào. Một bộ phân tích hình thái có thể dùng lexicon, morphotactic constraints và quy tắc chính tả/biến đổi dạng bề mặt; đây là các thành phần có thể được cài bằng finite-state transducers, không phải tên gọi đồng nghĩa của nhau.</p>
+            <div class="worked-example">“unbelievable” có thể phân tích thành <code>un + believe + able</code>, với biến đổi chính tả bỏ “e”. Cả <code>un</code> lẫn <code>able</code> đều là morpheme. Câu trắc nghiệm chỉ cho chọn một trong hai mà không nói “prefix” hoặc “suffix” là thiếu chặt chẽ.</div>
+            <p><strong>Inflection trong tiếng Anh:</strong> các affix biến tố thường dạy ở mức nhập môn là suffix, như plural “-s” và past “-ed”. Tuy nhiên inflection còn có dạng bất quy tắc như “sing → sang”, “go → went”; không suy ra mọi biến tố đều chỉ là nối hậu tố. “do”, “eat”, “go” là irregular verbs theo dạng quá khứ/quá khứ phân từ.</p>
+            <p class="study-pitfall">Derivation tạo lexeme/nghĩa mới và có thể đổi từ loại, nhưng không bắt buộc: “happy → unhappy” vẫn là adjective. Morphological analysis xét cấu tạo bên trong từ; lexical analysis có phạm vi và cách dùng khác tùy tài liệu, không nên coi hai thuật ngữ luôn đồng nghĩa.</p>
+            <details class="self-check"><summary>Tự kiểm tra 1: “un-” và “book” thuộc bound hay free?</summary><p>“un-” là bound; “book” là free. “-able” cũng là bound, dù mang ý nghĩa trong cấu tạo từ.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 2: morphotactics có chỉ là sửa lỗi chính tả không?</summary><p>Không. Nó quy định khả năng và thứ tự kết hợp morpheme. Quy tắc chính tả giải thích cách kết hợp đó xuất hiện trên bề mặt chữ viết.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 3: derivation có luôn đổi từ loại không?</summary><p>Không. “teach → teacher” đổi loại, còn “happy → unhappy” không đổi loại. Cần xét lexeme và nghĩa, không học thuộc từ “luôn”.</p></details>
+            <p class="question-coverage">Nguồn đối chiếu: <a href="https://web.stanford.edu/~jurafsky/slp3/">SLP: morphology and finite-state methods</a>; <a href="https://www.nltk.org/book/ch03.html">NLTK Book: normalization</a>.</p>
+          </article>
+
+          <article class="topic supplemental-topic" id="regex-automata" data-source="user-flashcards">
+            <p class="topic-number">Bổ sung 20</p>
+            <h3>Regular expressions, FSA/FST và ngôn ngữ hình thức</h3>
+            <p><strong>Regular expression</strong> mô tả một tập chuỗi. Ba phép xây dựng cơ bản thường học là concatenation, union/alternation và Kleene star. Ví dụ <code>ab</code> là nối, <code>a|b</code> là lựa chọn, <code>a*</code> là lặp từ 0 lần trở lên. Projection hay conjunction không thuộc bộ ba phép cơ bản này.</p>
+            <pre class="formula"><code># Python: whole-word match, case-sensitive by default
+r"\b(?:one|two|three)\b"
+
+# Examples matched: one, two, three
+# Not matched as whole words: onetwo, Onetwothree</code></pre>
+            <p><strong>Cẩn thận bản sao:</strong> chuỗi regex viết “Ib” hoặc “lb*” trong bộ thẻ có thể đã mất dấu backslash. Không tự coi nó là regex Python hợp lệ. Hãy ghi lại mẫu chính xác, cờ chữ hoa/thường và yêu cầu search hay fullmatch trước khi kết luận.</p>
+            <p><strong>FSA / finite automaton</strong> có các state, transition, state bắt đầu và state chấp nhận, dùng để nhận/chấp nhận chuỗi. DFA xác định bước tiếp theo theo state và ký hiệu hiện tại; NFA có thể có nhiều lựa chọn và epsilon transition. Chấp nhận chuỗi là khác với dịch chuỗi.</p>
+            <p><strong>FST / finite-state transducer</strong> biểu diễn quan hệ/ánh xạ giữa chuỗi đầu vào và đầu ra, thường mô tả bằng hai băng ký hiệu. Trong hình thái học, nó có thể liên hệ dạng bề mặt với lemma và feature ngữ pháp, ví dụ <code>cats ↔ cat+N+PL</code>. Two-level morphology liên hệ tầng lexical và surface bằng các ràng buộc; không chỉ là xóa suffix.</p>
+            <div class="worked-example">Với ngôn ngữ <code>L = {a^n b^n c^m | n,m ≥ 0}</code>: số “a” phải bằng số “b”, đúng thứ tự, rồi có thể có “c”. <code>ab</code> và <code>aabbccc</code> thuộc L; <code>aabc</code> không thuộc L. Regex đơn giản <code>a*b*c*</code> không ép được hai số đếm bằng nhau. Ký tự “e” trong lựa chọn chép lại không được tự đổi thành “c”.</div>
+            <details class="self-check"><summary>Tự kiểm tra 1: mô hình nhận chuỗi và mô hình ánh xạ hai chuỗi khác nhau thế nào?</summary><p>FSA nhận/chấp nhận chuỗi; FST biểu diễn quan hệ đầu vào–đầu ra. FST không chỉ là một cách gọi khác của stemmer.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 2: ab có thuộc {a^n b^n c^m} khi m có thể bằng 0 không?</summary><p>Có: n=1, m=0. Không bắt buộc phải có ký tự “c”, và n=0 còn cho phép không có cả “a” lẫn “b”.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 3: a* có khớp chuỗi rỗng không?</summary><p>Có. Kleene star cho phép 0 lần lặp; không nhầm với dấu cộng thường dùng cho ít nhất 1 lần trong regex thực hành.</p></details>
+            <p class="question-coverage">Nguồn đối chiếu: <a href="https://docs.python.org/3/library/re.html">Python re</a>; <a href="https://web.stanford.edu/~jurafsky/slp3/">SLP: regular expressions and finite-state morphology</a>.</p>
+          </article>
+
+          <article class="topic supplemental-topic" id="mo-ho-ngu-canh" data-source="user-flashcards">
+            <p class="topic-number">Bổ sung 21</p>
+            <h3>Ambiguity, lexical semantics, ngữ cảnh và deixis</h3>
+            <p><strong>Lexical ambiguity</strong> xuất hiện khi một dạng từ có nhiều cách hiểu. Polysemy nói các nghĩa có liên hệ, như “foot” của người và chân núi; homonymy nói các mục từ cùng dạng nhưng nghĩa không liên hệ rõ. Synonymy là nghĩa gần nhau; antonymy là đối nghĩa. Homophony là cùng cách phát âm, như “through/threw” hoặc “there/their”.</p>
+            <p><strong>Syntactic ambiguity</strong> là nhiều cấu trúc phân tích, như “I saw the man with a telescope”: ai có kính thiên văn? Scope ambiguity liên quan phạm vi của lượng từ/toán tử. “Every student read a book” có thể là mỗi người đọc một cuốn khác nhau, hoặc có một cuốn mà mọi người đều đọc.</p>
+            <p><strong>Referential/anaphoric ambiguity</strong> là chưa rõ biểu thức đang chỉ thực thể nào. Trong “The car hit the pole while it was moving”, vấn đề cụ thể là “it” chỉ gì; gọi chung semantic ambiguity có thể quá rộng. Các loại ambiguity có thể chồng lấn, không phải mỗi câu luôn có đúng một nhãn duy nhất trong mọi giáo trình.</p>
+            <p><strong>Pragmatics</strong> xét ý định giao tiếp, người nói/nghe và tình huống. Co-text là phần ngôn ngữ xung quanh/đã nói trước đó; situational context là hoàn cảnh giao tiếp; background knowledge là hiểu biết nền. “Can you open the window?” có thể là lời nhờ, không chỉ hỏi về khả năng.</p>
+            <p><strong>Deixis</strong> cần điểm quy chiếu: “I/you” liên quan người tham gia; “here/there” liên quan nơi chốn; “now/yesterday” liên quan thời gian. Anaphora thường trỏ về biểu thức đã xuất hiện. Indefinite noun phrase như “a student” thường giới thiệu một referent mới; đây là xu hướng diễn ngôn, không phải mọi mạo từ “a” đều tạo một thực thể cụ thể.</p>
+            <p><strong>WordNet similarity:</strong> các phép đo dựa đường đi dùng quan hệ giữa synset/sense, không chỉ so chuỗi chữ. Cần chọn sense và phép đo; “đường đi ngắn hơn” là một tín hiệu liên quan trong cấu trúc phân cấp, không phải mọi cặp từ đều có cùng một phép đo đường đi hợp lệ.</p>
+            <details class="self-check"><summary>Tự kiểm tra 1: cùng âm “through/threw” là homophony hay synonymy?</summary><p>Homophony. Cùng phát âm không có nghĩa là đồng nghĩa; từ đa nghĩa có liên hệ lại thuộc polysemy.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 2: lượng từ every và a dễ gây loại ambiguity nào?</summary><p>Scope ambiguity. Thứ tự/phạm vi của lượng từ thay đổi cách hiểu “một cuốn chung” hay “mỗi người có thể một cuốn”.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 3: “she” chỉ ai có phải câu hỏi NER không?</summary><p>Đó là reference/anaphora/coreference resolution. NER nhận diện mention và loại thực thể, không tự giải mọi quan hệ đại từ–danh từ.</p></details>
+            <p class="question-coverage">Nguồn đối chiếu: <a href="https://www.nltk.org/book/ch02.html">NLTK Book: WordNet and lexical relations</a>; <a href="https://www.nltk.org/book/ch10.html">NLTK Book: sentence meaning</a>; <a href="https://www.nltk.org/book/ch11.html">NLTK Book: discourse</a>.</p>
+          </article>
+
+          <article class="topic supplemental-topic" id="tac-vu-ngon-ngu" data-source="user-flashcards">
+            <p class="topic-number">Bổ sung 22</p>
+            <h3>Parsing, chunking, IR/IE, sentiment và ngôn ngữ nói</h3>
+            <p><strong>Parser</strong> phân tích cấu trúc cú pháp và có thể trả parse tree. Compiler là hệ thống rộng hơn để dịch chương trình, có thể chứa một parser. Noun phrase (NP) có head danh từ/đại từ, như “a blue house”; verb phrase (VP) như “bought a blue house”; prepositional phrase (PP) như “in the room”.</p>
+            <p><strong>Chunking / shallow parsing</strong> nhận diện các cụm cục bộ như NP mà chưa nhất thiết xây toàn bộ cây cú pháp. POS tagging gán nhãn từ loại; constituency parsing xây các cụm/cây; dependency parsing xác định quan hệ head–dependent. Không coi ba tác vụ là một.</p>
+            <p><strong>Information Retrieval (IR)</strong> tìm/xếp hạng document phù hợp truy vấn. Information Extraction (IE) lấy thực thể, quan hệ hoặc sự kiện từ văn bản thành thông tin có cấu trúc. NER là một tác vụ IE; coreference tìm những mention cùng referent. NER theo token là ví dụ sequence labeling kiểu many-to-many, dù entity span có thể gồm nhiều token.</p>
+            <p><strong>Sentiment analysis</strong> có thể phân loại polarity, emotion hoặc ý kiến theo aspect. Cách dựa từ điển dùng lexicon có trọng số/từ cảm xúc; mô hình học máy dùng dữ liệu để học dự đoán. “not good” cho thấy cộng điểm từ độc lập có thể bỏ mất phủ định. “Bilingual” mô tả ngôn ngữ sử dụng, không phải một đáp án sai tuyệt đối trong mọi taxonomy.</p>
+            <p><strong>NLG:</strong> content/text planning chọn nội dung và tổ chức; sentence planning chọn cách diễn đạt/kết hợp; surface realization tạo câu và dạng từ phù hợp từ biểu diễn đã lên kế hoạch. Hệ thống hiện đại không nhất thiết có ba module tách rời, nhưng đây là cách phân biệt trong mô hình pipeline.</p>
+            <p><strong>ASR / speech-to-text</strong> chuyển lời nói thành văn bản; TTS đi chiều ngược lại. Speech segmentation có thể là bước trong xử lý lời nói. OCR nhận dạng chữ trong ảnh và có thể dùng mô hình ngôn ngữ để hỗ trợ; không phải mọi OCR đều bắt buộc có cùng một thành phần NLP. NLP truyền thống tập trung text/speech, còn pipeline OCR và hệ đa phương thức có thể nhận ảnh.</p>
+            <details class="self-check"><summary>Tự kiểm tra 1: trả cấu trúc cú pháp của một câu là parser hay compiler?</summary><p>Parser là tên đúng cho thành phần đó. Compiler có thể dùng parser nhưng còn nhiều bước khác; không hoán đổi hai thuật ngữ.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 2: tìm document chứa từ khóa là IR hay IE?</summary><p>IR. Lấy tên người/ngày tháng/quan hệ từ document là IE. NER không đồng nghĩa tìm đại từ đang thay cho ai.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 3: sentence plan thành câu có hình thái/cú pháp là bước NLG nào?</summary><p>Surface/text realization. Content planning chọn thông tin; realization thể hiện nó thành chuỗi ngôn ngữ.</p></details>
+            <p class="question-coverage">Nguồn đối chiếu: <a href="https://www.nltk.org/book/ch07.html">NLTK Book: information extraction</a>; <a href="https://www.nltk.org/book/ch08.html">NLTK Book: parsing</a>; <a href="https://nlp.stanford.edu/IR-book/">Introduction to Information Retrieval</a>; <a href="https://web.stanford.edu/~jurafsky/slp3/">SLP: speech and generation</a>.</p>
+          </article>
+
+          <article class="topic supplemental-topic" id="xac-suat-dem" data-source="user-flashcards">
+            <p class="topic-number">Bổ sung 23</p>
+            <h3>Đếm N-gram, xác suất và kích thước ma trận HMM</h3>
+            <pre class="formula"><code># No boundary padding; n tokens in one sentence
+number_of_kgrams = max(n - k + 1, 0)
+
+P(A union B) = P(A) + P(B) - P(A intersection B)
+P(A | B) = P(A intersection B) / P(B)    # P(B) &gt; 0</code></pre>
+            <p><strong>Đếm trước, áp công thức sau:</strong> n token cho n unigram, max(n−1,0) bigram và max(n−2,0) trigram, khi không thêm BOS/EOS. Padding, nối câu và bộ lọc stopword có thể đổi kết quả. Công thức đếm số cửa sổ khác với số loại N-gram duy nhất.</p>
+            <div class="worked-example">Bỏ dấu câu và đúng stoplist <code>{is, the, of, but}</code> khỏi “Delhi is the capital of but Mumbai is the financial capital of India.” được <code>[Delhi, capital, Mumbai, financial, capital, India]</code>: 6 unigram occurrence, 5 type, 4 trigram. “capital” xuất hiện hai lần nên phải đếm hai token.</div>
+            <div class="worked-example">Với “Google is one of the most widely used search engine in Vietnam”, nếu chỉ bỏ <code>{is, of, the, most, in}</code> thì còn <code>[Google, one, widely, used, search, engine, Vietnam]</code>: 7 token, 5 trigram. Không có stoplist và tokenizer thì không suy ra duy nhất đáp án 2 trong thẻ.</div>
+            <p><strong>Xúc xắc công bằng:</strong> even={2,4,6}, prime={2,3,5}; hợp có 5 mặt nên P(even hoặc prime)=5/6. Odd={1,3,5}, lớn hơn 4={5,6}; hợp có 4 mặt nên xác suất=2/3. “Hoặc” bao gồm phần giao, không cộng trùng kết quả.</p>
+            <p><strong>Joint và conditional:</strong> lớp có 7 nam (3 trong ban nhạc), 8 nữ (2 trong ban nhạc). Chọn đều từ cả 15 người: P(nam và trong ban nhạc)=3/15=1/5. Nếu biết đã chọn nam: xác suất tham gia ban nhạc=3/7; nếu chọn trong 5 thành viên ban nhạc: xác suất là nam=3/5.</p>
+            <p><strong>MLE prior:</strong> 2 document POS trong 3 document train cho P(POS)=2/3; không lấy số từ POS chia tổng số từ để tính class prior. Với TF chuẩn hóa, term xuất hiện K lần trong document T token và DF=N/3 thì TF-IDF=<code>(K/T) log(3)</code>.</p>
+            <p><strong>HMM dimensions:</strong> N hidden state, V loại observation; transition A có N×N phần tử, emission B thường là N×V khi mỗi hàng ứng với một state, initial pi có N phần tử. Một số tài liệu chuyển vị B, nên cần đọc quy ước hàng/cột. Mỗi hàng xác suất điều kiện trong quy ước này có tổng 1.</p>
+            <p><strong>Markov stationary distribution</strong> thỏa <code>pi P = pi</code>. Một Markov chain có thể có nhiều phân phối bất biến: với ma trận chuyển vị đơn vị 2×2, mọi phân phối [p,1−p] đều bất biến. Không mặc định mọi chain có duy nhất stationary distribution; các điều kiện bổ sung quyết định tính duy nhất/hội tụ.</p>
+            <details class="self-check"><summary>Tự kiểm tra 1: 5 token tạo bao nhiêu trigram nếu không padding?</summary><p>3, vì max(5−3+1,0)=3. Nếu chỉ có 1 token thì có 0 trigram, không phải số âm.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 2: P(nam và trong ban nhạc) có bằng P(trong ban nhạc | nam) không?</summary><p>Không. Ví dụ trên cho 1/5 và 3/7, với hai không gian chọn khác nhau. Phải đọc rõ điều kiện trước khi chọn mẫu số.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 3: N=4 state và V=100 từ thì A và B có kích thước nào?</summary><p>A là 4×4; B là 4×100 theo quy ước state ở hàng. Không lấy kích thước vocabulary làm số hidden state.</p></details>
+            <p class="question-coverage">Nguồn đối chiếu: <a href="https://www.nltk.org/api/nltk.util.html">NLTK: ngrams and padding</a>; <a href="https://web.stanford.edu/~jurafsky/slp3/">SLP: probability, language models and HMM</a>; <a href="https://nlp.stanford.edu/IR-book/">IR book: term weighting</a>.</p>
+          </article>
+
+          <article class="topic supplemental-topic" id="bieu-dien-hoc-may" data-source="user-flashcards">
+            <p class="topic-number">Bổ sung 24</p>
+            <h3>Discrete/dense vectors, co-occurrence, SVD/PCA và K-means</h3>
+            <p><strong>Integer ID</strong> chỉ định danh từ, không làm cho từ số 20 “gần nghĩa gấp đôi” từ số 10. One-hot biểu diễn rời rạc theo vocabulary; dense/distributed embeddings biểu diễn bằng vector số thực với các chiều học được. Không coi mỗi chiều embedding luôn là một thuộc tính có tên rõ ràng.</p>
+            <p><strong>Co-occurrence matrix</strong> có thể dùng từ ở hàng và context-word ở cột, mỗi ô đếm đồng xuất hiện theo cửa sổ/quy tắc context. Document-term matrix lại có document ở hàng và term ở cột. Hai ma trận không có cùng ý nghĩa chỉ vì đều chứa số đếm.</p>
+            <p><strong>Word2Vec</strong> gồm hai kiến trúc thông dụng CBOW và Skip-gram; chúng là mô hình neural nông, không phải “hai tầng” của một RNN. GloVe học từ thống kê đồng xuất hiện toàn cục; fastText dùng thêm thông tin subword. TextBlob là thư viện xử lý văn bản, không phải cùng loại phương pháp embedding như ba tên trên; “TextBlog” trong thẻ có thể là lỗi chép tên.</p>
+            <p><strong>SVD / LSA / LSI:</strong> truncated SVD tìm biểu diễn hạng thấp của ma trận; dùng cho text thường gọi LSA/LSI. PCA cũng là giảm chiều nhưng có bước centering trong định nghĩa chuẩn; không đồng nhất mọi phép SVD với PCA. LDA topic vectors là một cách biểu diễn thấp chiều khác. Chuẩn hóa keyword có thể giảm số feature bằng cách gộp dạng từ.</p>
+            <p><strong>K-means</strong> là clustering không giám sát: chọn K cluster, khởi tạo centroid, luân phiên gán điểm vào centroid gần nhất và cập nhật trung bình. Đầu vào thực tế gồm dữ liệu vector X, K và lựa chọn khởi tạo/điều kiện dừng; không cần class label đúng. K và số centroid thường là cùng một số lượng, không phải hai siêu tham số độc lập. K-means chuẩn dùng mục tiêu tổng khoảng cách Euclid bình phương.</p>
+            <p><strong>Cosine similarity</strong> càng lớn thì hướng vector càng giống; cosine distance thường định nghĩa là <code>1 − cosine_similarity</code>. Không có ngưỡng 0.5 chung cho mọi corpus/mô hình. BoW, TF-IDF hoặc embedding đều có thể dùng cho document similarity nếu đã xác định cách tạo vector document và thước đo phù hợp.</p>
+            <p><strong>Spelling:</strong> non-word error tạo chuỗi không phải từ hợp lệ; real-word error tạo một từ hợp lệ nhưng sai ngữ cảnh. “buckled” khi định viết “bucked” là trường hợp real-word. Levenshtein đo số thao tác sửa chuỗi; không phải thuật toán tự tìm lemma có nghĩa.</p>
+            <details class="self-check"><summary>Tự kiểm tra 1: ô hàng word, cột context, giá trị count mô tả ma trận gì?</summary><p>Co-occurrence matrix theo quy ước context đã chọn. Nó không có nghĩa Word2Vec là hai tầng mạng.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 2: K-means có cần nhãn class đúng không?</summary><p>Không trong thiết lập clustering không giám sát. Cần dữ liệu vector và K; các centroid được khởi tạo rồi cập nhật từ dữ liệu.</p></details>
+            <details class="self-check"><summary>Tự kiểm tra 3: cosine similarity cao có nghĩa khác nhau hơn không?</summary><p>Không. Similarity cao biểu thị hướng gần nhau hơn; distance=1−similarity mới tăng khi hai hướng kém giống. Ngưỡng quyết định cần chọn theo bài toán.</p></details>
+            <p class="question-coverage">Nguồn đối chiếu: <a href="https://nlp.stanford.edu/projects/glove/">GloVe</a>; <a href="https://fasttext.cc/docs/en/unsupervised-tutorial.html">fastText</a>; <a href="https://textblob.readthedocs.io/en/dev/">TextBlob</a>; <a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.TruncatedSVD.html">TruncatedSVD</a>; <a href="https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html">KMeans</a>.</p>
+          </article>
         </div>
       </div>
+    </section>
+
+    <section class="study-section" id="dinh-chinh-the" aria-labelledby="tieu-de-dinh-chinh">
+      <p class="eyebrow">Đọc câu hỏi trước khi nhớ chữ cái</p>
+      <h2 id="tieu-de-dinh-chinh">Các thẻ cần đính chính hoặc thêm điều kiện</h2>
+      <p class="section-intro">Dưới đây là các lỗi hoặc điểm thiếu chặt chẽ trong bản sao người học gửi. Đáp án đề xuất dựa trên khái niệm và điều kiện được nêu; không tự coi đáp án trong thẻ là đáp án chính thức của giảng viên.</p>
+      <details class="self-check"><summary>Approaches của NLP: A hay B?</summary><p>Chọn B nếu hỏi “approaches”: symbolic, statistical, connectionist, hybrid. A liệt kê các mức/phạm vi phân tích. Hai câu “approaches” và “components/levels” không được dùng cùng một đáp án chỉ vì cùng nói về NLP.</p></details>
+      <details class="self-check"><summary>Structural representation sau khi kiểm tra syntax: Compiler hay Parser?</summary><p>Parser (B) là tên thành phần được mô tả. Compiler có thể bao gồm parser nhưng không đồng nghĩa parser. Tương tự, “transfers linear sequences of words into structures” mô tả syntactic analysis; nếu các lựa chọn không có syntax thì câu đó thiếu đáp án phù hợp.</p></details>
+      <details class="self-check"><summary>Cosine similarity: khác nghĩa hơn thì luôn lớn hơn 0.5?</summary><p>Không; đánh dấu True cho phát biểu đó là sai. Similarity lớn thường là gần hướng hơn. Nếu muốn đo dissimilarity, phải nêu rõ distance, ví dụ 1−cosine; ngay cả khi đó cũng không có ngưỡng 0.5 phổ quát.</p></details>
+      <details class="self-check"><summary>Supervised machine translation: Dictionary có đủ không?</summary><p>Không. Dữ liệu điển hình là các cặp câu nguồn–đích được căn chỉnh; “labelled text” gần đúng hơn trong bốn lựa chọn đã chép. Từ điển có thể là tài nguyên hỗ trợ.</p></details>
+      <details class="self-check"><summary>Đếm trigram câu Google: tại sao chưa thể chốt 2?</summary><p>Thẻ không nêu stoplist hoặc tokenizer. Với stoplist minh họa ở chủ đề 23, kết quả là 5 trigram; quy tắc khác có thể cho số khác. Không xóa tùy ý “widely/used/one” chỉ để khớp key.</p></details>
+      <details class="self-check"><summary>unbelievable: chỉ “un” mới là morpheme?</summary><p>Cả “un” (A) và “able” (D) đều là morpheme trong phân tích thông dụng. Nếu hỏi prefix thì chọn un; nếu chỉ hỏi morpheme và bắt chọn một đáp án thì câu hỏi chưa chặt chẽ.</p></details>
+      <details class="self-check"><summary>“that” luôn không phải conjunction?</summary><p>Không thể khẳng định khi thiếu câu. “that” có thể mở đầu complement clause trong một số cách phân loại, hoặc là determiner/relative pronoun ở cách dùng khác. Cần câu cụ thể và tagset; không học quy tắc “that không bao giờ là conjunction”.</p></details>
+      <details class="self-check"><summary>Add-k: k nhỏ thì perplexity luôn cao?</summary><p>Không có kết luận luôn đúng. k nhỏ có thể cấp rất ít xác suất cho sự kiện chưa thấy, nhưng perplexity phụ thuộc dữ liệu đánh giá, count, vocabulary và cách xử lý OOV. Chọn k bằng validation; add-1 cũng có thể dồn quá nhiều xác suất sang sự kiện chưa thấy.</p></details>
+      <details class="self-check"><summary>SVD/PCA và mô tả co-occurrence có bị ghép lệch đáp án?</summary><p>Có dấu hiệu ghép lệch: “SVD, PCA” liên quan giảm chiều/phân tích ma trận, không trả lời rằng Word2Vec gồm hai kỹ thuật. Mô tả “mỗi từ là hàng/cột, ô là số lần đồng xuất hiện” trả lời cấu trúc co-occurrence matrix. Trong các lựa chọn đã gửi, câu mô tả ma trận phù hợp D, không phải B.</p></details>
+      <details class="self-check"><summary>K-means: số cluster và số centroid có độc lập không?</summary><p>Thông thường đều là K. Bộ chọn A/C/D lặp cùng một số lượng dưới hai tên và chưa nêu dữ liệu X, nên không phải đặc tả đầu vào tốt. K-means chuẩn không cần class labels; khoảng cách Euclid gắn với cập nhật centroid bằng mean.</p></details>
+      <details class="self-check"><summary>Ảnh không thể là đầu vào NLP và mọi OCR đều dùng NLP?</summary><p>Đây là các phát biểu cần giới hạn phạm vi. Trong bài nhập môn truyền thống có thể chọn text/speech, còn pipeline OCR và mô hình đa phương thức xử lý đầu vào ảnh có chữ. OCR có thể dùng mô hình ngôn ngữ, nhưng không phải mọi hệ OCR đều bắt buộc làm vậy.</p></details>
+      <details class="self-check"><summary>“He was running quickly into the stadium” là cả một VP?</summary><p>Nếu xét toàn bộ chuỗi có chủ ngữ “He” thì đó là một clause. VP là phần “was running quickly into the stadium”. Bản sao có thể mất gạch chân; cần biết chính xác phần được hỏi trước khi chọn B.</p></details>
+      <details class="self-check"><summary>Morphological analyzer, FST và two-level morphology có cùng tên gọi?</summary><p>Không. Analyzer là hệ phân tích; FST là mô hình ánh xạ chuỗi; two-level morphology là cách liên hệ tầng lexical/surface. Lexicon, morphotactics và orthographic rules có thể tham gia một analyzer cài bằng FST. Câu viện dẫn một bài báo hoặc taxonomy cụ thể cần nguồn đầy đủ trước khi chốt chữ cái.</p></details>
+      <details class="self-check"><summary>HMM transition và emission trong thẻ bị dính dòng?</summary><p>Đọc lại câu hỏi: transition là N×N; emission thường N×V theo quy ước hàng state; initial vector có N phần tử. Không dùng một key N×N cho cả hai vì bản sao ghép hai câu.</p></details>
+      <details class="self-check"><summary>Các lựa chọn syntax có thể cùng đúng?</summary><p>Có. Cả mô tả “biến chuỗi từ thành cấu trúc” lẫn “phân tích theo quy tắc ngữ pháp” đều phù hợp syntax. Nếu hai lựa chọn cùng diễn đạt điều đó, câu chọn một đáp án là mơ hồ; ưu tiên khái niệm thay vì học độc nhất một chữ cái.</p></details>
+      <p class="study-note">Các câu về lịch sử, phân loại sentiment hoặc “components” gắn với một tác giả cần đối chiếu slide/tài liệu được chỉ định. Những câu lặp chỉ giúp luyện lại khái niệm, không làm tăng số kiến thức độc lập. Các nguồn kiểm tra được đặt cuối từng chủ đề bổ sung.</p>
     </section>
 
     <section class="study-section" id="tai-lieu" aria-labelledby="tieu-de-tai-lieu">
