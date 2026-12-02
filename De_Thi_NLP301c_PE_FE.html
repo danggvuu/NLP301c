@@ -731,7 +731,7 @@ print(extract_hashtags("#AI and #nlp are future of #AI!"))
                                     <pre><code>import re
 
 def extract_palindromes(text: str) -> list:
-    words = re.findall(r'[a-zA-Z]+', text)
+    words = re.findall(r'\b[a-zA-Z]+\b', text)
     palindromes = []
     for w in words:
         if len(w) >= 2 and w.lower() == w.lower()[::-1]:
@@ -821,7 +821,7 @@ print(generate_acronym("natural Language Processing"))   # LP</code></pre>
 from collections import Counter
 
 def words_frequency_at_least_k(text: str, k: int) -> dict:
-    words = re.findall(r'[a-zA-Z0-9]+', text.lower())
+    words = re.findall(r'\b[a-zA-Z0-9]+\b', text.lower())
     counts = Counter(words)
     filtered = {w: cnt for w, cnt in counts.items() if cnt >= k}
     return dict(sorted(filtered.items(), key=lambda item: item[0]))
@@ -896,8 +896,8 @@ print(char_frequency("Hello World!"))
 
 def mask_phone_numbers(text: str) -> str:
     # Match số 10 chữ số bắt đầu bằng 0
-    pattern = r'(0\d{2})\d{4}(\d{3})'
-    return re.sub(pattern, r'****', text)
+    pattern = r'\b(0\d{2})\d{4}(\d{3})\b'
+    return re.sub(pattern, r'\1****\2', text)
 
 # Kiểm thử:
 print(mask_phone_numbers("Contact me at 0912345678 or 0987654321 now."))
@@ -925,7 +925,7 @@ print(mask_phone_numbers("Contact me at 0912345678 or 0987654321 now."))
                                     <pre><code>import re
 
 def filter_words_by_length(text: str, min_len: int, max_len: int) -> list:
-    words = re.findall(r'[a-zA-Z0-9]+', text)
+    words = re.findall(r'\b[a-zA-Z0-9]+\b', text)
     result = []
     seen = set()
     for w in words:
@@ -1035,7 +1035,7 @@ print(extract_valid_emails("Liên hệ dangvu@fpt.edu.vn hoặc support@nlp.org"
                                     <pre><code>import re
 
 def extract_capitalized_words(text: str) -> list:
-    return re.findall(r'[A-Z][a-zA-Z]*', text)
+    return re.findall(r'\b[A-Z][a-zA-Z]*\b', text)
 
 # Test:
 print(extract_capitalized_words("Hanoi is the Capital of Vietnam."))
@@ -1088,7 +1088,7 @@ print(is_question_sentence("My name is Antigravity."))  # False</code></pre>
 from collections import Counter
 
 def top_k_frequent_words(text: str, k: int) -> list:
-    words = re.findall(r'[a-zA-Z0-9]+', text.lower())
+    words = re.findall(r'\b[a-zA-Z0-9]+\b', text.lower())
     counts = Counter(words)
     # Lấy top k phổ biến nhất
     return counts.most_common(k)
@@ -1131,7 +1131,7 @@ print(top_k_frequent_words("apple banana apple orange apple banana grapes", 2))
 
 def extract_integers(text: str) -> list:
     # Tìm các số nguyên (bao gồm cả số âm nếu có r'-?\d+')
-    return [int(x) for x in re.findall(r'\d+', text)]
+    return [int(x) for x in re.findall(r'\b\d+\b', text)]
 
 print(extract_integers("There are 12 apples, 35 oranges, and 100 bananas."))
 # [12, 35, 100]</code></pre>
@@ -1157,7 +1157,7 @@ print(extract_integers("There are 12 apples, 35 oranges, and 100 bananas."))
                                     <pre><code>import re
 
 def find_longest_word(text: str) -> str:
-    words = re.findall(r'[a-zA-Z]+', text)
+    words = re.findall(r'\b[a-zA-Z]+\b', text)
     if not words:
         return ""
     return max(words, key=len)
@@ -1284,7 +1284,7 @@ print(extract_emails("Please contact support@fpt.com or admin@khoahoc.org"))
 
 def extract_positive_words(review: str) -> list:
     pos_set = {'good', 'great', 'excellent', 'amazing', 'fantastic'}
-    words = re.findall(r'[a-zA-Z]+', review.lower())
+    words = re.findall(r'\b[a-zA-Z]+\b', review.lower())
     result = []
     seen = set()
     for w in words:
@@ -1317,7 +1317,7 @@ print(extract_positive_words("The movie was amazing and the acting was excellent
                                     <pre><code>import re
 
 def extract_news_capitalized_words(title: str) -> list:
-    return re.findall(r'[A-Z][a-zA-Z]*', title)
+    return re.findall(r'\b[A-Z][a-zA-Z]*\b', title)
 
 print(extract_news_capitalized_words("Apple announces new AI System in California"))
 # ['Apple', 'System', 'California']</code></pre>
@@ -1386,7 +1386,7 @@ print(has_repeated_question("How are you? What is your name?")) # False</code></
 from collections import Counter
 
 def product_review_word_freq(review: str) -> dict:
-    words = re.findall(r'[a-zA-Z0-9]+', review.lower())
+    words = re.findall(r'\b[a-zA-Z0-9]+\b', review.lower())
     counts = Counter(words)
     return dict(sorted(counts.items()))
 
@@ -1448,7 +1448,7 @@ print(extract_mentions("Thanks @alice for the update. Please confirm with @bob a
 from collections import Counter
 
 def is_spam_tweet(tweet: str) -> bool:
-    words = re.findall(r'[a-zA-Z0-9]+', tweet.lower())
+    words = re.findall(r'\b[a-zA-Z0-9]+\b', tweet.lower())
     counts = Counter(words)
     return any(cnt > 3 for cnt in counts.values())
 
@@ -1477,7 +1477,7 @@ print(is_spam_tweet("I love learning natural language processing"))    # False</
 
 def extract_keywords(sentence: str) -> list:
     stopwords = {'the', 'is', 'and', 'in', 'on', 'at', 'to', 'a', 'an'}
-    words = re.findall(r'[a-zA-Z0-9]+', sentence.lower())
+    words = re.findall(r'\b[a-zA-Z0-9]+\b', sentence.lower())
     return [w for w in words if w not in stopwords]
 
 print(extract_keywords("AI is transforming the world and creating opportunities in technology"))
@@ -1529,7 +1529,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                                 <div class="fe-item-title">Định luật Zipf (Zipf's Law)</div>
                                 <div class="fe-item-desc">
                                     Tần suất xuất hiện \(f\) của từ tỉ lệ nghịch với thứ hạng \(r\) của nó trong danh sách tần suất:
-                                    <div class="formula-callout">\(f 	imes r pprox 	ext{hằng số } C\)</div>
+                                    <div class="formula-callout">\(f \times r \approx \text{hằng số } C\)</div>
                                 </div>
                             </div>
                         </div>
@@ -1540,14 +1540,14 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                             <div class="fe-item">
                                 <div class="fe-item-title">Mô hình N-gram &amp; Xác suất Maximum Likelihood Estimation (MLE)</div>
                                 <div class="fe-item-desc">
-                                    Bigram: \(P(w_i | w_{i-1}) = rac{C(w_{i-1}, w_i)}{C(w_{i-1})}\)<br>
-                                    Trigram: \(P(w_i | w_{i-2}, w_{i-1}) = rac{C(w_{i-2}, w_{i-1}, w_i)}{C(w_{i-2}, w_{i-1})}\)
+                                    Bigram: \(P(w_i | w_{i-1}) = \frac{C(w_{i-1}, w_i)}{C(w_{i-1})}\)<br>
+                                    Trigram: \(P(w_i | w_{i-2}, w_{i-1}) = \frac{C(w_{i-2}, w_{i-1}, w_i)}{C(w_{i-2}, w_{i-1})}\)
                                 </div>
                             </div>
                             <div class="fe-item">
                                 <div class="fe-item-title">Độ đo Perplexity (Đánh giá chất lượng mô hình)</div>
                                 <div class="fe-item-desc">
-                                    <div class="formula-callout">\(PP(W) = P(w_1, w_2, \dots, w_N)^{-rac{1}{N}} = \sqrt[N]{rac{1}{\prod_{i=1}^N P(w_i | w_{i-1})}}\)</div>
+                                    <div class="formula-callout">\(PP(W) = P(w_1, w_2, \dots, w_N)^{-\frac{1}{N}} = \sqrt[N]{\frac{1}{\prod_{i=1}^N P(w_i | w_{i-1})}}\)</div>
                                     <strong>Lưu ý vàng khi làm bài trắc nghiệm:</strong> Mô hình ngôn ngữ càng tốt thì <strong>Perplexity càng THẤP</strong>!
                                 </div>
                             </div>
@@ -1555,7 +1555,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                                 <div class="fe-item-title">Các kỹ thuật làm mượt (Smoothing)</div>
                                 <div class="fe-item-desc">
                                     <strong>Laplace (Add-1):</strong> Thêm 1 vào tử số và \(|V|\) vào mẫu số:
-                                    <div class="formula-callout">\(P_{	ext{Laplace}}(w_i | w_{i-1}) = rac{C(w_{i-1}, w_i) + 1}{C(w_{i-1}) + |V|}\)</div>
+                                    <div class="formula-callout">\(P_{\text{Laplace}}(w_i | w_{i-1}) = \frac{C(w_{i-1}, w_i) + 1}{C(w_{i-1}) + |V|}\)</div>
                                     <strong>Kneser-Ney Smoothing:</strong> Kỹ thuật làm mượt N-gram hiệu quả nhất, tính toán dựa trên xác suất tiếp nối (Continuation Probability).
                                 </div>
                             </div>
@@ -1576,7 +1576,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                             <div class="fe-item">
                                 <div class="fe-item-title">Thuật toán Viterbi &amp; Forward-Backward</div>
                                 <div class="fe-item-desc">
-                                    <strong>Viterbi:</strong> Sử dụng quy hoạch động để tìm chuỗi nhãn ẩn tối ưu nhất có độ phức tạp thời gian \(O(|S|^2 	imes T)\).<br>
+                                    <strong>Viterbi:</strong> Sử dụng quy hoạch động để tìm chuỗi nhãn ẩn tối ưu nhất có độ phức tạp thời gian \(O(|S|^2 \times T)\).<br>
                                     <strong>Forward-Backward:</strong> Dùng trong thuật toán Baum-Welch (EM) để huấn luyện tham số HMM khi không có nhãn.
                                 </div>
                             </div>
@@ -1588,7 +1588,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                             <div class="fe-item">
                                 <div class="fe-item-title">Trọng số TF-IDF</div>
                                 <div class="fe-item-desc">
-                                    <div class="formula-callout">\(	ext{TF-IDF}(t, d, D) = 	ext{TF}(t, d) 	imes \log\left(rac{|D|}{|\{d \in D : t \in d\}|}ight)\)</div>
+                                    <div class="formula-callout">\(\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \log\left(\frac{|D|}{|\{d \in D : t \in d\}|}\right)\)</div>
                                     TF đo tần suất từ trong tài liệu, IDF phạt các từ phổ biến xuất hiện ở hầu hết tài liệu.
                                 </div>
                             </div>
@@ -1620,7 +1620,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                             <div class="fe-item">
                                 <div class="fe-item-title">Chomsky Normal Form (CNF) &amp; Thuật toán CKY</div>
                                 <div class="fe-item-desc">
-                                    Mọi luật sinh trong CNF chỉ có 2 dạng duy nhất: \(A ightarrow BC\) (2 non-terminals) hoặc \(A ightarrow a\) (1 terminal).<br>
+                                    Mọi luật sinh trong CNF chỉ có 2 dạng duy nhất: \(A \rightarrow BC\) (2 non-terminals) hoặc \(A \rightarrow a\) (1 terminal).<br>
                                     <strong>Thuật toán CKY:</strong> Phân tích cú pháp Bottom-up dựa trên quy hoạch động với ma trận tam giác, độ phức tạp thời gian là \(O(n^3 \cdot |G|)\).
                                 </div>
                             </div>
@@ -1640,8 +1640,8 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                                 <div class="fe-item-title">Độ đo BLEU Score (Bilingual Evaluation Understudy)</div>
                                 <div class="fe-item-desc">
                                     Được dùng chủ yếu cho <strong>Dịch máy (Machine Translation)</strong>, đo Modified N-gram Precision kết hợp hình phạt câu ngắn <em>Brevity Penalty (BP)</em>:
-                                    <div class="formula-callout">\(	ext{BLEU} = 	ext{BP} 	imes \exp\left(\sum_{n=1}^N w_n \log p_night)\)</div>
-                                    Nếu độ dài ứng viên \(c \le r\) (độ dài tham chiếu), \(	ext{BP} = \exp(1 - r/c)\).
+                                    <div class="formula-callout">\(\text{BLEU} = \text{BP} \times \exp\left(\sum_{n=1}^N w_n \log p_n\right)\)</div>
+                                    Nếu độ dài ứng viên \(c \le r\) (độ dài tham chiếu), \(\text{BP} = \exp(1 - r/c)\).
                                 </div>
                             </div>
                             <div class="fe-item">
@@ -1672,7 +1672,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                             <div class="fe-item">
                                 <div class="fe-item-title">Scaled Dot-Product Attention trong Transformer</div>
                                 <div class="fe-item-desc">
-                                    <div class="formula-callout">\(	ext{Attention}(Q, K, V) = 	ext{softmax}\left(rac{QK^T}{\sqrt{d_k}}ight)V\)</div>
+                                    <div class="formula-callout">\(\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V\)</div>
                                     Chia cho \(\sqrt{d_k}\) để tránh việc tích vô hướng quá lớn khiến hàm softmax bị bão hòa (gradient quá nhỏ).
                                 </div>
                             </div>
@@ -1715,9 +1715,9 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                             <div class="fe-item">
                                 <div class="fe-item-title">Mô hình xác suất sinh chủ đề LDA</div>
                                 <div class="fe-item-desc">
-                                    Mỗi văn bản là một phân phối xác suất trên các chủ đề (\(	heta \sim 	ext{Dirichlet}(lpha)\)), và mỗi chủ đề là một phân phối xác suất trên các từ vựng (\(\phi \sim 	ext{Dirichlet}(eta)\)).<br>
-                                    - \(lpha\) cao: Văn bản nói về nhiều chủ đề hỗn hợp; \(lpha\) thấp: Văn bản chỉ xoay quanh 1-2 chủ đề đặc thù.<br>
-                                    - \(eta\) cao: Chủ đề chứa nhiều từ vựng; \(eta\) thấp: Chủ đề tập trung vào các từ vựng rất chuyên biệt.
+                                    Mỗi văn bản là một phân phối xác suất trên các chủ đề (\(\theta \sim \text{Dirichlet}(\alpha)\)), và mỗi chủ đề là một phân phối xác suất trên các từ vựng (\(\phi \sim \text{Dirichlet}(\beta)\)).<br>
+                                    - \(\alpha\) cao: Văn bản nói về nhiều chủ đề hỗn hợp; \(\alpha\) thấp: Văn bản chỉ xoay quanh 1-2 chủ đề đặc thù.<br>
+                                    - \(\beta\) cao: Chủ đề chứa nhiều từ vựng; \(\beta\) thấp: Chủ đề tập trung vào các từ vựng rất chuyên biệt.
                                 </div>
                             </div>
                         </div>
@@ -1772,7 +1772,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                                 </tr>
                                 <tr>
                                     <td><strong>Che số điện thoại</strong></td>
-                                    <td><code>re.sub(r'(0\d{2})\d{4}(\d{3})', r'****', s)</code></td>
+                                    <td><code>re.sub(r'\b(0\d{2})\d{4}(\d{3})\b', r'\1****\2', s)</code></td>
                                     <td>Bắt buộc đúng 10 chữ số và bắt đầu bằng số 0.</td>
                                 </tr>
                                 <tr>
@@ -1808,27 +1808,27 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                         <div class="fe-topic-card">
                             <div class="fe-item">
                                 <div class="fe-item-title">1. N-gram Maximum Likelihood Estimation (MLE)</div>
-                                <div class="formula-callout">\(P(w_n | w_1, \dots, w_{n-1}) = rac{C(w_1, \dots, w_n)}{C(w_1, \dots, w_{n-1})}\)</div>
+                                <div class="formula-callout">\(P(w_n | w_1, \dots, w_{n-1}) = \frac{C(w_1, \dots, w_n)}{C(w_1, \dots, w_{n-1})}\)</div>
                             </div>
                             <div class="fe-item">
                                 <div class="fe-item-title">2. Làm mượt Laplace (Add-1 Smoothing)</div>
-                                <div class="formula-callout">\(P_{	ext{Laplace}}(w_i | w_{i-1}) = rac{C(w_{i-1}, w_i) + 1}{C(w_{i-1}) + |V|}\)</div>
+                                <div class="formula-callout">\(P_{\text{Laplace}}(w_i | w_{i-1}) = \frac{C(w_{i-1}, w_i) + 1}{C(w_{i-1}) + |V|}\)</div>
                             </div>
                             <div class="fe-item">
                                 <div class="fe-item-title">3. Perplexity (Độ phức tạp ngôn ngữ)</div>
-                                <div class="formula-callout">\(PP(W) = \sqrt[N]{rac{1}{\prod_{i=1}^N P(w_i | w_{i-1})}}\)</div>
+                                <div class="formula-callout">\(PP(W) = \sqrt[N]{\frac{1}{\prod_{i=1}^N P(w_i | w_{i-1})}}\)</div>
                             </div>
                             <div class="fe-item">
                                 <div class="fe-item-title">4. TF-IDF (Tần suất từ &amp; Nghịch đảo tần suất văn bản)</div>
-                                <div class="formula-callout">\(	ext{TF}(t, d) = rac{f_{t, d}}{\sum_{t'} f_{t', d}}, \quad 	ext{IDF}(t, D) = \log\left(rac{|D|}{|\{d \in D : t \in d\}|}ight)\)</div>
+                                <div class="formula-callout">\(\text{TF}(t, d) = \frac{f_{t, d}}{\sum_{t'} f_{t', d}}, \quad \text{IDF}(t, D) = \log\left(\frac{|D|}{|\{d \in D : t \in d\}|}\right)\)</div>
                             </div>
                             <div class="fe-item">
                                 <div class="fe-item-title">5. HMM Viterbi Dynamic Programming Transition</div>
-                                <div class="formula-callout">\(v_t(j) = \max_{i=1}^{N} \left[ v_{t-1}(i) \cdot a_{ij} ight] \cdot b_j(o_t)\)</div>
+                                <div class="formula-callout">\(v_t(j) = \max_{i=1}^{N} \left[ v_{t-1}(i) \cdot a_{ij} \right] \cdot b_j(o_t)\)</div>
                             </div>
                             <div class="fe-item">
                                 <div class="fe-item-title">6. Độ đo phân loại Precision, Recall &amp; F1-Score</div>
-                                <div class="formula-callout">\(	ext{Precision} = rac{	ext{TP}}{	ext{TP} + 	ext{FP}}, \quad 	ext{Recall} = rac{	ext{TP}}{	ext{TP} + 	ext{FN}}, \quad F_1 = 2 	imes rac{P 	imes R}{P + R}\)</div>
+                                <div class="formula-callout">\(\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}, \quad \text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}, \quad F_1 = 2 \times \frac{P \times R}{P + R}\)</div>
                             </div>
                         </div>
                     </div>
