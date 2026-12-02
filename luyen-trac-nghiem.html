@@ -60,7 +60,7 @@
         </div>
 
         <dialog id="quiz-panel" class="quiz-panel" aria-labelledby="quiz-panel-title">
-          <header class="quiz-panel-header"><h2 id="quiz-panel-title">Lời giải</h2><button class="quiz-button" id="quiz-close-panel" type="button">Đóng</button></header>
+          <header class="quiz-panel-header"><h2 id="quiz-panel-title">Lời giải</h2><div class="quiz-panel-header-actions"><button class="quiz-button" id="quiz-retry" type="button">Làm lại</button><button class="quiz-button" id="quiz-close-panel" type="button">Đóng</button></div></header>
           <div class="quiz-panel-body" id="quiz-panel-body">
             <section class="quiz-feedback" id="quiz-feedback" hidden tabindex="-1" aria-labelledby="quiz-feedback-title" aria-live="polite">
               <h3 id="quiz-feedback-title"></h3>
@@ -74,7 +74,6 @@
                 <div id="quiz-references" class="quiz-references"></div>
                 <a id="quiz-theory" href="index.html#ly-thuyet-fe">Ôn phần lý thuyết</a>
               </details>
-              <button class="quiz-button" id="quiz-retry" type="button">Làm lại câu này</button>
             </section>
             <section id="quiz-settings" hidden>
               <p id="quiz-help">Chọn đáp án để mở lời giải. Thanh dưới cùng luôn có nút chuyển câu và đổi ngôn ngữ.</p>

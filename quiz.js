@@ -117,6 +117,7 @@
       element('quiz-open-settings').setAttribute('aria-controls', 'quiz-panel');
       element('quiz-panel-title').textContent = panelMode === 'settings' ? t('Tùy chọn', 'Settings') : t('Lời giải', 'Explanation');
       element('quiz-settings').hidden = panelMode !== 'settings';
+      element('quiz-retry').hidden = panelMode !== 'feedback';
       element('quiz-feedback').hidden = panelMode === 'settings' || !record?.revealed;
       measureControls();
     }
@@ -178,7 +179,7 @@
         'label-answers': ['Các lựa chọn', 'Answer choices'],
         'quiz-check': ['Kiểm tra', 'Check'],
         'quiz-reveal': ['Xem đáp án và giải thích', 'Show answer and explanation'],
-        'quiz-retry': ['Làm lại câu này', 'Retry this question'],
+        'quiz-retry': ['Làm lại', 'Retry'],
         'quiz-theory': ['Ôn phần lý thuyết', 'Review the theory'],
         'quiz-previous': ['Trước', 'Previous'],
         'quiz-next': ['Tiếp', 'Next'],
@@ -192,6 +193,7 @@
       element('quiz-pagination').setAttribute('aria-label', t('Chuyển câu hỏi', 'Question navigation'));
       element('quiz-previous').setAttribute('aria-label', t('Câu trước', 'Previous question'));
       element('quiz-next').setAttribute('aria-label', t('Câu tiếp', 'Next question'));
+      element('quiz-retry').setAttribute('aria-label', t('Làm lại câu này', 'Retry this question'));
       document.querySelector('.portal-nav').setAttribute('aria-label', t('Các trang học NLP', 'NLP study pages'));
       element('quiz-search').placeholder = t('Tìm từ khóa hoặc mã Q009', 'Search a keyword or ID such as Q009');
       const option = (value, label) => { const node = document.createElement('option'); node.value = value; node.textContent = label; return node; };
