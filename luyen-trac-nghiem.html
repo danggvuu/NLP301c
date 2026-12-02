@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Luyện trắc nghiệm NLP301c trên điện thoại: chọn đáp án để xem kết quả và giải thích, lưu tiến độ và ôn lại từng câu.">
+  <meta name="theme-color" content="#2563eb">
+  <title>NLP301c | Luyện trắc nghiệm FE</title>
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="quiz.css">
+  <script src="translations/quiz.en.js" defer></script>
+  <script src="language.js" defer></script>
+  <script src="quiz/questions-001-065.js" defer></script>
+  <script src="quiz/questions-066-130.js" defer></script>
+  <script src="quiz/questions-131-195.js" defer></script>
+  <script src="quiz.js" defer></script>
+</head>
+<body class="study-page quiz-page">
+  <a class="skip-link" href="#quiz-card">Đến câu hỏi</a>
+  <nav class="portal-nav" aria-label="Các trang học NLP">
+    <a href="index.html">Trang chủ &amp; FE</a>
+    <a href="HUONG_DAN_HOC_VA_LUYEN_THI_A_TO_Z.html">Lộ trình A–Z</a>
+    <a href="De_Thi_NLP301c_PE_FE.html">Kho đề PE / FE</a>
+    <a href="luyen-trac-nghiem.html" aria-current="page">Trắc nghiệm FE</a>
+  </nav>
+  <main class="study-container quiz-container">
+    <header class="quiz-header">
+      <p class="eyebrow">NLP301c / Luyện từng câu</p>
+      <h1>Trắc nghiệm FE</h1>
+      <p>Chọn đáp án để xem kết quả và giải thích. Câu chọn nhiều đáp án có nút kiểm tra riêng.</p>
+    </header>
+
+    <noscript><p class="study-note">Bật JavaScript để làm bài tương tác, hoặc mở trang lý thuyết để học các câu tự kiểm tra.</p></noscript>
+    <section id="quiz-app" data-no-translate data-question-count="195" aria-label="Bài luyện trắc nghiệm">
+      <p id="quiz-loading" role="status">Đang nạp câu hỏi...</p>
+      <div id="quiz-workspace" hidden>
+        <div class="quiz-stats" aria-label="Tiến độ luyện tập">
+          <div><span class="quiz-stat-value" id="stat-seen">0</span><span id="label-seen">Đã xem</span></div>
+          <div><span class="quiz-stat-value" id="stat-correct">0/0</span><span id="label-correct">Đúng / đã chấm</span></div>
+          <div><span class="quiz-stat-value" id="stat-unseen">0</span><span id="label-unseen">Chưa xem</span></div>
+        </div>
+        <progress id="quiz-progress" value="0" max="195" aria-label="Tiến độ luyện tập"></progress>
+
+        <details class="quiz-tools" id="quiz-tools">
+          <summary id="label-tools">Tìm câu hỏi và lọc chủ đề</summary>
+          <div class="quiz-filters">
+            <label><span id="label-search">Tìm kiếm</span><input type="search" id="quiz-search" placeholder="Tìm từ khóa hoặc mã Q009" autocomplete="off"></label>
+            <label><span id="label-topic">Chủ đề</span><select id="quiz-topic"></select></label>
+            <label><span id="label-filter">Nhóm câu</span><select id="quiz-filter"></select></label>
+          </div>
+          <div class="quiz-tool-actions">
+            <button class="quiz-button" type="button" id="quiz-shuffle">Xáo câu hỏi</button>
+            <button class="quiz-button" type="button" id="quiz-source-order">Thứ tự gốc</button>
+            <button class="quiz-button quiz-reset" type="button" id="quiz-reset">Làm lại toàn bộ</button>
+          </div>
+        </details>
+
+        <p id="quiz-storage-note" class="quiz-notice" hidden></p>
+        <p id="quiz-empty" class="quiz-notice" role="status" hidden></p>
+
+        <article id="quiz-card" class="quiz-card" tabindex="-1" aria-labelledby="quiz-question">
+          <div class="quiz-card-meta"><span id="quiz-position"></span><span id="quiz-status" class="quiz-status"></span></div>
+          <p id="quiz-topic-label" class="quiz-topic-label"></p>
+          <h2 id="quiz-question" lang="en"></h2>
+          <p id="quiz-instruction" class="quiz-instruction"></p>
+          <fieldset id="quiz-fieldset" aria-describedby="quiz-instruction">
+            <legend class="quiz-sr-only" id="label-answers">Các lựa chọn</legend>
+            <div id="quiz-options" class="quiz-options" lang="en"></div>
+          </fieldset>
+          <div class="quiz-answer-actions">
+            <button class="quiz-button quiz-primary" id="quiz-check" type="button" hidden>Kiểm tra đáp án</button>
+            <button class="quiz-button" id="quiz-reveal" type="button">Xem đáp án và giải thích</button>
+          </div>
+          <p class="quiz-draft-note" id="quiz-draft-note" role="status"></p>
+
+          <section class="quiz-feedback" id="quiz-feedback" hidden tabindex="-1" aria-labelledby="quiz-feedback-title" aria-live="polite">
+            <h3 id="quiz-feedback-title"></h3>
+            <p id="quiz-answer"></p>
+            <p id="quiz-source-key" class="quiz-source-key"></p>
+            <p id="quiz-caution" class="quiz-caution" hidden></p>
+            <p id="quiz-explanation"></p>
+            <div id="quiz-references" class="quiz-references"></div>
+            <div class="quiz-feedback-actions"><a id="quiz-theory" href="index.html#ly-thuyet-fe">Ôn phần lý thuyết</a><button class="quiz-button" id="quiz-retry" type="button">Làm lại câu này</button></div>
+          </section>
+        </article>
+
+        <div class="quiz-pagination" id="quiz-pagination" aria-label="Chuyển câu hỏi">
+          <button class="quiz-button" id="quiz-previous" type="button">Câu trước</button>
+          <span id="quiz-page-count"></span>
+          <button class="quiz-button quiz-primary" id="quiz-next" type="button">Câu tiếp</button>
+        </div>
+        <details class="quiz-tools" id="quiz-navigator">
+          <summary id="label-navigator">Đến câu bất kỳ</summary>
+          <p class="quiz-grid-legend" id="quiz-grid-legend"></p>
+          <div class="quiz-jump-grid" id="quiz-jump-grid"></div>
+        </details>
+        <details class="quiz-tools quiz-source-info">
+          <summary id="label-source">Về bộ câu hỏi và cách chấm</summary>
+          <p id="quiz-source-description"></p>
+          <p id="quiz-grading-description"></p>
+          <p id="quiz-language-description"></p>
+        </details>
+      </div>
+    </section>
+    <footer class="study-footer quiz-footer"><a href="index.html#dinh-chinh-the">Đọc các đính chính của bộ thẻ</a><p>Tiến độ chỉ lưu trên trình duyệt đang dùng, không đồng bộ giữa các thiết bị.</p></footer>
+  </main>
+</body>
+</html>

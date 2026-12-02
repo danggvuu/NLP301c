@@ -1,4 +1,8 @@
 window.NLP_EN = {
+  "Trắc nghiệm FE": "FE practice quiz",
+  "Chọn đáp án, xem lời giải": "Choose an answer, see why",
+  "Luyện bộ thẻ trên web": "Practise the flashcards online",
+  "195 câu từ bộ thẻ đã gửi, chọn đáp án để xem lời giải và lưu tiến độ.": "195 questions from the supplied flashcards, with answer explanations and saved progress.",
   "NLP301c | Học lý thuyết FE trên điện thoại": "NLP301c | Study FE Theory on Your Phone",
   "Đến nội dung học": "Skip to study content",
   "Các trang học NLP": "NLP study pages",

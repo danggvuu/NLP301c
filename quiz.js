@@ -1,0 +1,389 @@
+(() => {
+  'use strict';
+
+  const storageKey = 'nlp301c_quiz_v1';
+  const bankVersion = '2026-12-02-1';
+  const letters = 'ABCDE';
+  const element = id => document.getElementById(id);
+  const language = () => window.NLPi18n?.getLanguage() || document.documentElement.lang;
+  const t = (vi, en) => language() === 'en' ? en : vi;
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  const topics = {
+    foundations: ['Tổng quan NLP', 'NLP foundations'],
+    preprocessing: ['Corpus và tiền xử lý', 'Corpora and preprocessing'],
+    morphology: ['Hình thái học', 'Morphology'],
+    syntax: ['Cú pháp và parsing', 'Syntax and parsing'],
+    semantics: ['Ngữ nghĩa và WordNet', 'Semantics and WordNet'],
+    discourse: ['Diễn ngôn và pragmatics', 'Discourse and pragmatics'],
+    probability: ['Xác suất và N-gram', 'Probability and N-grams'],
+    representations: ['Vector và embeddings', 'Vectors and embeddings'],
+    models: ['HMM và học máy', 'HMMs and machine learning'],
+    applications: ['Các tác vụ NLP', 'NLP applications'],
+    other: ['Bối cảnh khác', 'Other contexts']
+  };
+  const statusLabels = {
+    standard: ['Kiến thức cơ bản', 'Core concept'],
+    corrected: ['Đã đính chính key', 'Corrected source key'],
+    conditional: ['Cần đọc điều kiện', 'Check the assumptions'],
+    incomplete: ['Bản sao thiếu dữ kiện', 'Incomplete source'],
+    outside: ['Ngoài phạm vi NLP AI', 'Outside AI NLP']
+  };
+
+  function init() {
+    const app = element('quiz-app');
+    let bank;
+    try {
+      const parts = window.NLP_QUIZ_PARTS;
+      if (!Array.isArray(parts) || parts.length !== 3) throw new Error('Missing question data');
+      bank = parts.flatMap(part => part.questions).sort((a, b) => a.id - b.id);
+      if (bank.length !== Number(app.dataset.questionCount)) throw new Error('Incomplete question bank');
+      for (const [index, question] of bank.entries()) {
+        if (question.id !== index + 1 || !question.prompt || !Array.isArray(question.options) || question.options.length < 2 || question.options.length > 5) throw new Error('Invalid question');
+        if (!['single', 'multiple', 'review'].includes(question.type) || !Array.isArray(question.answers)) throw new Error('Invalid answer type');
+        if (question.type === 'review' ? question.answers.length !== 0 : !question.answers.length) throw new Error('Missing answer');
+        if (question.type === 'single' && question.answers.length !== 1) throw new Error('Invalid single answer');
+        if (question.answers.some(answer => !Number.isInteger(answer) || answer < 0 || answer >= question.options.length)) throw new Error('Invalid answer index');
+        if (!question.explanation?.vi || !question.explanation?.en) throw new Error('Missing explanation');
+      }
+    } catch (error) {
+      element('quiz-loading').textContent = t('Chưa nạp đủ bộ câu hỏi. Hãy tải lại trang; các bài lý thuyết vẫn mở được từ menu.', 'The question bank did not load completely. Reload this page; the theory pages remain available from the menu.');
+      console.error('NLP quiz:', error.message);
+      return;
+    }
+
+    const byID = new Map(bank.map(question => [question.id, question]));
+    const originalOrder = bank.map(question => question.id);
+    const searchIndex = new Map(bank.map(question => [question.id, normalize([
+      `Q${String(question.id).padStart(3, '0')}`, question.prompt, ...question.options,
+      ...(topics[question.topic] || topics.other), question.explanation.vi, question.explanation.en
+    ].join(' '))]));
+    let storageAvailable = true;
+    let saved = {};
+    try {
+      const parsed = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      if (parsed?.bankVersion === bankVersion && typeof parsed === 'object') saved = parsed;
+    } catch (_) {
+      // A malformed save starts a fresh quiz; other study progress is untouched.
+    }
+    const answers = {};
+    if (saved.answers && typeof saved.answers === 'object') {
+      for (const [id, record] of Object.entries(saved.answers)) {
+        const question = byID.get(Number(id));
+        if (!question || !record || !Array.isArray(record.selection)) continue;
+        const selection = [...new Set(record.selection)];
+        if (selection.some(choice => !Number.isInteger(choice) || choice < 0 || choice >= question.options.length)) continue;
+        if (question.type !== 'multiple' && selection.length > 1) continue;
+        answers[id] = { selection, checked: question.type !== 'review' && record.checked === true && selection.length > 0, revealed: record.revealed === true };
+        if (answers[id].checked) answers[id].revealed = true;
+      }
+    }
+    let order = Array.isArray(saved.order) && saved.order.length === bank.length && new Set(saved.order).size === bank.length && saved.order.every(id => byID.has(id)) ? saved.order : [...originalOrder];
+    let currentID = byID.has(saved.currentID) ? saved.currentID : order[0];
+    let viewIDs = [...order];
+    let activeTopic = 'all';
+    let activeFilter = 'all';
+    let query = '';
+
+    const getRecord = question => answers[question.id] || { selection: [], checked: false, revealed: false };
+    const isCorrect = (question, selection) => selection.length === question.answers.length && question.answers.every(answer => selection.includes(answer));
+    const result = question => {
+      const record = getRecord(question);
+      if (!record.revealed) return 'unseen';
+      if (question.type === 'review') return 'review';
+      if (!record.checked) return 'revealed';
+      return isCorrect(question, record.selection) ? 'correct' : 'incorrect';
+    };
+
+    function save() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ bankVersion, currentID, order, answers }));
+        storageAvailable = true;
+      } catch (_) {
+        storageAvailable = false;
+      }
+      element('quiz-storage-note').hidden = storageAvailable;
+      element('quiz-storage-note').textContent = t('Trình duyệt không cho lưu tiến độ. Bạn vẫn làm bài được trong lượt đang mở.', 'Browser storage is unavailable. You can still practise in this open tab.');
+    }
+
+    function updateLabels() {
+      const labels = {
+        'label-seen': ['Đã xem', 'Reviewed'],
+        'label-correct': ['Đúng / đã chấm', 'Correct / graded'],
+        'label-unseen': ['Chưa xem', 'Not reviewed'],
+        'label-tools': ['Tìm câu hỏi và lọc chủ đề', 'Search and filter questions'],
+        'label-search': ['Tìm kiếm', 'Search'],
+        'label-topic': ['Chủ đề', 'Topic'],
+        'label-filter': ['Nhóm câu', 'Question group'],
+        'quiz-shuffle': ['Xáo câu hỏi', 'Shuffle questions'],
+        'quiz-source-order': ['Thứ tự gốc', 'Source order'],
+        'quiz-reset': ['Làm lại toàn bộ', 'Reset this quiz'],
+        'label-answers': ['Các lựa chọn', 'Answer choices'],
+        'quiz-check': ['Kiểm tra đáp án', 'Check answers'],
+        'quiz-reveal': ['Xem đáp án và giải thích', 'Show answer and explanation'],
+        'quiz-retry': ['Làm lại câu này', 'Retry this question'],
+        'quiz-theory': ['Ôn phần lý thuyết', 'Review the theory'],
+        'quiz-previous': ['Câu trước', 'Previous'],
+        'quiz-next': ['Câu tiếp', 'Next'],
+        'label-navigator': ['Đến câu bất kỳ', 'Jump to a question'],
+        'label-source': ['Về bộ câu hỏi và cách chấm', 'About this bank and grading'],
+        'quiz-grid-legend': ['Chọn một số để mở câu. Xanh: đúng; đỏ: sai; vàng: đã xem hoặc cần đối chiếu. Nhãn của từng nút cũng ghi kết quả.', 'Choose a number to open a question. Green: correct; red: incorrect; amber: revealed or needs review. Each button also has a result label.']
+      };
+      for (const [id, values] of Object.entries(labels)) element(id).textContent = t(...values);
+      app.setAttribute('aria-label', t('Bài luyện trắc nghiệm', 'Multiple-choice practice'));
+      document.querySelector('.quiz-stats').setAttribute('aria-label', t('Tiến độ luyện tập', 'Practice progress'));
+      element('quiz-pagination').setAttribute('aria-label', t('Chuyển câu hỏi', 'Question navigation'));
+      element('quiz-search').placeholder = t('Tìm từ khóa hoặc mã Q009', 'Search a keyword or ID such as Q009');
+      const option = (value, label) => { const node = document.createElement('option'); node.value = value; node.textContent = label; return node; };
+      element('quiz-topic').replaceChildren(option('all', t('Tất cả chủ đề', 'All topics')), ...Object.entries(topics).filter(([key]) => bank.some(question => question.topic === key)).map(([key, values]) => option(key, t(...values))));
+      element('quiz-topic').value = activeTopic;
+      element('quiz-filter').replaceChildren(...[
+        ['all', 'Tất cả câu', 'All questions'], ['unseen', 'Chưa xem đáp án', 'Not yet reviewed'],
+        ['wrong', 'Đã trả lời sai', 'Answered incorrectly'], ['flagged', 'Có đính chính / lưu ý', 'Corrections and caveats']
+      ].map(([value, vi, en]) => option(value, t(vi, en))));
+      element('quiz-filter').value = activeFilter;
+      element('quiz-source-description').textContent = t(`Giữ đủ ${bank.length} câu theo thứ tự trong bản sao bộ thẻ người học cung cấp, gồm cả câu lặp. Đây là bộ luyện tập, không phải đáp án chính thức của môn học.`, `All ${bank.length} questions from the supplied flashcard copy are retained in source order, including duplicates. This is a practice bank, not an official course answer key.`);
+      const reviewCount = bank.filter(question => question.type === 'review').length;
+      element('quiz-grading-description').textContent = t(`${bank.length - reviewCount} câu có thể chấm theo điều kiện được nêu; ${reviewCount} câu cần đối chiếu nên không chấm ép. Key trong bản gốc được giữ để so sánh. Xem đáp án trước khi trả lời không cộng vào số câu đã chấm.`, `${bank.length - reviewCount} questions are graded under their stated assumptions; ${reviewCount} require review and are not forced into right or wrong. The source key is retained for comparison. Revealing an answer before submitting does not count as a graded attempt.`);
+      element('quiz-language-description').textContent = t('Câu hỏi và lựa chọn giữ tiếng Anh để luyện đề. Nút VI / EN đổi giao diện và phần giải thích. Xáo câu không xóa tiến độ; làm lại toàn bộ chỉ đặt lại bài quiz này.', 'Questions and choices stay in English for exam practice. VI / EN switches the interface and explanations. Shuffling preserves progress; resetting affects this quiz only.');
+      element('quiz-empty').textContent = t('Không có câu phù hợp. Đổi từ khóa, chủ đề hoặc nhóm câu để tiếp tục.', 'No matching questions. Change the search, topic, or question group to continue.');
+    }
+
+    function renderStats() {
+      const seen = bank.filter(question => getRecord(question).revealed).length;
+      const graded = bank.filter(question => getRecord(question).checked);
+      const correct = graded.filter(question => isCorrect(question, getRecord(question).selection)).length;
+      element('stat-seen').textContent = `${seen}/${bank.length}`;
+      element('stat-correct').textContent = `${correct}/${graded.length}`;
+      element('stat-unseen').textContent = bank.length - seen;
+      element('quiz-progress').max = bank.length;
+      element('quiz-progress').value = seen;
+      element('quiz-progress').setAttribute('aria-label', t(`Đã xem ${seen} trên ${bank.length} câu`, `Reviewed ${seen} of ${bank.length} questions`));
+    }
+
+    function renderNavigator() {
+      const names = { unseen: ['chưa xem', 'not reviewed'], correct: ['đúng', 'correct'], incorrect: ['sai', 'incorrect'], review: ['cần đối chiếu', 'needs review'], revealed: ['đã xem đáp án', 'answer revealed'] };
+      element('quiz-jump-grid').replaceChildren(...viewIDs.map(id => {
+        const button = document.createElement('button');
+        const outcome = result(byID.get(id));
+        button.type = 'button';
+        button.dataset.questionId = id;
+        button.dataset.result = outcome;
+        button.textContent = id;
+        button.setAttribute('aria-label', `Q${String(id).padStart(3, '0')}, ${t(...names[outcome])}`);
+        if (id === currentID) button.setAttribute('aria-current', 'true');
+        return button;
+      }));
+    }
+
+    function renderQuestion() {
+      const question = byID.get(currentID);
+      const empty = !question || !viewIDs.length;
+      element('quiz-card').hidden = empty;
+      element('quiz-pagination').hidden = empty;
+      element('quiz-empty').hidden = !empty;
+      if (empty) return;
+      const record = getRecord(question);
+      const index = viewIDs.indexOf(currentID);
+      const outcome = result(question);
+      element('quiz-position').textContent = `${t('Câu', 'Question')} ${index + 1}/${viewIDs.length} · Q${String(question.id).padStart(3, '0')}`;
+      element('quiz-status').textContent = t(...(statusLabels[question.status] || statusLabels.standard));
+      element('quiz-status').dataset.status = question.status;
+      element('quiz-topic-label').textContent = t(...(topics[question.topic] || topics.other));
+      element('quiz-question').textContent = question.prompt;
+      element('quiz-instruction').textContent = question.type === 'multiple'
+        ? t(`Chọn ${question.answers.length} đáp án, rồi bấm Kiểm tra.`, `Select ${question.answers.length} answers, then choose Check answers.`)
+        : question.type === 'review'
+          ? t('Câu cần đối chiếu: bấm một lựa chọn để đọc giải thích, không tính đúng/sai.', 'Needs review: choose an option to read the explanation; this question is not scored.')
+          : t('Chọn một đáp án. Kết quả và giải thích hiện ngay sau khi bấm.', 'Choose one answer. Your result and explanation appear immediately.');
+      element('quiz-options').replaceChildren(...question.options.map((choice, choiceIndex) => {
+        const selected = record.selection.includes(choiceIndex);
+        const correct = record.revealed && question.type !== 'review' && question.answers.includes(choiceIndex);
+        const wrong = record.revealed && question.type !== 'review' && selected && !correct;
+        const node = document.createElement(question.type === 'multiple' ? 'label' : 'button');
+        node.className = `quiz-option${selected ? ' is-selected' : ''}${correct ? ' is-correct' : ''}${wrong ? ' is-wrong' : ''}${record.revealed ? ' is-locked' : ''}`;
+        if (question.type === 'multiple') {
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = selected;
+          checkbox.disabled = record.revealed;
+          checkbox.dataset.choice = choiceIndex;
+          checkbox.addEventListener('change', () => choose(choiceIndex));
+          node.append(checkbox);
+        } else {
+          node.type = 'button';
+          node.disabled = record.revealed;
+          node.dataset.choice = choiceIndex;
+          node.setAttribute('aria-pressed', String(selected));
+          node.addEventListener('click', () => choose(choiceIndex));
+        }
+        const letter = document.createElement('span');
+        letter.className = 'quiz-option-letter';
+        letter.textContent = letters[choiceIndex];
+        const body = document.createElement('span');
+        body.className = 'quiz-option-body';
+        body.textContent = choice;
+        if (correct || wrong) {
+          const flag = document.createElement('span');
+          flag.className = 'quiz-option-flag';
+          flag.lang = language();
+          flag.textContent = correct ? t('Đáp án đúng', 'Correct answer') : t('Bạn đã chọn', 'Your choice');
+          body.append(flag);
+        }
+        node.append(letter, body);
+        return node;
+      }));
+      element('quiz-check').hidden = question.type !== 'multiple' || record.revealed;
+      element('quiz-check').disabled = !record.selection.length;
+      element('quiz-reveal').hidden = record.revealed;
+      element('quiz-draft-note').textContent = question.type === 'multiple' && !record.revealed && record.selection.length
+        ? t(`Đã chọn ${record.selection.length}/${question.answers.length} đáp án.`, `${record.selection.length}/${question.answers.length} answers selected.`) : '';
+      element('quiz-feedback').hidden = !record.revealed;
+      if (record.revealed) {
+        const titles = { correct: ['Chính xác', 'Correct'], incorrect: ['Chưa đúng, xem lời giải bên dưới', 'Not quite; review the explanation below'], review: ['Cần đối chiếu, không chấm điểm', 'Needs review; not scored'], revealed: ['Đã hiện đáp án, không chấm điểm', 'Answer revealed; not scored'] };
+        element('quiz-feedback').dataset.result = outcome;
+        element('quiz-feedback').lang = language();
+        element('quiz-feedback-title').textContent = t(...titles[outcome]);
+        element('quiz-answer').textContent = question.type === 'review'
+          ? t('Chưa đặt đáp án để chấm tự động cho câu này.', 'No automatically graded answer is assigned to this question.')
+          : t('Đáp án học tập: ', 'Study answer: ') + question.answers.map(answer => `${letters[answer]}. ${question.options[answer]}`).join('\n');
+        element('quiz-source-key').textContent = t('Key trong bản gốc: ', 'Original source key: ') + [...question.sourceKey].join(', ');
+        element('quiz-caution').hidden = !question.note;
+        element('quiz-caution').textContent = question.note ? question.note[language()] || question.note.vi : '';
+        element('quiz-explanation').textContent = question.explanation[language()] || question.explanation.vi;
+        element('quiz-theory').href = typeof question.theory === 'string' && question.theory.startsWith('index.html#') ? question.theory : 'index.html#ly-thuyet-fe';
+        const references = [];
+        for (const value of question.references || []) {
+          try {
+            const url = new URL(value);
+            if (url.protocol !== 'https:') continue;
+            const link = document.createElement('a');
+            link.href = url.href;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = `${t('Nguồn', 'Source')} ${references.length + 1}: ${url.hostname.replace(/^www\./, '')}`;
+            references.push(link);
+          } catch (_) { /* Ignore a malformed optional reference. */ }
+        }
+        element('quiz-references').replaceChildren(...references);
+      }
+      element('quiz-page-count').textContent = `${index + 1} / ${viewIDs.length}`;
+      element('quiz-previous').disabled = index <= 0;
+      element('quiz-next').disabled = index >= viewIDs.length - 1;
+    }
+
+    function refreshView() {
+      viewIDs = order.filter(id => {
+        const question = byID.get(id);
+        if (activeTopic !== 'all' && question.topic !== activeTopic) return false;
+        if (query && !searchIndex.get(id).includes(query)) return false;
+        if (activeFilter === 'unseen' && getRecord(question).revealed) return false;
+        if (activeFilter === 'wrong' && result(question) !== 'incorrect') return false;
+        return activeFilter !== 'flagged' || question.status !== 'standard';
+      });
+      if (!viewIDs.includes(currentID)) currentID = viewIDs[0] || null;
+      renderQuestion();
+      renderNavigator();
+      save();
+    }
+
+    function refreshAnswer(showFeedback) {
+      renderQuestion();
+      renderStats();
+      renderNavigator();
+      save();
+      if (showFeedback) {
+        element('quiz-feedback').focus({ preventScroll: true });
+        const bounds = element('quiz-feedback').getBoundingClientRect();
+        if (bounds.top > innerHeight - 80) element('quiz-feedback').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    }
+
+    function choose(choice) {
+      const question = byID.get(currentID);
+      const record = getRecord(question);
+      if (record.revealed) return;
+      const selection = question.type === 'multiple'
+        ? record.selection.includes(choice) ? record.selection.filter(value => value !== choice) : [...record.selection, choice]
+        : [choice];
+      answers[question.id] = { selection, checked: question.type === 'single', revealed: question.type !== 'multiple' };
+      refreshAnswer(question.type !== 'multiple');
+      if (question.type === 'multiple') element('quiz-options').querySelector(`[data-choice="${choice}"]`).focus({ preventScroll: true });
+    }
+
+    function goTo(id) {
+      if (!viewIDs.includes(id)) return;
+      currentID = id;
+      renderQuestion();
+      renderNavigator();
+      save();
+      element('quiz-card').focus({ preventScroll: true });
+      element('quiz-card').scrollIntoView({ block: 'start', behavior: 'auto' });
+    }
+
+    element('quiz-search').addEventListener('input', event => { query = normalize(event.target.value.trim()); refreshView(); });
+    element('quiz-topic').addEventListener('change', event => { activeTopic = event.target.value; refreshView(); });
+    element('quiz-filter').addEventListener('change', event => { activeFilter = event.target.value; refreshView(); });
+    element('quiz-check').addEventListener('click', () => {
+      const question = byID.get(currentID);
+      const record = getRecord(question);
+      if (question.type !== 'multiple' || record.revealed || !record.selection.length) return;
+      answers[question.id] = { selection: [...record.selection], checked: true, revealed: true };
+      refreshAnswer(true);
+    });
+    element('quiz-reveal').addEventListener('click', () => {
+      const question = byID.get(currentID);
+      answers[question.id] = { selection: [...getRecord(question).selection], checked: false, revealed: true };
+      refreshAnswer(true);
+    });
+    element('quiz-retry').addEventListener('click', () => {
+      delete answers[currentID];
+      refreshAnswer(false);
+      element('quiz-options').querySelector('[data-choice]')?.focus({ preventScroll: true });
+    });
+    element('quiz-previous').addEventListener('click', () => goTo(viewIDs[viewIDs.indexOf(currentID) - 1]));
+    element('quiz-next').addEventListener('click', () => goTo(viewIDs[viewIDs.indexOf(currentID) + 1]));
+    element('quiz-jump-grid').addEventListener('click', event => {
+      const button = event.target.closest('button[data-question-id]');
+      if (button) goTo(Number(button.dataset.questionId));
+    });
+    element('quiz-shuffle').addEventListener('click', () => {
+      order = [...originalOrder];
+      for (let index = order.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [order[index], order[other]] = [order[other], order[index]];
+      }
+      currentID = null;
+      refreshView();
+    });
+    element('quiz-source-order').addEventListener('click', () => { order = [...originalOrder]; currentID = null; refreshView(); });
+    element('quiz-reset').addEventListener('click', () => {
+      if (!window.confirm(t('Xóa toàn bộ câu trả lời đã lưu của bài quiz này? Tiến độ lộ trình học không bị ảnh hưởng.', 'Reset all saved answers for this quiz? Your learning-roadmap progress will be kept.'))) return;
+      for (const id of Object.keys(answers)) delete answers[id];
+      order = [...originalOrder];
+      currentID = order[0];
+      activeTopic = 'all';
+      activeFilter = 'all';
+      query = '';
+      element('quiz-search').value = '';
+      updateLabels();
+      renderStats();
+      refreshView();
+    });
+    document.addEventListener('nlp:languagechange', () => {
+      updateLabels();
+      renderQuestion();
+      renderStats();
+      renderNavigator();
+      element('quiz-storage-note').textContent = t('Trình duyệt không cho lưu tiến độ. Bạn vẫn làm bài được trong lượt đang mở.', 'Browser storage is unavailable. You can still practise in this open tab.');
+    });
+
+    element('quiz-loading').hidden = true;
+    element('quiz-workspace').hidden = false;
+    updateLabels();
+    renderStats();
+    refreshView();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();

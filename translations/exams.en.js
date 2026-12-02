@@ -1,4 +1,5 @@
 window.NLP_EN = {
+  "Trắc nghiệm FE": "FE practice quiz",
     "Tổng Hợp Đề Thi NLP301c - PE & FE | FPT University": "NLP301c Exam Collection - PE & FE | FPT University",
     "Các trang học NLP": "NLP Study Pages",
     "Trang chủ & FE": "Home & FE",

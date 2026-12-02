@@ -9,6 +9,7 @@ Website dùng HTML/CSS/JavaScript tĩnh, không cần framework, bước build h
 | Nội dung | Mở trang |
 | --- | --- |
 | Trang chủ, 24 chủ đề lý thuyết FE và 56 câu tự kiểm tra | [index.html](index.html) · [Đến lý thuyết FE](index.html#ly-thuyet-fe) |
+| Trắc nghiệm tương tác, chọn đáp án để xem lời giải | [Luyện 195 câu](luyen-trac-nghiem.html) |
 | Lộ trình học, checklist và hướng dẫn luyện tập | [Hướng dẫn A-Z](HUONG_DAN_HOC_VA_LUYEN_THI_A_TO_Z.html) |
 | Tổng hợp tài liệu đề thi và kiến thức | [Cẩm nang PE/FE](De_Thi_NLP301c_PE_FE.html) |
 | Vào thẳng từng phần của cẩm nang | [FE](De_Thi_NLP301c_PE_FE.html#group-fe) · [PE](De_Thi_NLP301c_PE_FE.html#group-pe) · [Cheat sheet](De_Thi_NLP301c_PE_FE.html#group-cheatsheet) |
@@ -16,14 +17,22 @@ Website dùng HTML/CSS/JavaScript tĩnh, không cần framework, bước build h
 
 Các link HTML trong README trỏ tới file của repo. Để xem đúng giao diện, dùng bản xem thử bên dưới hoặc website sau khi triển khai; GitHub có thể chỉ hiện mã nguồn HTML.
 
-Gợi ý mỗi buổi 20-30 phút: đọc một chủ đề trên trang chủ, tự trả lời trước khi mở phần giải thích, đọc bài liên quan trong bảng dưới rồi ghi lại điều còn nhầm. Website là tài liệu học và tự kiểm tra. Bộ trắc nghiệm có chấm điểm trong `NLP_REBUILD/exam/fe_mock.py` chạy ở Terminal, hiện có **60 câu**. Lý thuyết mới ánh xạ đủ Q01–Q60 theo thứ tự gốc trong `QUESTIONS`; số câu của một lượt mock đã xáo có thể khác. Phần “180 câu” trong tài liệu tổng hợp là các nhóm kiến thức theo nhãn đề, không cung cấp nguyên văn 180 câu hỏi riêng biệt để kiểm chứng.
+Gợi ý mỗi buổi 20-30 phút: đọc một chủ đề trên trang chủ, tự trả lời trước khi mở phần giải thích, đọc bài liên quan trong bảng dưới rồi ghi lại điều còn nhầm. Có thể làm trắc nghiệm ngay trên web bằng link ở trên. Bộ mock Python độc lập trong `NLP_REBUILD/exam/fe_mock.py` chạy ở Terminal, hiện có **60 câu**. Lý thuyết mới ánh xạ đủ Q01–Q60 theo thứ tự gốc trong `QUESTIONS`; số câu của một lượt mock đã xáo có thể khác. Phần “180 câu” trong tài liệu tổng hợp là các nhóm kiến thức theo nhãn đề, không cung cấp nguyên văn 180 câu hỏi riêng biệt để kiểm chứng.
 
 Chủ đề 17–24 bổ sung kiến thức từ bản sao bộ thẻ NLP301c có nhãn “195 thuật ngữ” do người học cung cấp: approaches và NLU/NLG, corpus/pipeline, hình thái, regex/FSA/FST, ambiguity/pragmatics, các tác vụ ngôn ngữ, xác suất/đếm N-gram, và biểu diễn/SVD/K-means. Bản sao có câu lặp và lỗi chép nên không coi 195 là số câu độc lập đã xác minh. [Mục đính chính](index.html#dinh-chinh-the) giải thích 16 trường hợp đáp án sai, mơ hồ hoặc cần thêm điều kiện, kèm nguồn kiểm tra ở từng chủ đề. 56 câu tự kiểm tra nằm trong các bài học, không cộng 16 ghi chú đính chính thành câu mock mới.
+
+## Luyện Trắc Nghiệm Trên Web
+
+- [Mở bài luyện](luyen-trac-nghiem.html). Bộ câu hỏi giữ đủ **195 mục theo thứ tự bản sao người học gửi**, gồm cả câu lặp; không phải 195 câu độc lập hoặc đề thi chính thức đã xác minh.
+- Câu chọn một đáp án: bấm lựa chọn để hiện đúng/sai và lời giải ngay. Câu chọn nhiều: chọn các ô rồi bấm **Kiểm tra đáp án**. Có thể **Xem đáp án và giải thích** trước, nhưng không cộng điểm cho lượt xem đó.
+- Những câu thiếu dữ kiện hoặc có nhiều cách hiểu được đánh dấu và giải thích, không ép chấm đúng/sai theo key đáng ngờ. Key trong bản gốc vẫn hiện để đối chiếu.
+- Có tìm kiếm, lọc chủ đề, danh sách chuyển câu và xáo câu. Lựa chọn và tiến độ được lưu trên trình duyệt. **Làm lại toàn bộ** chỉ xóa tiến độ quiz, không xóa checklist lộ trình.
+- Câu hỏi/lựa chọn giữ tiếng Anh; giao diện và lời giải chuyển VI/EN. `quiz/` chứa dữ liệu, `quiz.js` điều khiển tương tác, `quiz.css` bổ sung giao diện; không cần backend hoặc cài Python để làm bài.
 
 ## Chuyển Tiếng Việt / English
 
 - Bấm **EN** ở góc dưới bên trái để đọc tiếng Anh; bấm **VI** để quay lại tiếng Việt.
-- Cả ba trang HTML có bản dịch dựng sẵn, không cần tài khoản, API key hoặc dịch vụ Google Translate.
+- Cả bốn trang HTML có giao diện VI/EN dựng sẵn, không cần tài khoản, API key hoặc dịch vụ Google Translate. Riêng trang trắc nghiệm giữ đề/lựa chọn tiếng Anh để luyện thi, còn lời giải có cả VI và EN.
 - Lựa chọn được lưu trong trình duyệt và áp dụng khi mở trang khác hoặc tải lại. Không tự đồng bộ giữa điện thoại và máy tính.
 - Đổi ngôn ngữ giữ nguyên checkbox tiến độ, mục đang mở và nội dung code. Tên biến, lệnh Python, công thức và đường dẫn không bị dịch.
 - `language.js` điều khiển nút và lưu lựa chọn; `translations/` chứa bản tiếng Anh. Khi sửa nội dung tiếng Việt, cần cập nhật bản dịch tương ứng và kiểm tra cả VI lẫn EN.
@@ -88,7 +97,7 @@ Chạy từng dòng trong Terminal, kiểm tra kết quả trước khi sang dò
 ```bash
 cd /Users/dangvu/Downloads/NLP
 git status
-git add README.md index.html study.css language.js translations/ .nojekyll De_Thi_NLP301c_PE_FE.html HUONG_DAN_HOC_VA_LUYEN_THI_A_TO_Z.html De_Thi_NLP301c_PE_FE_Tong_Hop.md
+git add README.md index.html study.css language.js translations/ .nojekyll luyen-trac-nghiem.html quiz.js quiz.css quiz/ De_Thi_NLP301c_PE_FE.html HUONG_DAN_HOC_VA_LUYEN_THI_A_TO_Z.html De_Thi_NLP301c_PE_FE_Tong_Hop.md
 git diff --cached --stat
 git commit -m "Add mobile NLP study portal and Pages guide"
 git push origin main
