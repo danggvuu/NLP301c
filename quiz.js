@@ -86,6 +86,7 @@
     let panelMode = null;
     const panel = element('quiz-panel');
     const controls = element('quiz-controls');
+    const desktop = window.matchMedia('(min-width: 1024px)');
     const languageSwitcher = document.querySelector('.language-switcher');
     if (languageSwitcher) element('quiz-language-slot').append(languageSwitcher);
 
@@ -111,27 +112,37 @@
       element('quiz-check').disabled = !canCheck;
       element('quiz-reveal').hidden = Boolean(canCheck);
       element('quiz-reveal').textContent = panelMode ? t('Đề bài', 'Question') : record?.revealed ? t('Lời giải', 'Explanation') : t('Xem lời giải', 'Show answer');
-      element('quiz-reveal').setAttribute('aria-expanded', String(Boolean(panelMode)));
-      element('quiz-reveal').setAttribute('aria-controls', 'quiz-panel');
+      element('quiz-reveal').setAttribute('aria-expanded', String(Boolean(panelMode) || desktop.matches && Boolean(record?.revealed)));
+      element('quiz-reveal').setAttribute('aria-controls', desktop.matches && !panelMode ? 'quiz-explanation-panel' : 'quiz-panel');
       element('quiz-open-settings').setAttribute('aria-expanded', String(panelMode === 'settings'));
       element('quiz-open-settings').setAttribute('aria-controls', 'quiz-panel');
       element('quiz-panel-title').textContent = panelMode === 'settings' ? t('Tùy chọn', 'Settings') : t('Lời giải', 'Explanation');
       element('quiz-settings').hidden = panelMode !== 'settings';
-      element('quiz-retry').hidden = panelMode !== 'feedback';
-      element('quiz-feedback').hidden = panelMode === 'settings' || !record?.revealed;
+      element('quiz-retry').hidden = !record?.revealed || !desktop.matches && panelMode !== 'feedback';
+      element('quiz-feedback').hidden = !record?.revealed || !desktop.matches && panelMode !== 'feedback';
+      element('quiz-explanation-empty').hidden = Boolean(record?.revealed);
+      element('quiz-explanation-panel').hidden = !desktop.matches || !question || !viewIDs.length;
       measureControls();
     }
 
     function closePanel(refocus = true) {
+      const previousMode = panelMode;
       panelMode = null;
       element('quiz-controls-home').append(controls);
       document.body.classList.remove('quiz-panel-open');
       if (panel.open) panel.close();
       syncControls();
-      if (refocus) (element('quiz-check').hidden ? element('quiz-reveal') : element('quiz-check')).focus({ preventScroll: true });
+      if (refocus) (previousMode === 'settings' ? element('quiz-open-settings') : element('quiz-check').hidden ? element('quiz-reveal') : element('quiz-check')).focus({ preventScroll: true });
     }
 
     function openPanel(mode) {
+      if (mode === 'feedback' && desktop.matches) {
+        if (panelMode) closePanel(false);
+        syncControls();
+        element('quiz-explanation-body').scrollTop = 0;
+        element('quiz-feedback').focus({ preventScroll: true });
+        return;
+      }
       panelMode = mode;
       element('quiz-panel-controls').append(controls);
       document.body.classList.add('quiz-panel-open');
@@ -140,6 +151,17 @@
       element('quiz-panel-body').scrollTop = 0;
       (mode === 'feedback' ? element('quiz-feedback') : element('quiz-close-panel')).focus({ preventScroll: true });
       measureControls();
+    }
+
+    function placeFeedback() {
+      const feedback = element('quiz-feedback');
+      const focusedFeedback = feedback.contains(document.activeElement) || document.activeElement === element('quiz-retry');
+      const closedFeedback = desktop.matches && panelMode === 'feedback';
+      if (closedFeedback) closePanel(false);
+      (desktop.matches ? element('quiz-explanation-body') : element('quiz-panel-body')).prepend(feedback);
+      (desktop.matches ? element('quiz-desktop-actions') : document.querySelector('.quiz-panel-header-actions')).prepend(element('quiz-retry'));
+      syncControls();
+      if (closedFeedback || focusedFeedback) (desktop.matches ? feedback : element('quiz-reveal')).focus({ preventScroll: true });
     }
 
     function save() {
@@ -156,10 +178,14 @@
     function updateLabels() {
       const labels = {
         'quiz-title': ['Trắc nghiệm FE', 'FE practice quiz'],
+        'quiz-home-link': ['Trang chủ', 'Home'],
+        'quiz-exit': ['Trang chủ', 'Home'],
+        'quiz-desktop-title': ['Lời giải', 'Explanation'],
+        'quiz-explanation-empty': ['Chọn đáp án bên trái để đọc giải thích tại đây.', 'Choose an answer on the left to read its explanation here.'],
         'quiz-open-settings': ['Tùy chọn', 'Settings'],
         'quiz-close-panel': ['Đóng', 'Close'],
         'label-answer-details': ['Đáp án đầy đủ và nguồn', 'Full answer and sources'],
-        'quiz-help': ['Chọn đáp án để mở lời giải. Thanh dưới cùng luôn có nút chuyển câu và đổi ngôn ngữ.', 'Choose an answer to open its explanation. The bottom bar keeps question navigation and language controls within reach.'],
+        'quiz-help': ['Chọn đáp án để đọc lời giải: bên cạnh đề trên máy tính, trong bảng lời giải trên điện thoại. Thanh dưới cùng có nút chuyển câu, đổi ngôn ngữ và về trang chủ; tiến độ được lưu tự động.', 'Choose an answer to read its explanation beside the question on desktop or in the answer panel on mobile. Use the bottom bar to navigate, switch language, or go home; progress is saved automatically.'],
         'quiz-nav-home': ['Trang chủ & FE', 'Home & FE theory'],
         'quiz-nav-roadmap': ['Lộ trình A–Z', 'A–Z learning roadmap'],
         'quiz-nav-exams': ['Kho đề PE / FE', 'PE / FE exam guide'],
@@ -381,11 +407,12 @@
       closePanel(false);
       currentID = id;
       element('quiz-answer-details').open = false;
+      element('quiz-explanation-body').scrollTop = 0;
       renderQuestion();
       renderNavigator();
       save();
       element('quiz-card').focus({ preventScroll: true });
-      element('quiz-card').scrollIntoView({ block: 'start', behavior: 'auto' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     element('quiz-search').addEventListener('input', event => { query = normalize(event.target.value.trim()); refreshView(); });
@@ -409,8 +436,9 @@
     element('quiz-retry').addEventListener('click', () => {
       closePanel(false);
       delete answers[currentID];
+      element('quiz-answer-details').open = false;
       refreshAnswer(false);
-      element('quiz-card').scrollIntoView({ block: 'start', behavior: 'auto' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
       element('quiz-options').querySelector('[data-choice]')?.focus({ preventScroll: true });
     });
     element('quiz-previous').addEventListener('click', () => goTo(viewIDs[viewIDs.indexOf(currentID) - 1]));
@@ -454,6 +482,7 @@
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closePanel();
     });
     window.addEventListener('resize', measureControls, { passive: true });
+    desktop.addEventListener('change', placeFeedback);
     document.addEventListener('nlp:languagechange', () => {
       updateLabels();
       renderQuestion();
@@ -466,6 +495,7 @@
     element('quiz-workspace').hidden = false;
     updateLabels();
     renderStats();
+    placeFeedback();
     refreshView();
   }
 

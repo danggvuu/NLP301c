@@ -24,9 +24,10 @@ Chủ đề 17–24 bổ sung kiến thức từ bản sao bộ thẻ NLP301c c�
 ## Luyện Trắc Nghiệm Trên Web
 
 - [Mở bài luyện](luyen-trac-nghiem.html). Bộ câu hỏi giữ đủ **195 mục theo thứ tự bản sao người học gửi**, gồm cả câu lặp; không phải 195 câu độc lập hoặc đề thi chính thức đã xác minh.
-- Câu chọn một đáp án: bấm lựa chọn để hiện đúng/sai và lời giải ngay. Câu chọn nhiều: chọn các ô rồi bấm **Kiểm tra đáp án**. Có thể **Xem đáp án và giải thích** trước, nhưng không cộng điểm cho lượt xem đó.
+- Câu chọn một đáp án: bấm lựa chọn để hiện đúng/sai và lời giải ngay. Câu chọn nhiều: chọn các ô rồi bấm **Kiểm tra**. Có thể **Xem lời giải** trước, nhưng không cộng điểm cho lượt xem đó.
 - Những câu thiếu dữ kiện hoặc có nhiều cách hiểu được đánh dấu và giải thích, không ép chấm đúng/sai theo key đáng ngờ. Key trong bản gốc vẫn hiện để đối chiếu.
 - Có tìm kiếm, lọc chủ đề, danh sách chuyển câu và xáo câu. Lựa chọn và tiến độ được lưu trên trình duyệt. **Làm lại toàn bộ** chỉ xóa tiến độ quiz, không xóa checklist lộ trình.
+- Nút **Trang chủ** nằm ngay đầu trang và trên thanh điều khiển, kể cả khi đang đọc lời giải. Điện thoại dùng bảng lời giải có nút **Tiếp** cố định; máy tính từ 1024 px hiển thị đề bài và lời giải cạnh nhau. **Tùy chọn** chứa tìm kiếm, bộ lọc và danh sách chuyển câu.
 - Câu hỏi/lựa chọn giữ tiếng Anh; giao diện và lời giải chuyển VI/EN. `quiz/` chứa dữ liệu, `quiz.js` điều khiển tương tác, `quiz.css` bổ sung giao diện; không cần backend hoặc cài Python để làm bài.
 
 ## Chuyển Tiếng Việt / English

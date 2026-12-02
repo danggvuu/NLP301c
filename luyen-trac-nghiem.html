@@ -21,7 +21,7 @@
     <noscript><p class="study-note">Bật JavaScript để làm bài tương tác, hoặc mở trang lý thuyết để học các câu tự kiểm tra.</p></noscript>
     <section id="quiz-app" data-no-translate data-question-count="195" aria-label="Bài luyện trắc nghiệm">
       <header class="quiz-header">
-        <h1 id="quiz-title">Trắc nghiệm FE</h1>
+        <div class="quiz-header-main"><a class="quiz-button quiz-home-link" id="quiz-home-link" href="index.html">Trang chủ</a><h1 id="quiz-title">Trắc nghiệm FE</h1></div>
         <span id="quiz-session-summary"></span>
       </header>
       <p id="quiz-loading" role="status">Đang nạp câu hỏi...</p>
@@ -29,7 +29,8 @@
         <p id="quiz-storage-note" class="quiz-notice" hidden></p>
         <p id="quiz-empty" class="quiz-notice" role="status" hidden></p>
 
-        <article id="quiz-card" class="quiz-card" tabindex="-1" aria-labelledby="quiz-question">
+        <div class="quiz-layout">
+          <article id="quiz-card" class="quiz-card" tabindex="-1" aria-labelledby="quiz-question">
           <div class="quiz-card-meta"><span id="quiz-position"></span><span id="quiz-status" class="quiz-status"></span></div>
           <p id="quiz-topic-label" class="quiz-topic-label"></p>
           <h2 id="quiz-question" lang="en"></h2>
@@ -39,7 +40,12 @@
             <div id="quiz-options" class="quiz-options" lang="en"></div>
           </fieldset>
           <p class="quiz-draft-note" id="quiz-draft-note" role="status"></p>
-        </article>
+          </article>
+          <aside class="quiz-explanation-panel" id="quiz-explanation-panel" aria-labelledby="quiz-desktop-title" hidden>
+            <header class="quiz-panel-header"><h2 id="quiz-desktop-title">Lời giải</h2><div id="quiz-desktop-actions"></div></header>
+            <div class="quiz-explanation-body" id="quiz-explanation-body"><p id="quiz-explanation-empty">Chọn đáp án bên trái để đọc giải thích tại đây.</p></div>
+          </aside>
+        </div>
 
         <div id="quiz-controls-home">
           <div class="quiz-controls" id="quiz-controls">
@@ -54,6 +60,7 @@
             <div class="quiz-controls-secondary">
               <div id="quiz-language-slot"></div>
               <span id="quiz-page-count"></span>
+              <a class="quiz-button quiz-home-link" id="quiz-exit" href="index.html">Trang chủ</a>
               <button class="quiz-button" id="quiz-open-settings" type="button" aria-haspopup="dialog">Tùy chọn</button>
             </div>
           </div>
@@ -76,7 +83,7 @@
               </details>
             </section>
             <section id="quiz-settings" hidden>
-              <p id="quiz-help">Chọn đáp án để mở lời giải. Thanh dưới cùng luôn có nút chuyển câu và đổi ngôn ngữ.</p>
+              <p id="quiz-help">Chọn đáp án để đọc lời giải: bên cạnh đề trên máy tính, trong bảng lời giải trên điện thoại. Thanh dưới cùng có nút chuyển câu, đổi ngôn ngữ và về trang chủ; tiến độ được lưu tự động.</p>
               <div class="quiz-stats" aria-label="Tiến độ luyện tập">
                 <div><span class="quiz-stat-value" id="stat-seen">0</span><span id="label-seen">Đã xem</span></div>
                 <div><span class="quiz-stat-value" id="stat-correct">0/0</span><span id="label-correct">Đúng / đã chấm</span></div>
