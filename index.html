@@ -114,7 +114,7 @@ f(r) * r ≈ K</code></pre>
             <p><strong>Morphology</strong> nghiên cứu cấu tạo từ. <strong>Stemming</strong> dùng quy tắc heuristic để cắt/biến đổi dạng từ; stem không nhất thiết là từ trong từ điển. <strong>Lemmatization</strong> tìm dạng mục từ, thường cần từ điển và từ loại.</p>
             <div class="worked-example"><strong>So sánh:</strong> Porter stemming có thể cho <code>studies → studi</code>; lemma của động từ “studies” là <code>study</code>. “I saw her” có <code>saw → see</code> vì là động từ quá khứ; “a saw” có lemma <code>saw</code> vì là danh từ chỉ cái cưa.</div>
             <p><strong>Inflection</strong> tạo dạng ngữ pháp của cùng mục từ: <code>walk → walked</code>, <code>book → books</code>; thường không đổi từ loại. <strong>Derivation</strong> tạo mục từ/nghĩa mới: <code>teach → teacher</code> đổi động từ thành danh từ, còn <code>happy → unhappy</code> vẫn là tính từ.</p>
-            <p><strong>Bổ sung từ bản tổng hợp:</strong> finite-state automaton (FSA) nhận/chấp nhận chuỗi; finite-state transducer (FST) ánh xạ giữa hai chuỗi hoặc hai tầng biểu diễn, ví dụ dạng bề mặt và phân tích hình thái. Không đồng nhất thao tác cắt hậu tố đơn giản với toàn bộ morphological analysis.</p>
+            <p><strong>Morpheme</strong> là đơn vị nhỏ nhất mang nghĩa hoặc chức năng ngữ pháp trong phân tích hình thái. “books” có <code>book + s</code>; “unhelpful” có <code>un + help + ful</code>. Morpheme không đồng nghĩa token: một token có thể gồm nhiều morpheme.</p>
             <p class="study-pitfall"><strong>Dễ nhầm:</strong> không kết luận derivation “luôn đổi từ loại”. Không dùng stemming thay cho lemmatization khi câu hỏi yêu cầu dạng từ điển. Lemmatizer không được cung cấp POS phù hợp có thể không đưa “running” về “run”.</p>
             <details class="self-check"><summary>Tự kiểm tra 1: vì sao lemmatization có thể cần POS?</summary><p>Vì cùng một chuỗi chữ có thể có lemma khác nhau theo từ loại/ngữ cảnh, như <code>saw</code> là danh từ hoặc dạng quá khứ của <code>see</code>. Chỉ cắt hậu tố không đủ để xử lý trường hợp này.</p></details>
             <details class="self-check"><summary>Tự kiểm tra 2: “teacher” và “walked” khác nhau ở kiểu hình thái nào?</summary><p><code>teach → teacher</code> là <strong>derivation</strong>, tạo từ mới. <code>walk → walked</code> là <strong>inflection</strong>, biểu thị thì/quá khứ của cùng động từ.</p></details>
@@ -324,6 +324,11 @@ beta/eta: Dirichlet prior for phi</code></pre>
 h_t = tanh(W_x x_t + W_h h_(t-1) + b)
 
 LSTM cell update:
+z_t = concat(h_(t-1), x_t)
+f_t = sigmoid(W_f z_t + b_f)
+i_t = sigmoid(W_i z_t + b_i)
+o_t = sigmoid(W_o z_t + b_o)
+candidate_t = tanh(W_c z_t + b_c)
 c_t = f_t * c_(t-1) + i_t * candidate_t
 h_t = o_t * tanh(c_t)</code></pre>
             <p><strong>LSTM</strong> thêm cell state c và các gate để điều khiển luồng thông tin. Dấu nhân trong cập nhật cell là nhân từng phần tử; gate thường có giá trị trong [0,1].</p>
@@ -347,6 +352,9 @@ Attention(Q,K,V) = softmax(QK^T / sqrt(d_k))V</code></pre>
             <p><strong>Q (query)</strong> biểu diễn điều đang tìm; so với các <strong>K (key)</strong> bằng dot product để tạo điểm liên quan. Chia cho <code>sqrt(d_k)</code> giúp kiểm soát độ lớn của điểm; softmax theo các key tạo trọng số có tổng bằng 1; các trọng số trộn <strong>V (value)</strong> thành đầu ra.</p>
             <div class="worked-example">Nếu sau softmax có trọng số <code>[0.8,0.2]</code> và hai value là <code>[1,0]</code>, <code>[0,1]</code>, đầu ra attention là <code>0.8[1,0]+0.2[0,1]=[0.8,0.2]</code>. Điểm QK không phải trực tiếp đầu ra cuối cùng.</div>
             <p><strong>Self-attention</strong> lấy Q,K,V từ cùng chuỗi; <strong>cross-attention</strong> dùng query từ một chuỗi và key/value từ một chuỗi khác. Multi-head dùng nhiều phép chiếu để học các kiểu liên hệ khác nhau.</p>
+            <h4>Dịch máy: SMT, NMT và encoder–decoder</h4>
+            <p><strong>Statistical Machine Translation (SMT)</strong> thường kết hợp các thành phần thống kê như translation/phrase model và language model. <strong>Neural Machine Translation (NMT)</strong> học mô hình neural để dự đoán chuỗi đích có điều kiện trên chuỗi nguồn.</p>
+            <p>Trong encoder–decoder RNN cơ bản không attention, encoder thường nén chuỗi nguồn vào một context vector cố định cho decoder. Attention cho decoder truy cập có trọng số vào các encoder state ở mỗi bước, giảm nút thắt cố định đó. Cross-attention trong Transformer cũng kết nối biểu diễn nguồn với quá trình dự đoán đích.</p>
             <p><strong>Vị trí và mask là hai việc khác nhau:</strong> self-attention cơ bản không tự mang thứ tự token, nên Transformer cần thông tin vị trí, ví dụ sinusoidal, learned hoặc relative positions. Causal mask chặn việc nhìn token tương lai trong dự đoán tự hồi quy; nó không thay thế toàn bộ thông tin vị trí.</p>
             <p class="study-pitfall"><strong>Dễ nhầm:</strong> mẫu số là căn bậc hai của chiều key <code>d_k</code>, không phải độ dài câu. Huấn luyện có thể song song trên nhiều vị trí, nhưng sinh tự hồi quy vẫn thường tạo token từng bước.</p>
             <details class="self-check"><summary>Tự kiểm tra 1: sau softmax phải nhân với Q, K hay V?</summary><p><strong>V.</strong> Q và K quyết định trọng số; V chứa thông tin được tổng hợp. Công thức chuẩn là <code>softmax(QK^T/sqrt(d_k))V</code>.</p></details>

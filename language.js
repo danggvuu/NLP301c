@@ -7,6 +7,7 @@
     'Trang chủ & FE': 'Home & FE theory',
     'Lộ trình A–Z': 'A–Z learning roadmap',
     'Kho đề PE / FE': 'PE / FE exam guide',
+    'Tự học NLP301c trên điện thoại: lý thuyết FE, ví dụ, câu hỏi tự kiểm tra, lộ trình 8 buổi và tài liệu PE.': 'Study NLP301c on your phone: FE theory, worked examples, self-check questions, an 8-lesson roadmap and PE resources.',
     'hoàn thành': 'completed',
     '▼ Thu gọn': '▼ Collapse',
     '▶ Xem chi tiết': '▶ View details',
@@ -21,7 +22,8 @@
   const originalNodes = new WeakMap();
   const originalAttributes = new WeakMap();
   const vietnamese = new Map();
-  const excluded = 'script, style, pre, code, textarea, input, select, svg, math, .katex, .language-switcher, [translate="no"], [data-no-translate]';
+  const attributeExcluded = 'script, style, pre, code, svg, math, .katex, .language-switcher, [translate="no"], [data-no-translate]';
+  const excluded = `${attributeExcluded}, textarea, input, select`;
   const attributes = ['aria-label', 'title', 'placeholder', 'alt'];
   const normalize = text => text.replace(/\s+/g, ' ').trim();
   let language = 'vi';
@@ -42,7 +44,8 @@
   function translate(text) {
     if (language === 'vi') return text;
     const match = text.match(/^(\s*)([\s\S]*?)(\s*)$/);
-    const translated = english[normalize(text)];
+    const key = normalize(text);
+    const translated = Object.hasOwn(english, key) ? english[key] : undefined;
     if (translated !== undefined) return match[1] + translated + match[3];
     const parts = text.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g);
     return parts.length > 1 ? parts.map((part, index) => index % 2 ? part : translate(part)).join('') : text;
@@ -66,7 +69,7 @@
   }
 
   function translateAttributes(element) {
-    if (element.closest(excluded)) return;
+    if (element.closest(attributeExcluded)) return;
     let saved = originalAttributes.get(element);
     if (!saved) {
       saved = new Map();
@@ -91,7 +94,7 @@
       translateNode(root, dynamic);
       return;
     }
-    if (root.nodeType !== Node.ELEMENT_NODE || root.closest(excluded)) return;
+    if (root.nodeType !== Node.ELEMENT_NODE || root.closest(attributeExcluded)) return;
     translateAttributes(root);
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node;
