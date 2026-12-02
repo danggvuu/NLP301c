@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#2563eb">
   <title>NLP301c | Học lý thuyết FE trên điện thoại</title>
   <link rel="stylesheet" href="study.css">
+  <script src="translations/home.en.js" defer></script>
+  <script src="language.js" defer></script>
 </head>
 <body class="study-page">
   <a class="skip-link" href="#noi-dung">Đến nội dung học</a>
@@ -34,8 +36,8 @@
       <div class="resource-grid">
         <a class="resource-card" href="#ly-thuyet-fe">
           <span class="card-label">Đọc trên điện thoại</span>
-          <h3>12 chủ đề lý thuyết FE</h3>
-          <p>Khái niệm, công thức, ví dụ và chỗ dễ nhầm. Mỗi chủ đề có một câu tự kiểm tra.</p>
+          <h3>16 chủ đề lý thuyết FE</h3>
+          <p>Đối chiếu 60 câu mock: giải thích bản chất, ví dụ từng bước, công thức và câu tự kiểm tra.</p>
         </a>
         <a class="resource-card" href="HUONG_DAN_HOC_VA_LUYEN_THI_A_TO_Z.html">
           <span class="card-label">Học theo thứ tự</span>
@@ -54,29 +56,36 @@
         </a>
       </div>
       <aside class="study-note">
-        <strong>Cách học đề xuất:</strong> mỗi ngày 2 chủ đề bên dưới. Đọc định nghĩa, che ví dụ để tự làm, rồi mở “Tự kiểm tra”. Tài liệu này là bản ôn tập từ repo, không thay thế đề cương hoặc thông báo thi của giảng viên.
+        <strong>Cách học đề xuất:</strong> học 2 chủ đề mỗi buổi. Tự giải thích thuật ngữ bằng tiếng Anh, làm lại ví dụ bằng số, rồi trả lời câu tự kiểm tra trước khi mở đáp án. Dùng nút VI / EN ở góc dưới để đổi ngôn ngữ khi cần.
       </aside>
     </section>
 
     <section class="study-section" id="ly-thuyet-fe" aria-labelledby="tieu-de-fe">
       <p class="eyebrow">Hiểu trước, nhớ sau</p>
-      <h2 id="tieu-de-fe">Lý thuyết FE theo 12 chủ đề</h2>
-      <p class="section-intro">Học theo thứ tự từ 01 đến 12 nếu mới bắt đầu. Chạm tên chủ đề trong mục lục để quay lại phần đang ôn.</p>
+      <h2 id="tieu-de-fe">Lý thuyết FE theo 16 chủ đề</h2>
+      <p class="section-intro">Mỗi phần nêu điều cần hiểu, cách làm ví dụ và lỗi thường gặp. Mã câu mock dùng thứ tự gốc trong QUESTIONS, không phải số thứ tự của một lượt làm đề đã xáo.</p>
+      <aside class="study-note" id="pham-vi-fe">
+        <strong>Phạm vi đối chiếu:</strong> 60 câu trắc nghiệm trong <a href="https://github.com/danggvuu/NLP302c/blob/main/NLP_REBUILD/exam/fe_mock.py">fe_mock.py</a> và các cụm kiến thức FE trong <a href="https://github.com/danggvuu/NLP302c/blob/main/De_Thi_NLP301c_PE_FE_Tong_Hop.md#phần-ii-tổng-hợp-3-đề-thi-cuối-kỳ-fe-180-câu-trắc-nghiệm">bản tổng hợp đề</a>. Bản tổng hợp không cung cấp nguyên văn 180 câu hỏi riêng biệt; không thể coi đó là 180 câu đã được kiểm chứng. Đây là tài liệu tự học, cần đối chiếu thêm đề cương của giảng viên.
+      </aside>
       <div class="theory-layout">
         <nav class="theory-toc" aria-label="Mục lục lý thuyết FE">
           <h3>Mục lục</h3>
           <ol>
-            <li><a href="#tien-xu-ly">Tiền xử lý</a></li>
-            <li><a href="#hinh-thai">Stemming &amp; morphology</a></li>
-            <li><a href="#ngram">N-gram &amp; perplexity</a></li>
+            <li><a href="#tien-xu-ly">Tiền xử lý &amp; Zipf</a></li>
+            <li><a href="#hinh-thai">Hình thái &amp; lemma</a></li>
+            <li><a href="#ngram">Language model &amp; N-gram</a></li>
+            <li><a href="#smoothing">Smoothing &amp; perplexity</a></li>
+            <li><a href="#pos-ner">POS &amp; NER</a></li>
             <li><a href="#hmm">HMM &amp; Viterbi</a></li>
-            <li><a href="#vector">TF-IDF &amp; phân loại</a></li>
+            <li><a href="#vector">BoW, TF-IDF &amp; cosine</a></li>
+            <li><a href="#naive-bayes">Naive Bayes</a></li>
             <li><a href="#embedding">Word embeddings</a></li>
-            <li><a href="#cu-phap">POS, NER &amp; parsing</a></li>
+            <li><a href="#cu-phap">CFG, CKY &amp; dependency</a></li>
             <li><a href="#ngu-nghia">WordNet &amp; WSD</a></li>
-            <li><a href="#chu-de">Topic modeling</a></li>
-            <li><a href="#attention">RNN đến Transformer</a></li>
-            <li><a href="#danh-gia">Đánh giá mô hình</a></li>
+            <li><a href="#chu-de">LDA &amp; LSA</a></li>
+            <li><a href="#rnn-lstm">RNN &amp; LSTM</a></li>
+            <li><a href="#attention">Attention &amp; Transformer</a></li>
+            <li><a href="#danh-gia">F1, BLEU &amp; ROUGE</a></li>
             <li><a href="#dien-ngon">Tóm tắt &amp; diễn ngôn</a></li>
           </ol>
         </nav>

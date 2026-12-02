@@ -575,6 +575,8 @@
         .content-group { scroll-margin-top: 240px; }
     </style>
     <link rel="stylesheet" href="study.css">
+    <script src="translations/exams.en.js" defer></script>
+    <script src="language.js" defer></script>
 </head>
 <body>
     <nav class="portal-nav" aria-label="Các trang học NLP">
@@ -1902,7 +1904,8 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
                     btn.style.background = '';
                 }, 2000);
             }).catch(err => {
-                alert('Không thể sao chép tự động: ' + err);
+                const message = window.NLPi18n?.t('Không thể sao chép tự động:') ?? 'Không thể sao chép tự động:';
+                alert(message + ' ' + err);
             });
         }
 
@@ -1928,6 +1931,7 @@ print(extract_keywords("AI is transforming the world and creating opportunities 
         }
 
         window.addEventListener('hashchange', selectTabFromHash);
+        document.addEventListener('nlp:languagechange', filterContent);
         selectTabFromHash();
     </script>
 </body>

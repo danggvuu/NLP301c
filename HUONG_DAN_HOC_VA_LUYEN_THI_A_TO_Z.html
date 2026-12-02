@@ -542,6 +542,8 @@
     }
   </style>
   <link rel="stylesheet" href="study.css">
+  <script src="translations/roadmap.en.js" defer></script>
+  <script src="language.js" defer></script>
 </head>
 <body>
   <nav class="portal-nav" aria-label="Các trang học NLP">
@@ -1206,9 +1208,10 @@
         });
         const statEl = document.getElementById('stats-' + sId);
         if (statEl) {
-          statEl.textContent = `${sDone}/${sTotal} hoàn thành`;
+          const completedLabel = window.NLPi18n?.t('hoàn thành') ?? 'hoàn thành';
+          statEl.textContent = `${sDone}/${sTotal} ${completedLabel}`;
           if (sDone === sTotal && sTotal > 0) {
-            statEl.innerHTML = `🎉 ${sDone}/${sTotal} hoàn thành`;
+            statEl.textContent = `🎉 ${sDone}/${sTotal} ${completedLabel}`;
             statEl.style.color = 'var(--success)';
           } else {
             statEl.style.color = 'var(--text-muted)';
@@ -1242,7 +1245,8 @@
       navigator.clipboard.writeText(code).then(() => {
         btn.classList.add('copied');
         btn.innerText = 'Đã copy!';
-        showToast('📋 Đã sao chép lệnh: ' + code);
+        const message = window.NLPi18n?.t('Đã sao chép lệnh:') ?? 'Đã sao chép lệnh:';
+        showToast('📋 ' + message + ' ' + code);
         setTimeout(() => {
           btn.classList.remove('copied');
           btn.innerText = 'Copy';
@@ -1253,7 +1257,7 @@
     // Toast Notification
     function showToast(msg) {
       const toast = document.getElementById('toast');
-      toast.innerText = msg;
+      toast.innerText = window.NLPi18n?.t(msg) ?? msg;
       toast.classList.add('show');
       setTimeout(() => {
         toast.classList.remove('show');
@@ -1262,7 +1266,8 @@
 
     // Reset All
     function resetAllCheckpoints() {
-      if (confirm('Bạn có chắc chắn muốn đặt lại toàn bộ tiến độ học và luyện tập không?')) {
+      const prompt = 'Bạn có chắc chắn muốn đặt lại toàn bộ tiến độ học và luyện tập không?';
+      if (confirm(window.NLPi18n?.t(prompt) ?? prompt)) {
         progressState = {};
         saveProgress();
         initProgress();
@@ -1272,6 +1277,7 @@
 
     // Initialize on load
     document.addEventListener('DOMContentLoaded', initProgress);
+    document.addEventListener('nlp:languagechange', updateProgressUI);
   </script>
 </body>
 </html>

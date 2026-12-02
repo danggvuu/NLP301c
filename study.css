@@ -28,10 +28,41 @@
 }
 
 .portal-nav a:focus-visible,
+.language-switcher button:focus-visible,
 .study-page :focus-visible {
   outline: 3px solid #d97706;
   outline-offset: 4px;
 }
+
+.has-language-switcher { padding-bottom: 80px; }
+.has-language-switcher #toast { bottom: 84px; }
+.language-switcher {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 900;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(15 23 42 / 16%);
+  font: 700 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.language-switcher button {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font: inherit;
+  cursor: pointer;
+}
+.language-switcher button[aria-pressed="true"] { background: #2563eb; color: #fff; }
+.language-switcher button:hover { box-shadow: inset 0 0 0 2px #2563eb; }
 
 .study-page {
   --study-bg: #f8fafc;
@@ -194,7 +225,7 @@
 }
 
 @media print {
-  .portal-nav, .skip-link, .study-actions, .theory-toc, .study-footer { display: none; }
+  .portal-nav, .skip-link, .study-actions, .theory-toc, .study-footer, .language-switcher { display: none; }
   .study-page { background: #fff; color: #000; font-size: 11pt; }
   .study-container { max-width: none; padding: 0; }
   .study-hero { padding: 0; background: none; color: #000; }
