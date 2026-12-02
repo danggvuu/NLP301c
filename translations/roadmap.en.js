@@ -15,7 +15,7 @@ window.NLP_EN = {
   "6 Đề PE Mock": "6 PE Mock Exams",
   "60 Câu Mock FE": "60 FE Mock Questions",
   "Auto Chấm Điểm": "Automatic Grading",
-  "Mở 16 chủ đề lý thuyết FE để học ngay trên điện thoại": "Open 16 FE theory topics to study on your phone",
+  "Mở 24 chủ đề lý thuyết FE để học ngay trên điện thoại": "Open 24 FE theory topics to study on your phone",
   "⚙️ Giai đoạn 0: Setup Môi trường": "⚙️ Stage 0: Set Up Your Environment",
   "📚 Giai đoạn 1: Master 8 Buổi Rebuild": "📚 Stage 1: Master the 8 Rebuild Lessons",
   "💻 Giai đoạn 2: Luyện Thực Chiến 6 Đề PE": "💻 Stage 2: Practice with 6 PE Exams",

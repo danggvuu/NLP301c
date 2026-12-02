@@ -108,7 +108,7 @@
 
   function setLanguage(next, persist = true) {
     if (next !== 'en' && next !== 'vi') return;
-    const readingBlock = initialized ? Array.from(document.querySelectorAll('.topic, .checkpoint-item, .fe-topic-card, .question-card')).find(element => {
+    const readingBlock = initialized ? Array.from(document.querySelectorAll('.topic, .checkpoint-item, .fe-topic-card, .question-card, #dinh-chinh-the .self-check')).find(element => {
       const bounds = element.getBoundingClientRect();
       return bounds.top < 160 && bounds.bottom > 160;
     }) : null;
