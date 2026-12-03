@@ -1658,22 +1658,26 @@ window.NLP_QUIZ_PARTS.push({
       answers: [1, 3],
       status: "conditional",
       explanation: {
-        vi: "Cả B và D đều mô tả phân tích cú pháp bằng cách biến chuỗi từ thành cấu trúc thể hiện quan hệ ngữ pháp. D đúng nhưng không duy nhất, nên câu hỏi chọn một đáp án cần được làm rõ trước khi chấm. Ví dụ, parser có thể dựng cây cho ‘Birds fly’: B nêu bản chất chuyển chuỗi thành cấu trúc, còn D nói rõ trật tự và quan hệ ngữ pháp.",
-        en: "Both B and D describe syntactic analysis as turning word sequences into structures that express grammatical relations. D is valid but not unique, so a single-answer question needs clarification before it can be graded. For example, a parser can build a tree for ‘Birds fly’: B states the transformation, while D adds word order and grammatical relations."
+        vi: "Cả B và D đều mô tả đúng phân tích cú pháp: biến chuỗi từ thành cấu trúc thể hiện quan hệ ngữ pháp. Câu này được chấm dạng nhiều lựa chọn để chọn đủ cả hai. Ví dụ, parser có thể dựng cây cho ‘Birds fly’: B nêu việc chuyển chuỗi thành cấu trúc, còn D nói rõ trật tự và quan hệ ngữ pháp.",
+        en: "Both B and D correctly describe syntactic analysis: turning a word sequence into a structure that expresses grammatical relations. The item is graded as multiple-answer so both can be selected. For example, a parser can build a tree for ‘Birds fly’: B states the transformation into structure, while D adds word order and grammatical relations."
       },
       optionExplanations: {
         vi: [
           "A mô tả trừu tượng hóa nghĩa từ hoặc nghĩa theo ngữ cảnh, gần với phân tích ngữ nghĩa hơn.",
           "B mô tả trực tiếp việc chuyển chuỗi từ tuyến tính thành cấu trúc và quan hệ giữa từ, nên là một mô tả phù hợp.",
           "C mô tả tác động của nội dung xã hội và giao tiếp, thuộc ngữ dụng hoặc diễn ngôn.",
-          "D cũng mô tả đúng: phân tích trật tự từ và dựng cấu trúc ngữ pháp; vì vậy câu hỏi review không thể coi D là lựa chọn duy nhất."
+          "D cũng mô tả đúng: phân tích trật tự từ và dựng cấu trúc ngữ pháp; chọn D cùng với B."
         ],
         en: [
           "A describes abstracting word or contextual meaning and is closer to semantic analysis.",
           "B directly describes turning a linear word sequence into a structure showing relations, so it is a valid description.",
           "C describes social and communicative effects and belongs to pragmatics or discourse.",
-          "D is also valid: it describes word order and grammatical structure, so this review item cannot treat D as uniquely correct."
+          "D is also valid: it describes word order and grammatical structure; select it together with B."
         ]
+      },
+      note: {
+        vi: "Câu gốc có hai mô tả cú pháp đúng; bộ luyện chấm cả B và D.",
+        en: "The source has two valid syntax descriptions; this practice set grades both B and D."
       },
       theory: "index.html#regex-automata",
       references: ["https://www.nltk.org/book/ch08.html"]
