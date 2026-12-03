@@ -294,6 +294,10 @@
         : question.type === 'review'
           ? t('Câu cần đối chiếu: bấm một lựa chọn để đọc giải thích, không tính đúng/sai.', 'Needs review: choose an option to read the explanation; this question is not scored.')
           : t('Chọn một đáp án.', 'Choose one answer.');
+      element('quiz-shortcuts').textContent = t(
+        'Phím tắt: A–E hoặc 1–5 chọn đáp án · Enter kiểm tra / xem lời giải / sang câu tiếp · ← câu trước · → câu tiếp.',
+        'Shortcuts: A–E or 1–5 select answers · Enter checks / reveals / advances · ← previous question · → next question.'
+      );
       element('quiz-options').replaceChildren(...question.options.map((choice, choiceIndex) => {
         const selected = record.selection.includes(choiceIndex);
         const correct = record.revealed && question.type !== 'review' && question.answers.includes(choiceIndex);
@@ -459,6 +463,43 @@
     });
     element('quiz-previous').addEventListener('click', () => goTo(viewIDs[viewIDs.indexOf(currentID) - 1]));
     element('quiz-next').addEventListener('click', () => goTo(viewIDs[viewIDs.indexOf(currentID) + 1]));
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+      if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (panelMode === 'settings') return;
+
+      const question = byID.get(currentID);
+      if (!question) return;
+
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        const index = viewIDs.indexOf(currentID);
+        goTo(viewIDs[index + (event.key === 'ArrowRight' ? 1 : -1)]);
+        return;
+      }
+
+      if (event.key === 'Enter') {
+        if (event.target.closest('button, a, summary')) return;
+        event.preventDefault();
+        const record = getRecord(question);
+        if (question.type === 'multiple' && !record.revealed && record.selection.length) {
+          element('quiz-check').click();
+        } else if (record.revealed) {
+          goTo(viewIDs[viewIDs.indexOf(currentID) + 1]);
+        } else {
+          element('quiz-reveal').click();
+        }
+        return;
+      }
+
+      const answerIndex = /^[a-e1-5]$/i.test(event.key)
+        ? /[1-5]/.test(event.key) ? Number(event.key) - 1 : event.key.toLowerCase().charCodeAt(0) - 97
+        : -1;
+      if (answerIndex >= 0 && answerIndex < question.options.length && !getRecord(question).revealed) {
+        event.preventDefault();
+        choose(answerIndex);
+      }
+    });
     element('quiz-jump-grid').addEventListener('click', event => {
       const button = event.target.closest('button[data-question-id]');
       if (button) goTo(Number(button.dataset.questionId));

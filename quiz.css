@@ -39,6 +39,7 @@
 .quiz-page .quiz-topic-label { margin-bottom: 8px; font-size: 0.75rem; font-weight: 650; color: var(--study-blue); }
 .quiz-page #quiz-question { margin: 0 0 12px; font-size: clamp(1.05rem, 2.6vw, 1.3rem); line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
 .quiz-page .quiz-instruction { margin-bottom: 10px; font-size: 0.8rem; color: var(--study-muted); }
+.quiz-page .quiz-shortcuts { margin: -4px 0 12px; color: var(--study-muted); font-size: 0.78rem; line-height: 1.5; }
 .quiz-page fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .quiz-options { display: grid; gap: 8px; }
 .quiz-option { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 52px; padding: 11px; border: 1px solid var(--study-line); border-radius: 9px; background: var(--study-bg); color: var(--study-text); text-align: left; font: inherit; line-height: 1.5; cursor: pointer; }
