@@ -35,12 +35,11 @@
     try {
       const parts = window.NLP_QUIZ_PARTS;
       if (!Array.isArray(parts) || parts.length !== 3) throw new Error('Missing question data');
-      bank = parts.flatMap(part => part.questions).sort((a, b) => a.id - b.id);
-      if (bank.length !== Number(app.dataset.questionCount)) throw new Error('Incomplete question bank');
-      for (const [index, question] of bank.entries()) {
+      const sourceBank = parts.flatMap(part => part.questions).sort((a, b) => a.id - b.id);
+      if (sourceBank.length !== Number(app.dataset.questionCount)) throw new Error('Incomplete question bank');
+      for (const [index, question] of sourceBank.entries()) {
         if (question.id !== index + 1 || !question.prompt || !Array.isArray(question.options) || question.options.length < 2 || question.options.length > 5) throw new Error('Invalid question');
-        if (!['single', 'multiple', 'review'].includes(question.type) || !Array.isArray(question.answers)) throw new Error('Invalid answer type');
-        if (question.type === 'review' ? question.answers.length !== 0 : !question.answers.length) throw new Error('Missing answer');
+        if (!['single', 'multiple'].includes(question.type) || !Array.isArray(question.answers) || !question.answers.length) throw new Error('Missing graded answer');
         if (question.type === 'single' && question.answers.length !== 1) throw new Error('Invalid single answer');
         if (question.answers.some(answer => !Number.isInteger(answer) || answer < 0 || answer >= question.options.length)) throw new Error('Invalid answer index');
         if (!question.explanation?.vi || !question.explanation?.en) throw new Error('Missing explanation');
@@ -48,6 +47,8 @@
           !Array.isArray(question.optionExplanations[language]) || question.optionExplanations[language].length !== question.options.length || question.optionExplanations[language].some(text => typeof text !== 'string' || !text.trim())
         )) throw new Error('Invalid option explanations');
       }
+      bank = sourceBank.filter(question => question.status !== 'outside');
+      if (!bank.length) throw new Error('No syllabus questions');
     } catch (error) {
       element('quiz-loading').textContent = t('Chưa nạp đủ bộ câu hỏi. Hãy tải lại trang; các bài lý thuyết vẫn mở được từ menu.', 'The question bank did not load completely. Reload this page; the theory pages remain available from the menu.');
       console.error('NLP quiz:', error.message);
@@ -76,13 +77,13 @@
         const selection = [...new Set(record.selection)];
         if (selection.some(choice => !Number.isInteger(choice) || choice < 0 || choice >= question.options.length)) continue;
         if (question.type !== 'multiple' && selection.length > 1) continue;
-        answers[id] = { selection, checked: question.type !== 'review' && record.checked === true && selection.length > 0, revealed: record.revealed === true };
+        answers[id] = { selection, checked: record.checked === true && selection.length > 0, revealed: record.revealed === true };
         if (answers[id].checked) answers[id].revealed = true;
       }
     }
     let order = Array.isArray(saved.order) && saved.order.length === bank.length && new Set(saved.order).size === bank.length && saved.order.every(id => byID.has(id)) ? saved.order : [...originalOrder];
     let currentID = byID.has(saved.currentID) ? saved.currentID : order[0];
-    let activeRange = Number.isInteger(saved.range?.start) && Number.isInteger(saved.range?.end) && saved.range.start >= 1 && saved.range.end <= bank.length && saved.range.start <= saved.range.end
+    let activeRange = Number.isInteger(saved.range?.start) && Number.isInteger(saved.range?.end) && byID.has(saved.range.start) && byID.has(saved.range.end) && saved.range.start <= saved.range.end
       ? { start: saved.range.start, end: saved.range.end }
       : null;
     let viewIDs = [...order];
@@ -254,9 +255,8 @@
         ['wrong', 'Đã trả lời sai', 'Answered incorrectly'], ['flagged', 'Có đính chính / lưu ý', 'Corrections and caveats']
       ].map(([value, vi, en]) => option(value, t(vi, en))));
       element('quiz-filter').value = activeFilter;
-      element('quiz-source-description').textContent = t(`Giữ đủ ${bank.length} câu theo thứ tự trong bản sao bộ thẻ người học cung cấp, gồm cả câu lặp. Đây là bộ luyện tập, không phải đáp án chính thức của môn học.`, `All ${bank.length} questions from the supplied flashcard copy are retained in source order, including duplicates. This is a practice bank, not an official course answer key.`);
-      const reviewCount = bank.filter(question => question.type === 'review').length;
-      element('quiz-grading-description').textContent = t(`${bank.length - reviewCount} câu có thể chấm theo điều kiện được nêu; ${reviewCount} câu cần đối chiếu nên không chấm ép. Key trong bản gốc được giữ để so sánh. Xem đáp án trước khi trả lời không cộng vào số câu đã chấm.`, `${bank.length - reviewCount} questions are graded under their stated assumptions; ${reviewCount} require review and are not forced into right or wrong. The source key is retained for comparison. Revealing an answer before submitting does not count as a graded attempt.`);
+      element('quiz-source-description').textContent = t(`Đã lọc ${bank.length} câu theo chủ đề và kỹ năng trong đề cương NLP301c; câu ngoài phạm vi được bỏ khỏi lượt luyện. Đây là bộ ôn tập theo môn, không phải đáp án chính thức của hội đồng thi.`, `${bank.length} questions are filtered to the topics and skills in the NLP301c syllabus; out-of-scope items are omitted. This is a course-aligned practice set, not an official exam key.`);
+      element('quiz-grading-description').textContent = t(`Cả ${bank.length} câu trong bộ luyện đều có đáp án để chấm. Các giả định được ghi ngay trong lời giải; câu nhiều đáp án cần chọn đủ và đúng toàn bộ lựa chọn. Xem lời giải trước khi trả lời không cộng vào số câu đã chấm.`, `All ${bank.length} questions in this practice set are graded. Assumptions are stated in the explanations; multiple-answer questions require the complete correct set. Revealing an answer before submitting does not count as a graded attempt.`);
       element('quiz-language-description').textContent = t('Câu hỏi và lựa chọn giữ tiếng Anh để luyện đề. Nút VI / EN đổi giao diện và phần giải thích. Xáo câu không xóa tiến độ; làm lại toàn bộ chỉ đặt lại bài quiz này.', 'Questions and choices stay in English for exam practice. VI / EN switches the interface and explanations. Shuffling preserves progress; resetting affects this quiz only.');
       element('quiz-empty').textContent = t('Không có câu phù hợp. Đổi từ khóa, chủ đề hoặc nhóm câu để tiếp tục.', 'No matching questions. Change the search, topic, or question group to continue.');
     }
