@@ -574,7 +574,7 @@ window.NLP_QUIZ_PARTS.push({
       topic: "morphology",
       type: "single",
       answers: [0],
-      status: "conditional",
+      status: "outside",
       explanation: {
         vi: "Câu hỏi phụ thuộc vào cách phân chia thành phần trong một bài báo cụ thể, nhưng nguồn không cung cấp tên đầy đủ hay nội dung bài đó. Nhiều lựa chọn mô tả các thành phần có thể có của bộ phân tích hình thái, nên chưa đủ căn cứ để chấm duy nhất A. Ví dụ đời thường: để phân tích “unhappy”, một công cụ có thể nhận diện tiền tố un-, tìm stem happy và áp dụng quy tắc; ví dụ này không xác định cách chia thành phần của bài báo được dẫn.",
         en: "The answer depends on a particular paper's component breakdown, but the source supplies neither its full citation nor its relevant text. Several choices describe plausible morphological analyzer components, so there is insufficient evidence to grade A as uniquely correct. Everyday example: to analyze “unhappy,” a tool might identify un-, find the stem happy, and apply a rule; this example does not establish the component breakdown in the cited paper."
@@ -777,20 +777,20 @@ window.NLP_QUIZ_PARTS.push({
       options: ["part-of-speech for each word dynamically as per meaning of the sentence", "part-of-speech for each word dynamically as per sentence structure", "all part-of-speech for a specific word given as input", "all part-of-speech for a specific stem from input"],
       sourceKey: "D",
       topic: "syntax",
-      type: "single",
-      answers: [3],
+      type: "multiple",
+      answers: [2, 3],
       status: "conditional",
       explanation: {
-        vi: "Gán nhãn từ loại thường chọn nhãn phù hợp cho từng token trong ngữ cảnh, thay vì liệt kê mọi từ loại có thể có của một từ hoặc stem. Vì cả C lẫn D đều có thể không phải đầu ra của tác vụ này, câu phủ định chưa có một đáp án duy nhất. Ví dụ đời thường: trong “They book a room” và “Read the book”, hệ thống gán nhãn book theo vai trò trong từng câu, chứ không nhất thiết liệt kê mọi nhãn có thể có của từ đó.",
-        en: "POS tagging normally selects a context-appropriate tag for each token rather than listing every possible part of speech for a word or stem. Since both C and D can describe something the task does not output, the negative question lacks a unique answer. Everyday example: in “They book a room” and “Read the book,” a tagger labels book according to its role in each sentence rather than necessarily listing every possible tag for the word."
+        vi: "POS tagging gán một nhãn phù hợp với ngữ cảnh cho từng token; nó không liệt kê toàn bộ từ loại có thể có của một từ hay stem. Vì cả C và D đều mô tả kiểu liệt kê mà tác vụ tagging không làm, cần chọn cả hai. Ví dụ: trong “They book a room” và “Read the book”, bộ gán nhãn chọn lần lượt động từ và danh từ theo câu, thay vì trả một danh sách mọi từ loại có thể của book.",
+        en: "POS tagging assigns a context-appropriate label to each token; it does not enumerate every possible part of speech for a word or stem. Both C and D describe that kind of enumeration, so select both. For example, in “They book a room” and “Read the book,” a tagger selects a verb and noun based on each sentence rather than returning every possible tag for book."
       },
       optionExplanations: {
-        vi: ["Diễn giải này gần với POS tagging: câu ngữ cảnh giúp chọn nhãn cho từng token, như book là động từ trong “book a room”; nhưng câu hỏi phủ định vẫn có thể khiến các lựa chọn C và D cùng đúng.", "Cấu trúc câu là một tín hiệu quan trọng để chọn nhãn, như vị trí sau the gợi book là danh từ; đây cũng là điều POS tagging thường xác định.", "Nếu hiểu là liệt kê mọi từ loại có thể có cho một từ đầu vào (book có thể là danh từ hoặc động từ), POS tagger thông thường không làm việc tra cứu toàn bộ đó; vì vậy đây là một ứng viên cho điều nó không xác định.", "Liệt kê tất cả từ loại của một stem cũng giống tra cứu các khả năng từ vựng hơn là gán một nhãn theo ngữ cảnh; D cũng có thể là đáp án, nên chưa thể chọn duy nhất."],
-        en: ["This is close to POS tagging: sentence context helps select a label for each token, as book is a verb in “book a room”; however, the negative wording still allows both C and D to fit.", "Sentence structure is an important cue for choosing a tag, as the position after the suggests book is a noun; this is also something POS tagging normally determines.", "If this means listing every possible part of speech for an input word (book can be a noun or a verb), an ordinary tagger does not perform that full lexical lookup; this is therefore a candidate for what it does not determine.", "Listing all parts of speech for a stem is likewise lexical lookup rather than context-based assignment of one tag; D may also be correct, so there is no unique answer as written."]
+        vi: ["Câu ngữ cảnh giúp POS tagging chọn nhãn cho từng token; ví dụ book là động từ trong “book a room”, nên A là điều tác vụ thực hiện.", "Cấu trúc câu cũng là tín hiệu để chọn nhãn; vị trí sau the gợi book là danh từ, nên B là điều tác vụ thực hiện.", "Liệt kê mọi từ loại có thể của một từ như book là tra cứu từ vựng, không phải gán nhãn theo ngữ cảnh; chọn C.", "Liệt kê mọi từ loại của một stem cũng không phải đầu ra POS tagging thông thường; chọn D cùng với C."],
+        en: ["Sentence context helps POS tagging select a label for each token; for example, book is a verb in “book a room,” so A is something the task does.", "Sentence structure is also a cue for selecting a tag; the position after the suggests book is a noun, so B is something the task does.", "Listing every possible tag for a word such as book is lexical lookup, not context-based tagging; select C.", "Listing every tag for a stem is also not the usual POS-tagging output; select D together with C."]
       },
       note: {
-        vi: "Nguồn chọn D, nhưng C cũng mô tả việc tra các khả năng trong từ điển; cần làm rõ đề trước khi chấm.",
-        en: "The source selects D, but C also describes dictionary-style enumeration; the question needs clarification before grading."
+        vi: "Câu được chấm theo cả hai lựa chọn C và D vì cả hai đều đúng với cách diễn đạt phủ định.",
+        en: "Both C and D are graded because each fits the negative wording."
       },
       theory: "index.html#pos-ner"
     },
@@ -854,24 +854,24 @@ window.NLP_QUIZ_PARTS.push({
     },
     {
       id: 44,
-      prompt: "How many trigrams phrases can be generated from the following sentence, after performing stop word removal? Google is one of the most widely used search engine in Vietnam.",
+      prompt: "Using the stop-word list {is, one, the, most, of, in}, how many trigrams remain after removing these words from: Google is one of the most widely used search engine in Vietnam?",
       options: ["2", "3", "4", "5"],
       sourceKey: "A",
       topic: "preprocessing",
       type: "single",
-      answers: [0],
-      status: "conditional",
+      answers: [2],
+      status: "corrected",
       explanation: {
-        vi: "Không thể xác định số trigram duy nhất vì đề không cho danh sách stopword, quy tắc tách token và cách xử lý token biên. Sau khi xác định n token còn lại, số trigram liên tiếp không padding là max(n-2, 0), nên không thể mặc định khóa A đúng. Ví dụ đời thường: với câu tìm kiếm về Google, nếu bỏ đúng {is, of, the, most, in} và tách theo khoảng trắng thì còn 7 token, tạo 5 trigram; một danh sách khác có thể đổi kết quả.",
-        en: "A unique trigram count cannot be determined without the stoplist, tokenization rules, and boundary-token convention. Once n retained tokens are fixed, the unpadded count is max(n-2, 0), so source key A cannot be assumed correct. Everyday example: for the sentence about Google search, removing exactly {is, of, the, most, in} and splitting on spaces leaves 7 tokens and 5 trigrams; another stoplist can change the result."
+        vi: "Đề đã chỉ rõ stopword cần bỏ: is, one, the, most, of và in. Tách phần còn lại theo khoảng trắng được 6 token “Google widely used search engine Vietnam”; số trigram liên tiếp là 6 − 2 = 4, nên chọn C. Ví dụ tương tự: 6 món trong một danh sách tạo được 4 nhóm ba món liên tiếp nếu mỗi nhóm phải đứng sát nhau.",
+        en: "The prompt specifies the stop words to remove: is, one, the, most, of, and in. Splitting the remaining text on spaces leaves 6 tokens, “Google widely used search engine Vietnam”; the number of consecutive trigrams is 6 − 2 = 4, so choose C. Similarly, a list of 6 items has 4 adjacent groups of three."
       },
       optionExplanations: {
-        vi: ["Hai trigram chỉ xuất hiện nếu còn 4 token liên tiếp, vì n-2=2; đề chưa xác định có đúng 4 token sau khi lọc hay không.", "Ba trigram tương ứng 5 token còn lại; đây là kết quả có thể có với một lựa chọn stopword/tokenization, không thể suy ra từ đề hiện tại.", "Bốn trigram tương ứng 6 token còn lại; cần biết stoplist và cách tách từ để xác nhận.", "Năm trigram tương ứng 7 token còn lại; ví dụ bỏ {is, of, the, most, in} và tách theo khoảng trắng cho kết quả này, nhưng đề không quy định danh sách đó."],
-        en: ["Two trigrams require 4 retained tokens because n-2=2; the question does not establish that exactly 4 tokens remain after filtering.", "Three trigrams correspond to 5 retained tokens; this is possible under one stoplist/tokenization choice but cannot be inferred from the prompt as written.", "Four trigrams correspond to 6 retained tokens; the stoplist and tokenization rules are needed to verify this count.", "Five trigrams correspond to 7 retained tokens; removing {is, of, the, most, in} and splitting on spaces gives this result, but the prompt does not specify that list."]
+        vi: ["2 tương ứng với 4 token còn lại vì n−2=2; ở đây còn 6 token nên không phải đáp án.", "3 tương ứng với 5 token; phép tính vẫn dùng n−2, nhưng câu này còn 6 token.", "Đúng: bỏ đúng sáu stopword nêu trong đề để còn 6 token; 6−2=4 trigram.", "5 cần 7 token; câu đã quy định stopword nên còn 6 token, không phải 7."] ,
+        en: ["2 would require 4 retained tokens because n−2=2; this sentence has 6 tokens left, so it is not correct.", "3 would require 5 retained tokens; the same n−2 rule applies, but there are 6 tokens here.", "Correct: removing the six specified stop words leaves 6 tokens, and 6−2=4 trigrams.", "5 would require 7 retained tokens; the specified stoplist leaves 6, not 7."]
       },
       note: {
-        vi: "Ví dụ bỏ dấu câu và chỉ loại {is, of, the, most, in} sẽ còn Google one widely used search engine Vietnam, tức 7 token và 5 trigram.",
-        en: "For example, removing punctuation and only {is, of, the, most, in} leaves Google one widely used search engine Vietnam, giving 7 tokens and 5 trigrams."
+        vi: "Stopword list được bổ sung để biến câu hỏi đếm thành câu có một đáp án xác định.",
+        en: "The stop-word list is specified to make the counting question uniquely answerable."
       },
       theory: "index.html#xac-suat-dem",
       references: ["https://www.nltk.org/book/ch02.html"]
@@ -1120,7 +1120,7 @@ window.NLP_QUIZ_PARTS.push({
       topic: "applications",
       type: "single",
       answers: [0],
-      status: "conditional",
+      status: "outside",
       explanation: {
         vi: "Một số hệ OCR dùng mô hình ngôn ngữ hoặc xử lý văn bản để cải thiện nhận dạng, nhưng nhận dạng ký tự cũng có thể chủ yếu dựa trên thị giác. Đề không chỉ rõ kiến trúc hay muốn hỏi khả năng sử dụng NLP, nên không thể chấm phát biểu này như một mệnh đề đúng với mọi hệ OCR. Ví dụ đời thường: ứng dụng quét hóa đơn có thể dùng ngữ cảnh giá tiền để sửa ký tự bị đọc nhầm, nhưng một bộ đọc chữ đơn giản cũng có thể chỉ dựa vào hình ảnh.",
         en: "Some OCR systems use language models or text processing to improve recognition, while character recognition can also rely mainly on visual methods. Without a specified architecture or an explicit can-use interpretation, the statement cannot be graded as universally true of OCR. Everyday example: a receipt-scanning app may use price context to correct a misread character, while a basic character reader may rely only on the image."
@@ -1201,7 +1201,7 @@ window.NLP_QUIZ_PARTS.push({
       topic: "models",
       type: "single",
       answers: [0],
-      status: "conditional",
+      status: "outside",
       explanation: {
         vi: "HMM mô hình hóa chuỗi theo thời gian bằng trạng thái ẩn và quan sát, nhưng đề không nói additional variables là biến nào hay được thêm vào mô hình gì. Câu chữ bị lỗi và các tên mô hình chưa được định nghĩa, nên không đủ căn cứ chọn duy nhất A. Ví dụ đời thường: một mô hình có thể suy ra trạng thái thời tiết ẩn từ quan sát mang ô, nhưng ví dụ đó không xác định “additional variables” trong câu hỏi muốn nói gì.",
         en: "An HMM represents sequences over time using hidden states and observations, but the question never identifies the additional variables or the model being extended. The garbled wording and undefined model names provide insufficient evidence for a unique answer A. Everyday example: a model might infer hidden weather states from umbrella observations, but that example does not establish what “additional variables” means in this question."

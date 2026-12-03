@@ -475,7 +475,7 @@ window.NLP_QUIZ_PARTS.push({
       topic: "syntax",
       type: "single",
       answers: [0],
-      status: "conditional",
+      status: "outside",
       explanation: {
         vi: "Chuyển chuỗi từ thành cấu trúc ngữ pháp là phân tích cú pháp, hay parsing. Lựa chọn đó bị thiếu nên không thể dùng A, vốn là phân tích ngữ nghĩa, làm đáp án đúng thay thế. Ví dụ, parser biến ‘The child sleeps’ thành cấu trúc có chủ ngữ The child và vị ngữ sleeps; không lựa chọn nào nêu đúng thao tác này.",
         en: "Turning a word sequence into grammatical structure is syntactic analysis, or parsing. That option is missing, so A, semantic analysis, cannot serve as a correct substitute. For example, a parser turns ‘The child sleeps’ into a structure with subject The child and predicate sleeps; none of the choices names that operation."
@@ -658,7 +658,7 @@ window.NLP_QUIZ_PARTS.push({
       topic: "syntax",
       type: "single",
       answers: [3],
-      status: "conditional",
+      status: "outside",
       explanation: {
         vi: "But, and và or là liên từ đẳng lập, còn that có thể là liên từ phụ thuộc hoặc từ bổ ngữ trong câu như I know that she left. D chỉ phù hợp nếu đề hỏi riêng liên từ đẳng lập, nên thiếu ngữ cảnh và định nghĩa để chấm câu hiện tại. Ví dụ, and nối ‘tea and coffee’, còn that nối mệnh đề ‘I think that it will rain’; cách phân loại phụ thuộc khung ngữ pháp được dùng.",
         en: "But, and, and or are coordinating conjunctions, while that can be a subordinating conjunction or complementizer in I know that she left. D would fit a question specifically about coordinating conjunctions, so the current wording lacks the context and definition needed for grading. For example, and joins ‘tea and coffee,’ while that introduces the clause ‘I think that it will rain’; the classification depends on the grammatical framework."
@@ -1060,7 +1060,7 @@ window.NLP_QUIZ_PARTS.push({
       topic: "foundations",
       type: "single",
       answers: [0],
-      status: "conditional",
+      status: "outside",
       explanation: {
         vi: "Hệ NLP chỉ nhận văn bản không xử lý trực tiếp ảnh, nhưng các hệ đọc chữ hoặc đa phương thức có thể kết hợp ảnh với xử lý ngôn ngữ. Do đề không giới hạn loại hệ thống và phương án C bị hỏng nghĩa, không thể khẳng định A là đầu vào luôn không hợp lệ. Ví dụ, ứng dụng quét hóa đơn nhận ảnh trước rồi OCR thành chữ; cùng hệ thống đó vẫn thực hiện tác vụ NLP trên chữ đọc được.",
         en: "A text-only NLP system does not directly process images, but text-reading or multimodal systems can combine images with language processing. Because the system scope is unspecified and option C is semantically corrupted, A cannot be declared universally invalid. For example, a receipt app takes an image and OCRs it into text; the same system then applies NLP to that text."
@@ -1414,7 +1414,7 @@ window.NLP_QUIZ_PARTS.push({
       topic: "foundations",
       type: "single",
       answers: [3],
-      status: "standard",
+      status: "outside",
       explanation: {
         vi: "Khoa học nhận thức dùng mô hình máy tính để biểu diễn và kiểm nghiệm giả thuyết về hoạt động nhận thức. D phù hợp với quan hệ hai chiều trong đó kết quả thực nghiệm giúp sửa mô hình và mô hình tạo ra dự đoán cho thực nghiệm. Ví dụ, mô hình xử lý câu dự đoán thời gian đọc, rồi dữ liệu mắt người đọc được dùng để điều chỉnh giả thuyết về hiểu ngôn ngữ.",
         en: "Cognitive science uses computational models to represent and test hypotheses about cognition. D fits the two-way relationship in which empirical findings refine models and models generate predictions for experiments. For example, a sentence-processing model predicts reading time, and eye-tracking data are then used to refine its hypothesis about comprehension."
@@ -1472,7 +1472,7 @@ window.NLP_QUIZ_PARTS.push({
       topic: "foundations",
       type: "single",
       answers: [0],
-      status: "conditional",
+      status: "outside",
       explanation: {
         vi: "Học máy và suy luận thống kê là một hướng triển khai NLP, nhưng học sâu cũng là một hướng hợp lệ và Python hoặc R có thể là công cụ thực hiện. Đề trộn phương pháp với ngôn ngữ lập trình và không nêu tiêu chí chọn, nên A không phải đáp án duy nhất được bảo đảm. Ví dụ, một bộ phân loại spam có thể dùng Python với logistic regression hoặc mạng Transformer; cả hai đều là triển khai NLP hợp lệ.",
         en: "Machine learning and statistical inference provide one way to implement NLP, but deep learning is also valid and Python or R can supply implementation tools. The question mixes methods with programming languages without a selection criterion, so A is not guaranteed to be uniquely correct. For example, a spam classifier can use Python with logistic regression or a Transformer; both are valid NLP implementations."
@@ -1627,7 +1627,7 @@ window.NLP_QUIZ_PARTS.push({
       topic: "applications",
       type: "single",
       answers: [0],
-      status: "conditional",
+      status: "outside",
       explanation: {
         vi: "Mô tả nói về việc sinh lời giải thích tự nhiên, dễ hiểu nhưng không định nghĩa hệ phân loại của bốn nhãn được cho. Không có ngữ cảnh nguồn để quyết định duy nhất giữa Intuitive và Relevant, nên chưa thể xác nhận khóa B. Ví dụ, câu trả lời ‘Giải thích như đang nói với học sinh lớp năm’ vừa cần intuitive (dễ nắm) vừa có thể được gọi relevant (đúng nhu cầu người dùng).",
         en: "The description concerns generating natural, understandable explanations but does not define the taxonomy behind the four labels. Without that source context, it cannot uniquely distinguish Intuitive from Relevant, so key B cannot be confirmed. For example, ‘Explain it as if speaking to a fifth grader’ calls for an intuitive answer and may also be considered relevant to the user’s request."
@@ -1654,8 +1654,8 @@ window.NLP_QUIZ_PARTS.push({
       options: ["This only abstracts the dictionary meaning or the real meaning from the given context.", "This component transfers linear sequences of words into structures. It shows how the words are associated with each other.", "It deals with the overall communicative and social content and its effect on interpretation. It means abstracting or deriving the meaningful use of language in situations.", "It focuses about the proper ordering of words which can affect its meaning. This involves analysis of the words in a sentence by following the grammatical structure of the sentence. The words are transformed into the structure to show how the words are related to each other."],
       sourceKey: "D",
       topic: "syntax",
-      type: "single",
-      answers: [3],
+      type: "multiple",
+      answers: [1, 3],
       status: "conditional",
       explanation: {
         vi: "Cả B và D đều mô tả phân tích cú pháp bằng cách biến chuỗi từ thành cấu trúc thể hiện quan hệ ngữ pháp. D đúng nhưng không duy nhất, nên câu hỏi chọn một đáp án cần được làm rõ trước khi chấm. Ví dụ, parser có thể dựng cây cho ‘Birds fly’: B nêu bản chất chuyển chuỗi thành cấu trúc, còn D nói rõ trật tự và quan hệ ngữ pháp.",
@@ -1778,7 +1778,7 @@ window.NLP_QUIZ_PARTS.push({
       topic: "syntax",
       type: "single",
       answers: [1],
-      status: "conditional",
+      status: "outside",
       explanation: {
         vi: "Toàn bộ He was running quickly into the stadium là một mệnh đề có chủ ngữ và vị ngữ, không phải riêng cụm động từ. B chỉ đúng nếu phần được hỏi là was running quickly into the stadium, nhưng phạm vi gạch chân hoặc đánh dấu đó không có trong bản nguồn. Ví dụ, nếu chỉ gạch chân ‘was running quickly into the stadium’ thì đó là vị ngữ/cụm động từ, còn gạch cả câu thì cần gọi là mệnh đề.",
         en: "The whole string He was running quickly into the stadium is a clause with a subject and predicate, rather than just a verb phrase. B is correct only if the target span is was running quickly into the stadium, but that underlining or span marking is absent from the source. For example, underlining only ‘was running quickly into the stadium’ targets a verb phrase/predicate, while underlining the whole string targets a clause."

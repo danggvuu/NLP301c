@@ -243,15 +243,17 @@
       const option = (value, label) => { const node = document.createElement('option'); node.value = value; node.textContent = label; return node; };
       element('quiz-topic').replaceChildren(option('all', t('Tất cả chủ đề', 'All topics')), ...Object.entries(topics).filter(([key]) => bank.some(question => question.topic === key)).map(([key, values]) => option(key, t(...values))));
       element('quiz-topic').value = activeTopic;
-      element('quiz-range-start').max = bank.length;
-      element('quiz-range-end').max = bank.length;
+      element('quiz-range-start').min = originalOrder[0];
+      element('quiz-range-end').min = originalOrder[0];
+      element('quiz-range-start').max = originalOrder.at(-1);
+      element('quiz-range-end').max = originalOrder.at(-1);
       element('quiz-range-clear').hidden = !activeRange;
       if (activeRange) {
         element('quiz-range-start').value = activeRange.start;
         element('quiz-range-end').value = activeRange.end;
       }
       element('quiz-filter').replaceChildren(...[
-        ['all', 'Tất cả câu', 'All questions'], ['unseen', 'Chưa xem đáp án', 'Not yet reviewed'],
+        ['all', 'Tất cả câu trong phạm vi môn', 'All in-syllabus questions'], ['unseen', 'Chưa xem đáp án', 'Not yet reviewed'],
         ['wrong', 'Đã trả lời sai', 'Answered incorrectly'], ['flagged', 'Có đính chính / lưu ý', 'Corrections and caveats']
       ].map(([value, vi, en]) => option(value, t(vi, en))));
       element('quiz-filter').value = activeFilter;
@@ -473,13 +475,13 @@
       const endInput = element('quiz-range-end');
       startInput.setCustomValidity('');
       endInput.setCustomValidity('');
-      if (!Number.isInteger(start) || start < 1 || start > bank.length) {
-        startInput.setCustomValidity(t(`Nhập số câu từ 1 đến ${bank.length}.`, `Enter a question number from 1 to ${bank.length}.`));
+      if (!Number.isInteger(start) || !byID.has(start)) {
+        startInput.setCustomValidity(t('Chọn số Q thuộc bộ câu hỏi trong phạm vi môn.', 'Choose a Q number included in the in-syllabus question set.'));
         startInput.reportValidity();
         return;
       }
-      if (!Number.isInteger(end) || end < start || end > bank.length) {
-        endInput.setCustomValidity(t(`Câu cuối phải từ ${start} đến ${bank.length}.`, `The final question must be between ${start} and ${bank.length}.`));
+      if (!Number.isInteger(end) || !byID.has(end) || end < start) {
+        endInput.setCustomValidity(t(`Câu cuối phải thuộc bộ câu hỏi và không nhỏ hơn ${start}.`, `The final question must be included in the question set and no earlier than ${start}.`));
         endInput.reportValidity();
         return;
       }
