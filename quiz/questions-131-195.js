@@ -776,26 +776,26 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     options: ["It uses statistical methods to resolve some of the difficulties in symbolic approach. It does this by harnessing various mathematical techniques and often using large text corpora to develop approximately generalized models of linguistic phenomena based on actual examples.", "It performs extensive analysis of linguistic phenomena through explicit representation of facts about language and well-understood knowledge representation schemas and associated algorithms.", "It harnesses various mathematical techniques and often uses large text corpora to develop approximately generalized models of linguistic phenomena based on actual examples.", "All of the others"],
     sourceKey: "A", topic: "models", type: "multiple", answers: [0, 2], status: "conditional",
     explanation: {
-      vi: "A và C đều mô tả việc học mô hình ngôn ngữ từ ví dụ bằng kỹ thuật toán học và ngữ liệu, vì nội dung C đã nằm trong A. B mô tả cách tiếp cận ký hiệu, nên D không phù hợp và câu chọn một đáp án không thể loại C một cách công bằng. Ví dụ thực tế: bộ lọc thư rác học từ nhiều email đã quan sát để ước lượng mẫu từ đáng ngờ; quá trình này khớp cả mô tả dài ở A lẫn phần mô tả ngữ liệu ở C, khác với việc chỉ viết tay luật chặn từ.",
-      en: "A and C both describe developing language models from examples with mathematical techniques and corpora, because C is contained within A. B describes a symbolic approach, so D does not fit and a single-answer question cannot fairly reject C. Practical example: a spam filter learns suspicious word patterns from observed emails; this matches both A's longer description and C's corpus-based description, unlike relying solely on hand-written blocking rules."
+      vi: "A và C đều mô tả cách tiếp cận thống kê: dùng kỹ thuật toán học và ngữ liệu để khái quát từ ví dụ; nội dung C nằm trong mô tả dài hơn ở A. B mô tả cách tiếp cận ký hiệu, do đó D (‘All of the others’) sai vì không phải mọi lựa chọn còn lại đều đúng. Câu được chấm nhiều đáp án với A và C. Ví dụ thực tế: bộ lọc thư rác có thể học mẫu từ đáng ngờ từ email đã quan sát; mô tả này khớp cả A lẫn C, trong khi chỉ viết tay luật chặn từ là cách tiếp cận khác.",
+      en: "A and C both describe the statistical approach: using mathematical techniques and corpora to generalize from examples, with C contained in A's longer description. B describes the symbolic approach, so D (‘All of the others’) is false because not every other choice fits. The item is graded as multiple-answer with A and C. Practical example: a spam filter can learn suspicious word patterns from observed emails, matching both A and C, whereas relying only on hand-written blocking rules is a different approach."
     },
     optionExplanations: {
       vi: [
-        "A mô tả hợp lý cách dùng thống kê và ngữ liệu để học từ ví dụ, đồng thời nói đến hạn chế của phương pháp ký hiệu. Nó bao hàm C nên khóa A không tạo ra đáp án duy nhất.",
+        "A mô tả cách dùng thống kê và ngữ liệu để khái quát từ ví dụ, đồng thời nêu việc giải quyết một số khó khăn của cách tiếp cận ký hiệu. Đây là một trong hai đáp án đúng.",
         "B đặc trưng cho biểu diễn tri thức ký hiệu tường minh; thành phần này có thể kết hợp với thống kê trong hệ lai, nhưng chưa mô tả riêng cơ chế học từ ngữ liệu mà câu hỏi nhắm đến.",
-        "C cũng mô tả đúng cơ chế thống kê từ ví dụ và lặp lại phần cốt lõi của A; không thể xem C kém hợp lệ chỉ vì ngắn hơn.",
-        "D chỉ được biện hộ nếu đề nói rộng về một hệ lai chứa cả biểu diễn ký hiệu. Với nghĩa cách tiếp cận thống kê riêng, B không cùng mô tả với A và C; câu vẫn để ôn tập do A/C trùng nhau."
+        "C mô tả trực tiếp việc dùng kỹ thuật toán học và ngữ liệu để khái quát từ ví dụ; đây là đáp án đúng thứ hai dù ngắn hơn A.",
+        "D sai vì B mô tả cách tiếp cận ký hiệu, không phải cách tiếp cận thống kê được hỏi; không thể chọn ‘tất cả’ khi B không đúng."
       ],
       en: [
-        "A plausibly describes statistical learning from examples and corpora while mentioning limitations of symbolic methods. It includes C, so source key A does not establish a unique answer.",
+        "A describes using statistics and corpora to generalize from examples and notes that this can address some difficulties of symbolic methods. It is one of the two correct choices.",
         "B characterizes explicit symbolic knowledge representation; it can combine with statistics in a hybrid system, but does not specifically describe the corpus-learning mechanism targeted here.",
-        "C also describes statistical learning from examples and repeats A's core content; being shorter does not make C less valid.",
-        "D could be defended only under a broader hybrid-system interpretation that includes symbolic representation. For the statistical approach alone, B differs from A and C; A/C overlap keeps the question in review mode."
+        "C directly describes using mathematical techniques and corpora to generalize from examples; it is the second correct choice even though it is shorter than A.",
+        "D is false because B describes the symbolic approach, not the statistical approach asked about; ‘all’ cannot be selected when B does not fit."
       ]
     },
     note: {
-      vi: "Khóa nguồn A được giữ nguyên; để ở chế độ ôn tập vì A và C trùng nội dung đúng.",
-      en: "The source key A is preserved; review mode is used because A and C overlap in correct content."
+      vi: "Khóa nguồn A được giữ nguyên để đối chiếu; câu được chấm nhiều đáp án A và C vì cả hai cùng đúng, còn B làm cho D sai.",
+      en: "The source key A is preserved for comparison; A and C are graded as multiple answers because both are correct, while B makes D false."
     },
     theory: "index.html#bieu-dien-hoc-may"
   },
@@ -1073,26 +1073,26 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     options: ["N×V", "N×1", "N*N", "1 For HMM Model, with N hidden states, V observable states, what is the dimension of Emission Probability *N"],
     sourceKey: "C", topic: "models", type: "single", answers: [2], status: "conditional",
     explanation: {
-      vi: "Theo ký hiệu HMM thường dùng và quy ước mỗi hàng là một trạng thái, ma trận chuyển A có kích thước N×N như lựa chọn C, còn ma trận phát B có kích thước N×V. Lựa chọn D chứa mảnh của một câu hỏi về ma trận phát, nên bản ghi bị lẫn nội dung và được để ôn tập thay vì âm thầm dựng lại đề. Ví dụ thực tế: HMM thời tiết có N = 2 trạng thái nắng/mưa và V = 3 quan sát mang ô/mặc áo mưa/không mang gì; bảng chuyển thời tiết là 2×2, bảng phát quan sát là 2×3 và phân bố trạng thái ban đầu có hai phần tử.",
-      en: "In common HMM notation with states as rows, transition matrix A is N×N as in option C, while emission matrix B is N×V. Option D contains an embedded emission-matrix question fragment, so the mixed record remains for review instead of being silently reconstructed. Practical example: a weather HMM has N = 2 hidden states, sunny/rainy, and V = 3 observations, umbrella/raincoat/neither; its transition table is 2×2, emission table 2×3, and initial-state distribution has two entries."
+      vi: "Theo ký hiệu HMM thường dùng và quy ước mỗi hàng là một trạng thái, ma trận chuyển có kích thước N×N như lựa chọn C, còn ma trận phát có kích thước N×V. Lựa chọn D chứa mảnh của một câu hỏi về ma trận phát nên không phải biểu thức kích thước hoàn chỉnh; câu này vẫn chấm C theo thân đề hỏi ma trận chuyển. Ví dụ thực tế: HMM thời tiết có N = 2 trạng thái nắng/mưa và V = 3 quan sát mang ô/mặc áo mưa/không mang gì; bảng chuyển thời tiết là 2×2, bảng phát quan sát là 2×3 và phân bố trạng thái ban đầu có hai phần tử.",
+      en: "In common HMM notation with states as rows, the transition matrix is N×N as in option C, while the emission matrix is N×V. Option D contains an embedded emission-matrix question fragment and is not a complete dimension expression; C is graded for the transition-matrix question stated in the stem. Practical example: a weather HMM has N = 2 hidden states, sunny/rainy, and V = 3 observations, umbrella/raincoat/neither; its transition table is 2×2, emission table 2×3, and initial-state distribution has two entries."
     },
     optionExplanations: {
       vi: [
-        "N×V phù hợp với bảng phát khi hàng là trạng thái ẩn và cột là quan sát. Nếu chỉ xét câu hỏi chuyển trạng thái ở phần đầu, đây là bảng khác; mảnh về emission trong D có thể là nguồn gây lẫn.",
+        "N×V là kích thước ma trận phát từ N trạng thái ẩn đến V quan sát, không phải ma trận chuyển giữa N trạng thái.",
         "N×1 có thể biểu diễn vector xác suất ban đầu theo cột. Nó chưa thể chứa mọi cặp trạng thái nguồn - đích cần cho bảng chuyển, trừ những trường hợp suy biến không được đề nêu.",
-        "N*N tương ứng N×N và khớp bảng chuyển giữa N trạng thái nguồn và N trạng thái đích. Đây là kết luận cho phần stem đọc được, nhưng bản ghi vẫn không chấm vì D lẫn câu hỏi khác.",
-        "D trộn '1', mảnh câu hỏi emission và '*N', nên chưa phải biểu thức kích thước xác định. Nếu định ghi 1×N thì có thể là vector hàng, nhưng không được tự sửa phần nguồn hỏng để chấm."
+        "N*N tương đương N×N và là kích thước của ma trận chuyển giữa N trạng thái nguồn và N trạng thái đích; chọn C.",
+        "D trộn '1' với mảnh câu hỏi về emission và '*N', nên không tạo thành một kích thước ma trận chuyển hợp lệ; không tự diễn giải nó thành 1×N."
       ],
       en: [
-        "N×V fits an emission table with hidden states as rows and observations as columns. For the opening transition-matrix question, this is a different table; D's emission fragment may explain the confusion.",
+        "N×V is the dimension of an emission matrix from N hidden states to V observations, not the transition matrix among N states.",
         "N×1 can represent a column vector of initial-state probabilities. It cannot hold all source-destination state pairs required for transitions except in unspecified degenerate cases.",
-        "N*N denotes N×N and fits transitions from N source states to N destination states. This resolves the readable stem, but the mixed record remains ungraded because D contains another question.",
-        "D mixes '1', an emission-question fragment, and '*N', so it is not a determinate dimension expression. If 1×N was intended, it might describe a row vector, but that repair cannot be assumed for grading."
+        "N*N is equivalent to N×N and is the dimension of transitions among N source and N destination states; select C.",
+        "D combines '1' with an emission-question fragment and '*N', so it is not a valid transition-matrix dimension; do not silently reinterpret it as 1×N."
       ]
     },
     note: {
-      vi: "A và B trong giải thích là tên ma trận, không phải nhãn lựa chọn; không tách mảnh D thành câu hỏi mới.",
-      en: "A and B in the explanation name matrices, not answer options; the fragment in D is not split into an invented extra question."
+      vi: "Chấm C (N×N) theo thân đề hỏi ma trận chuyển. Lựa chọn D có chứa mảnh đề khác về emission và được ghi nhận là phương án lỗi; không coi mảnh đó là câu hỏi thứ hai.",
+      en: "Grade C (N×N) for the transition-matrix question in the stem. Option D contains a fragment from a separate emission question and is treated as malformed; it is not treated as a second question."
     },
     theory: "index.html#hmm"
   },
@@ -1210,26 +1210,26 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     options: ["The rules in Rule-based POS tagging are built auto", "These taggers are knowledge-driven taggers", "These taggers are consist of many hand written rules", "The information is coded in the form of rules."],
     sourceKey: "A", topic: "models", type: "single", answers: [0], status: "conditional",
     explanation: {
-      vi: "A chỉ là đáp án dự kiến khi 'rule-based' được giới hạn ở bộ gán nhãn có luật viết tay theo cách trình bày truyền thống. Các bộ gán nhãn dựa trên biến đổi như Brill có thể học luật tự động, nên A không phải thuộc tính luôn sai của toàn bộ nhóm này. Ví dụ thực tế: để gán can là danh từ trong 'the can rusted', chuyên gia có thể viết luật đổi nhãn sau the; bộ học biến đổi cũng có thể học một luật ngữ cảnh tương tự từ lỗi trên dữ liệu gán nhãn. Cùng hình thức luật không đồng nghĩa cùng cách tạo luật.",
-      en: "A is intended only if 'rule-based' is restricted to traditional hand-written-rule taggers. Transformation-based taggers such as Brill can learn rules automatically, so A is not universally false for the entire category. Practical example: to tag can as a noun in 'the can rusted', an expert can write a rule changing a tag after the; a transformation learner can also learn a similar context rule from errors on annotated data. Sharing a rule format does not imply the same rule-generation process."
+      vi: "Câu này dùng định nghĩa rule-based POS tagger truyền thống: các luật được chuyên gia viết tay và mã hóa tri thức ngôn ngữ. Vì vậy ‘rules ... built auto’ là đặc tính không có theo định nghĩa đang chấm, chọn A. Ví dụ thực tế: để gán can là danh từ trong 'the can rusted', chuyên gia có thể viết luật đổi nhãn sau the. Bộ học biến đổi như Brill có thể học một luật tương tự từ dữ liệu; trường hợp học luật tự động đó nằm ngoài nghĩa rule-based truyền thống của câu hỏi.",
+      en: "This item uses the traditional definition of a rule-based POS tagger: experts write rules that encode linguistic knowledge. Therefore ‘rules ... built auto’ is the property absent under the grading definition, so select A. Practical example: to tag can as a noun in 'the can rusted', an expert can write a rule changing a tag after the. A transformation learner such as Brill's can learn a similar rule from data; that automatic rule-learning case is outside this item's traditional rule-based convention."
     },
     optionExplanations: {
       vi: [
-        "Nếu 'built auto' nghĩa là xây tự động, đặc tính này đối lập với luật viết tay trong định nghĩa hẹp nhưng phù hợp với luật học được của các bộ gán nhãn như Brill. Vì vậy A phụ thuộc phạm vi, không bị loại tuyệt đối.",
-        "Knowledge-driven mô tả hợp lý các bộ gán nhãn luật viết tay dựa vào tri thức chuyên gia. Với luật học từ dữ liệu, cách đối lập knowledge-driven/data-driven cần được làm rõ trước.",
-        "Nhiều luật viết tay là đặc điểm quen thuộc của hệ truyền thống, nhưng không phải điều kiện bắt buộc của mọi hệ dùng luật; các luật cũng có thể được học hoặc kết hợp nguồn.",
-        "Mã hóa thông tin thành luật là mô tả chung phù hợp với hệ dựa trên luật, dù luật do người viết hay do máy học. Lựa chọn này không giải quyết được sự nhập nhằng về nguồn tạo luật ở A."
+        "Trong loại rule-based truyền thống đang được chấm, luật được chuyên gia viết chứ không tự động xây dựng; vì vậy A là đặc tính không có. Các bộ học luật theo biến đổi là trường hợp khác.",
+        "Knowledge-driven phù hợp vì luật dựa trên tri thức ngôn ngữ do chuyên gia cung cấp, chẳng hạn quy tắc vị trí từ loại.",
+        "Nhiều luật viết tay là đặc điểm điển hình của bộ gán nhãn rule-based truyền thống, như luật xác định danh từ theo từ đứng trước.",
+        "Thông tin được mã hóa thành các luật tường minh là đặc điểm cốt lõi của cách tiếp cận rule-based được hỏi."
       ],
       en: [
-        "If 'built auto' means automatically built, it contrasts with hand-written rules under the narrow definition but fits learned rules in taggers such as Brill. A therefore depends on scope rather than being universally excluded.",
-        "Knowledge-driven plausibly describes traditional expert-written-rule taggers. For rules learned from data, the intended knowledge-driven/data-driven distinction needs clarification.",
-        "Many hand-written rules characterize traditional systems, but are not required of every rule-using tagger; rules can also be learned or combined from different sources.",
-        "Encoding information as rules broadly fits rule-based systems whether people or learning algorithms produce the rules. This option does not resolve A's ambiguity about rule origin."
+        "In the traditional rule-based category used for grading, experts write the rules rather than building them automatically, so A is the property absent. Transformation-based rule learners are a distinct case.",
+        "Knowledge-driven fits because the rules draw on linguistic knowledge supplied by experts, such as a contextual POS rule.",
+        "Many hand-written rules are characteristic of traditional rule-based taggers, such as a rule using the preceding word to identify a noun.",
+        "Explicitly encoding information as rules is a core property of the rule-based approach asked about."
       ]
     },
     note: {
-      vi: "Cần xác định phạm vi định nghĩa của giáo trình; phần cuối 'built auto' cũng được giữ nguyên như nguồn.",
-      en: "The course's definition must be specified; the truncated ending 'built auto' is also preserved from the source."
+      vi: "Chấm A theo nghĩa nhập môn/truyền thống của rule-based POS tagger là dùng luật viết tay. Các bộ học luật tự động như transformation-based/Brill nằm ngoài quy ước chấm này; cụm 'built auto' được giữ nguyên như nguồn.",
+      en: "Grade A using the traditional introductory sense of rule-based POS taggers as relying on hand-written rules. Automatic rule learners such as transformation-based/Brill taggers are outside this grading convention; the source phrase 'built auto' is preserved."
     },
     theory: "index.html#pos-ner"
   },
@@ -1621,26 +1621,26 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     options: ["Unsupervised approach", "Supervised approach", "Knowledge based approach", "Sense disambiguation approach"],
     sourceKey: "D", topic: "applications", type: "single", answers: [3], status: "conditional",
     explanation: {
-      vi: "D có vẻ là đáp án giáo trình dự kiến vì phân giải nghĩa từ thường là một tác vụ thành phần chứ không phải một họ phương pháp học tổng quát. Tuy nhiên cách tiếp cận dựa trên tri thức ở C cũng không nhất thiết là một phương pháp học, nên từ 'learning' khiến phân loại này không có đáp án duy nhất chắc chắn. Ví dụ thực tế: hệ hỏi đáp giờ mở cửa có thể học từ cặp hỏi-đáp đã gán nhãn hoặc tra cơ sở tri thức của cửa hàng; bước phân biệt bank là ngân hàng hay bờ sông có thể hỗ trợ hiểu câu hỏi, nhưng không tự xác định hệ học theo kiểu nào.",
-      en: "D appears to be the intended course answer because word-sense disambiguation is usually a component task rather than a general learning paradigm. However, the knowledge-based approach in C is not necessarily a learning method either, so the word 'learning' prevents a securely unique answer. Practical example: a shop-hours QA system may learn from labeled question-answer pairs or query a store knowledge base; distinguishing the financial and river senses of bank can support question interpretation without specifying the system's learning paradigm."
+      vi: "Theo hệ phân loại QA dùng trong câu hỏi, unsupervised, supervised và knowledge-based là các cách tiếp cận để xây hệ hỏi đáp; sense disambiguation là tác vụ thành phần giúp xác định nghĩa từ trong câu hỏi, không phải một cách tiếp cận QA tổng quát, nên chọn D. Ở đây ‘learning approach’ được hiểu theo hệ phân loại QA rộng, không chỉ là thuật toán học máy. Ví dụ thực tế: hệ hỏi đáp giờ mở cửa có thể học từ cặp hỏi-đáp gán nhãn hoặc truy vấn cơ sở tri thức; trước đó, nó có thể phân giải bank thành ‘ngân hàng’ để hiểu câu hỏi.",
+      en: "In the QA-method taxonomy used by this question, unsupervised, supervised, and knowledge-based are approaches to building a QA system; sense disambiguation is a component task for identifying a word's intended sense, not a general QA approach, so select D. Here ‘learning approach’ follows the broader QA taxonomy rather than meaning only a machine-learning algorithm. Practical example: a shop-hours QA system may learn from labeled question-answer pairs or query a knowledge base; it may first disambiguate bank as a financial institution to interpret the question."
     },
     optionExplanations: {
       vi: [
         "Unsupervised approach là một kiểu học từ dữ liệu không có nhãn mục tiêu cho bước học đó và có thể hỗ trợ thành phần QA. Tính phù hợp cụ thể tùy hệ hỏi đáp mà giáo trình xét.",
         "Supervised approach là phương pháp học từ ví dụ có nhãn, như câu hỏi kèm câu trả lời chuẩn, nên là ứng viên rõ cho một phân loại theo phương pháp học.",
-        "Knowledge based approach mô tả hệ dựa vào tri thức có cấu trúc hoặc luật; nó có thể kết hợp học máy nhưng không nhất thiết có bước học. Vì vậy C cũng gây vấn đề nếu learning được hiểu chặt.",
-        "Sense disambiguation thường là tác vụ chọn nghĩa phù hợp của từ và có thể dùng nhiều kiểu học khác nhau. Điều này giải thích khóa nguồn D, nhưng không loại được sự không tương thích về cấp phân loại ở C nên câu không chấm điểm."
+        "Knowledge based approach là một hướng xây dựng hệ QA dựa trên tri thức có cấu trúc; trong hệ phân loại QA rộng của câu hỏi, đây là một approach dù bản thân nó không nhất thiết là thuật toán học máy.",
+        "Sense disambiguation là tác vụ chọn nghĩa phù hợp của từ để hỗ trợ hiểu câu hỏi, không phải một approach tổng quát để xây hệ QA; đây là lựa chọn cần chọn."
       ],
       en: [
         "An unsupervised approach learns without target labels for that learning step and can support QA components. Its specific relevance depends on the QA system considered in the course.",
         "A supervised approach learns from labeled examples, such as questions paired with gold answers, making it a clear candidate in a learning-paradigm taxonomy.",
-        "A knowledge-based approach relies on structured knowledge or rules; it can incorporate machine learning but need not involve learning. C is therefore also problematic under a strict reading of learning.",
-        "Sense disambiguation usually names the task of selecting a word's intended sense and can use different learning paradigms. This explains source key D but leaves C's classification issue unresolved, so the question remains ungraded."
+        "A knowledge-based approach builds a QA system around structured knowledge; in the question's broad QA taxonomy it is an approach, even though it need not itself be a machine-learning algorithm.",
+        "Sense disambiguation is the component task of selecting a word's intended sense to help interpret a question, not a general approach to building a QA system; this is the choice to select."
       ]
     },
     note: {
-      vi: "Cần phân biệt 'cách tiếp cận QA' với 'phương pháp học'; giữ khóa D nhưng không ép chấm khi thiếu hệ phân loại của lớp.",
-      en: "QA approaches must be distinguished from learning paradigms; key D is preserved but not forced without the course taxonomy."
+      vi: "Chấm D theo hệ phân loại QA: A–C là các cách tiếp cận xây hệ, còn sense disambiguation là tác vụ thành phần. Đây là cách hiểu rộng của câu hỏi, không phải khẳng định rằng knowledge-based tự nó là thuật toán học máy.",
+      en: "Grade D under the QA taxonomy: A–C are system approaches, while sense disambiguation is a component task. This follows the question's broad classification; it does not claim that knowledge-based systems are themselves machine-learning algorithms."
     },
     theory: "index.html#tac-vu-ngon-ngu"
   },

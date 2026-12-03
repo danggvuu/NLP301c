@@ -28,6 +28,7 @@
       <div id="quiz-workspace" hidden>
         <p id="quiz-storage-note" class="quiz-notice" hidden></p>
         <p id="quiz-empty" class="quiz-notice" role="status" hidden></p>
+        <p id="quiz-range-notice" class="quiz-range-summary" role="status" hidden></p>
 
         <div class="quiz-layout">
           <article id="quiz-card" class="quiz-card" tabindex="-1" aria-labelledby="quiz-question">
@@ -106,12 +107,14 @@
                 <legend id="label-range">Làm lại một khoảng câu</legend>
                 <label><span id="label-range-start">Từ câu</span><input type="number" id="quiz-range-start" min="1" max="195" step="1" inputmode="numeric"></label>
                 <label><span id="label-range-end">Đến câu</span><input type="number" id="quiz-range-end" min="1" max="195" step="1" inputmode="numeric"></label>
+                <label class="quiz-range-shuffle"><input type="checkbox" id="quiz-range-shuffle"><span id="label-range-shuffle">Xáo thứ tự câu khi làm lại khoảng này</span></label>
+                <p id="quiz-range-preview" role="status" hidden></p>
                 <div class="quiz-range-actions"><button class="quiz-button quiz-primary" type="button" id="quiz-range-run">Làm lại đoạn này</button><button class="quiz-button" type="button" id="quiz-range-clear" hidden>Thoát khoảng câu</button></div>
                 <p id="quiz-range-help">Tiến độ trong khoảng sẽ được xóa; các câu ngoài khoảng vẫn giữ nguyên.</p>
               </fieldset>
               <p id="quiz-matches" role="status"></p>
                 <div class="quiz-tool-actions">
-                  <button class="quiz-button" type="button" id="quiz-shuffle">Xáo câu hỏi</button>
+                  <button class="quiz-button" type="button" id="quiz-shuffle">Xáo lượt đang luyện</button>
                   <button class="quiz-button" type="button" id="quiz-source-order">Thứ tự gốc</button>
                   <button class="quiz-button quiz-reset" type="button" id="quiz-reset">Làm lại toàn bộ</button>
                 </div>

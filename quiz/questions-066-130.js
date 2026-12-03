@@ -42,26 +42,26 @@ window.NLP_QUIZ_PARTS.push({
       answers: [2],
       status: "conditional",
       explanation: {
-        vi: "Theo cách phân biệt hẹp, hai nghĩa không liên hệ của bank là đồng âm nên C phù hợp. Theo cách dùng rộng coi mọi trường hợp một từ có nhiều nghĩa là polysemy, B cũng được chấp nhận, nên cần biết quy ước của giáo trình. Ví dụ, trong ‘ngồi bên bờ sông’ và ‘gửi tiền vào ngân hàng’, ngữ cảnh mới cho biết bank đang chỉ nghĩa nào.",
-        en: "Under the narrow distinction, the unrelated river and financial senses of bank are homonyms, making C appropriate. Under the broader use of polysemy for any word with multiple senses, B is also accepted, so the textbook convention is needed. For example, context identifies the intended sense in ‘sit by the bank of the river’ versus ‘put money in the bank.’"
+        vi: "Câu này được chấm theo phân biệt hẹp: hai nghĩa bank ‘bờ sông’ và ‘tổ chức tài chính’ không liên hệ nên là homonymy, chọn C. Một số tài liệu dùng polysemy theo nghĩa rộng hơn, nhưng không áp dụng quy ước đó cho khóa chấm của câu này. Ví dụ, trong ‘ngồi bên bờ sông’ và ‘gửi tiền vào ngân hàng’, ngữ cảnh xác định nghĩa của bank.",
+        en: "This item uses the narrow distinction: the unrelated river-edge and financial-institution senses of bank are homonyms, so select C. Some sources use polysemy more broadly, but that convention is not used for this item's grading key. For example, context identifies the intended sense of bank in ‘sit by the bank of the river’ versus ‘put money in the bank.’"
       },
       optionExplanations: {
         vi: [
           "Antonymy nói về các nghĩa đối lập như hot và cold, không trực tiếp mô tả hai nghĩa của bank.",
-          "Polysemy có thể được chấp nhận theo quy ước rộng cho một từ có nhiều nghĩa; một số giáo trình dùng nó hẹp hơn cho các nghĩa có liên hệ.",
+          "Theo phân biệt hẹp được dùng để chấm câu này, polysemy chỉ các nghĩa có liên hệ; hai nghĩa bank đang xét không liên hệ nên không chọn B. Một số tài liệu dùng thuật ngữ rộng hơn.",
           "Homonymy phù hợp theo quy ước hẹp vì bank ‘bờ sông’ và bank ‘tổ chức tài chính’ không liên hệ về nghĩa.",
           "Synonymy nói về các từ hoặc nghĩa gần tương đương như big và large, không phải các nghĩa khác nhau của bank."
         ],
         en: [
           "Antonymy concerns contrasting meanings such as hot and cold, not the two senses of bank here.",
-          "Polysemy can be accepted under a broad convention for one word with multiple senses; some textbooks use it more narrowly for related senses.",
+          "Under the narrow distinction used for grading here, polysemy covers related senses; the two bank senses at issue are unrelated, so do not select B. Some sources use the term more broadly.",
           "Homonymy fits the narrow convention because bank meaning ‘river edge’ and bank meaning ‘financial institution’ are unrelated.",
           "Synonymy concerns near-equivalent words or senses such as big and large, not distinct senses of bank."
         ]
       },
       note: {
-        vi: "SLP bản 2018 phân biệt đồng âm với đa nghĩa hẹp; phụ lục bản 2025 dùng đa nghĩa rộng và nêu chính ví dụ bank. Không chấm B là luôn sai hoặc C là đáp án duy nhất khi chưa xác định định nghĩa.",
-        en: "The 2018 SLP treatment distinguishes homonymy from narrow polysemy; the 2025 appendix uses broad polysemy and explicitly includes bank. Neither an unconditional rejection of B nor a unique C is justified without specifying the definition."
+        vi: "Khóa chấm chọn C theo cách phân biệt hẹp giữa homonymy và polysemy; một số tài liệu, gồm phụ lục SLP 2025 được dẫn, dùng polysemy rộng và xếp bank vào đó. Đây là quy ước học thuật của câu hỏi, không phải khẳng định rằng mọi tài liệu đều phân loại giống nhau.",
+        en: "The grading key selects C using the narrow homonymy/polysemy distinction; some sources, including the cited 2025 SLP appendix, use broad polysemy and include bank. This is the item's stated taxonomy, not a claim that all sources classify it the same way."
       },
       theory: "index.html#ngu-nghia",
       references: ["https://web.stanford.edu/~jurafsky/slp3/old_oct19/C.pdf", "https://web.stanford.edu/~jurafsky/slp3/old_aug25/I.pdf"]
@@ -1872,19 +1872,19 @@ window.NLP_QUIZ_PARTS.push({
       answers: [0],
       status: "conditional",
       explanation: {
-        vi: "Finite-state transducer là tên chuẩn của máy hữu hạn trạng thái liên hệ băng đầu vào với băng đầu ra. Finite-state translator cũng có thể chỉ thiết bị này, nên khi thiếu quy ước phân biệt hai tên gọi thì A là đáp án dự kiến nhưng chưa duy nhất so với B. Ví dụ, FST có thể đọc chuỗi ‘cats’ ở băng vào và xuất phân tích ‘cat + plural’ ở băng ra.",
-        en: "Finite-state transducer is the standard name for a finite-state machine relating an input tape to an output tape. Finite-state translator can also name this device, so without a convention distinguishing the terms, A is intended but not uniquely established over B. For example, an FST can read ‘cats’ on the input tape and output an analysis such as ‘cat + plural’ on the output tape."
+        vi: "Finite-state transducer (FST) là tên chuẩn cho máy hữu hạn trạng thái liên hệ băng đầu vào với băng đầu ra, nên chọn A. Một số tài liệu có thể dùng ‘translator’ như cách gọi gần nghĩa, nhưng khóa câu này chọn thuật ngữ chuẩn ‘transducer’, không chấp nhận B như một đáp án thứ hai. Ví dụ, FST có thể đọc chuỗi ‘cats’ ở băng vào và xuất phân tích ‘cat + plural’ ở băng ra.",
+        en: "Finite-state transducer (FST) is the standard name for a finite-state machine relating an input tape to an output tape, so select A. Some sources may use ‘translator’ as a near-synonym, but this item's grading convention selects the standard term ‘transducer’ and does not accept B as a second answer. For example, an FST can read ‘cats’ on the input tape and output an analysis such as ‘cat + plural’ on the output tape."
       },
       optionExplanations: {
         vi: [
           "Finite State Transducers là tên chuẩn và mô tả đúng máy hữu hạn có quan hệ giữa đầu vào và đầu ra.",
-          "Finite State Translators có thể được dùng như cách gọi khác trong một số tài liệu, nên không thể tuyên bố B tuyệt đối sai khi câu đang review.",
+          "B dùng ‘Translators’ thay cho thuật ngữ chuẩn ‘Transducers’; dù một số tài liệu dùng cách gọi gần nghĩa này, câu chấm theo tên thuật ngữ chuẩn ở A.",
           "Finite Automata thường chỉ nhận và chấp nhận chuỗi đầu vào, không nhất thiết có băng đầu ra để biến đổi chuỗi.",
           "Deterministic Finite Automaton là ôtômát chấp định một băng, không phải transducer có đầu ra."
         ],
         en: [
           "Finite State Transducers is the standard name and correctly describes a finite-state machine relating input and output.",
-          "Finite State Translators can be used as an alternative name in some sources, so B should not be categorically rejected in this review item.",
+          "B uses ‘Translators’ rather than the standard term ‘Transducers’; although some sources use the former as an alternative name, this item grades the standard terminology in A.",
           "Finite Automata generally accept input strings and do not necessarily provide an output tape for transformation.",
           "A deterministic finite automaton is a one-tape acceptor, not a transducer with output."
         ]
