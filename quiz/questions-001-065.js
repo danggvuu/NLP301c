@@ -13,8 +13,12 @@ window.NLP_QUIZ_PARTS.push({
       answers: [0],
       status: "conditional",
       explanation: {
-        vi: "Hình thái phái sinh tạo từ vị mới, chẳng hạn happy thành happiness, nên A là đáp án theo cách phân biệt phái sinh với biến tố. Ghép từ cũng có thể tạo từ vị mới, vì vậy định nghĩa này chưa loại trừ hoàn toàn B.",
-        en: "Derivational morphology creates new lexemes, such as happiness from happy, so A fits the intended contrast with inflection. Compounding can also create new lexemes, so the wording does not completely exclude B."
+        vi: "Hình thái phái sinh tạo từ vị mới, chẳng hạn happy thành happiness, nên A là đáp án theo cách phân biệt phái sinh với biến tố. Ghép từ cũng có thể tạo từ vị mới, vì vậy định nghĩa này chưa loại trừ hoàn toàn B. Ví dụ đời thường: thêm -ness vào happy tạo happiness để gọi tên trạng thái hạnh phúc.",
+        en: "Derivational morphology creates new lexemes, such as happiness from happy, so A fits the intended contrast with inflection. Compounding can also create new lexemes, so the wording does not completely exclude B. Everyday example: adding -ness to happy creates happiness, a word for the state of being happy."
+      },
+      optionExplanations: {
+        vi: ["Đúng theo cách phân loại dự kiến: thêm phụ tố có thể tạo từ vị mới như happy → happiness; tuy nhiên ghép từ ở B cũng tạo từ vị mới nên câu chưa loại trừ hoàn toàn B.", "Ghép hai từ như tooth + brush thành toothbrush cũng tạo từ vị mới; vì thế đây cũng là đáp án có thể bảo vệ nếu hiểu câu theo nghĩa rộng.", "Biến tố thường chỉ thêm thông tin ngữ pháp, như cat → cats, mà không tạo từ vị từ vựng mới; do đó không khớp ý định của câu.", "Complex morphology không phải tên một loại hình thái chuẩn đối lập với biến tố trong các lựa chọn này; từ phức tạp không nhất thiết là loại hình thái tạo từ vị mới."],
+        en: ["Correct under the intended classification: an affix can create a lexeme such as happy → happiness; however, compounding in B also creates lexemes, so the wording does not fully exclude B.", "Combining tooth + brush into toothbrush also creates a new lexeme, so this can also be defended under a broad reading of the question.", "Inflection usually adds grammatical information, as in cat → cats, without creating a new lexical item; it is therefore not the intended answer.", "Complex morphology is not a standard type contrasted with inflection among these choices; a complex word is not necessarily a new lexeme." ]
       },
       theory: "index.html#hinh-thai-mo-rong",
       references: ["https://web.stanford.edu/class/linguist139p/Slides.pdf"]
@@ -29,8 +33,12 @@ window.NLP_QUIZ_PARTS.push({
       answers: [2],
       status: "conditional",
       explanation: {
-        vi: "Sự không rõ nghĩa của từ thuộc phạm vi mơ hồ ngữ nghĩa, nên C phù hợp nhất trong các lựa chọn. Thuật ngữ chính xác hơn thường là mơ hồ từ vựng, nhưng đề không đưa ra lựa chọn đó.",
-        en: "Ambiguous word meanings fall within semantic ambiguity, making C the best available option. The more specific term is usually lexical ambiguity, which is absent from the choices."
+        vi: "Sự không rõ nghĩa của từ thuộc phạm vi mơ hồ ngữ nghĩa, nên C phù hợp nhất trong các lựa chọn. Thuật ngữ chính xác hơn thường là mơ hồ từ vựng, nhưng đề không đưa ra lựa chọn đó. Ví dụ đời thường: bank trong câu về gửi tiền và bank cạnh dòng sông gợi hai nghĩa khác nhau.",
+        en: "Ambiguous word meanings fall within semantic ambiguity, making C the best available option. The more specific term is usually lexical ambiguity, which is absent from the choices. Everyday example: bank in a sentence about deposits and bank beside a river evoke different senses."
+      },
+      optionExplanations: {
+        vi: ["Scope ambiguity là nhiều cách hiểu do phạm vi của từ như every hoặc not; câu hỏi lại nói nghĩa của chính các từ, không nhất thiết là phạm vi.", "Pragmatic ambiguity thường phát sinh từ ngữ cảnh, mục đích hoặc hàm ý giao tiếp; đó không phải trọng tâm mô tả nghĩa từ bị hiểu khác nhau ở đây.", "Đúng nhất trong các lựa chọn: diễn giải khác nhau về nghĩa từ thuộc mơ hồ ngữ nghĩa; nói chính xác hơn, trường hợp từ riêng lẻ thường gọi là mơ hồ từ vựng.", "Không phù hợp vì Semantic Ambiguity ở C có liên quan trực tiếp; tuy nhiên thuật ngữ lexical ambiguity sẽ chính xác hơn nếu được đưa ra."],
+        en: ["Scope ambiguity involves alternative readings of the scope of words such as every or not; the question instead describes meanings of the words themselves.", "Pragmatic ambiguity usually arises from context, communicative goals, or implicature; that is not the focus of differing word meanings here.", "Best available choice: alternative interpretations of word meaning fall under semantic ambiguity; more precisely, ambiguity in an individual word is often called lexical ambiguity.", "This is not appropriate because Semantic Ambiguity in C is directly relevant; lexical ambiguity would be the more precise label if offered."]
       },
       theory: "index.html#mo-ho-ngu-canh"
     },
@@ -44,8 +52,12 @@ window.NLP_QUIZ_PARTS.push({
       answers: [3],
       status: "conditional",
       explanation: {
-        vi: "Word2Vec, GloVe và fastText đều gắn với việc học biểu diễn vector của từ, nên D là đáp án dự kiến. Nhãn TextBlog có vẻ là lỗi viết của TextBlob, một thư viện NLP tổng quát chứ không phải phương pháp học word embedding.",
-        en: "Word2Vec, GloVe, and fastText are all associated with learning word vectors, making D the intended answer. TextBlog appears to be a misspelling of TextBlob, a general NLP library rather than a word embedding method."
+        vi: "Word2Vec, GloVe và fastText đều gắn với việc học biểu diễn vector của từ, nên D là đáp án dự kiến. Nhãn TextBlog có vẻ là lỗi viết của TextBlob, một thư viện NLP tổng quát chứ không phải phương pháp học word embedding. Ví dụ đời thường: mô hình có thể học vector gần nhau cho cat và kitten từ cách chúng xuất hiện trong văn bản.",
+        en: "Word2Vec, GloVe, and fastText are all associated with learning word vectors, making D the intended answer. TextBlog appears to be a misspelling of TextBlob, a general NLP library rather than a word embedding method. Everyday example: a model may learn nearby vectors for cat and kitten from how they occur in text."
+      },
+      optionExplanations: {
+        vi: ["Word2Vec là phương pháp học vector từ; ví dụ từ hay xuất hiện gần coffee có thể có vector liên hệ với coffee.", "GloVe học biểu diễn từ dựa trên thống kê đồng xuất hiện, nên đây cũng là phương pháp gắn với word embedding.", "fastText học biểu diễn có xét các chuỗi ký tự con, hữu ích chẳng hạn khi gặp dạng từ hiếm hoặc biến tố.", "Đáp án dự kiến nếu hiểu TextBlog là lỗi viết của TextBlob: TextBlob là thư viện NLP tổng quát, không phải tên một thuật toán embedding; cần lưu ý đề ghi sai tên thư viện."],
+        en: ["Word2Vec learns word vectors; for example, words often occurring near coffee may receive related vectors.", "GloVe learns word representations from co-occurrence statistics, so it too is associated with word embeddings.", "fastText learns representations using character subword units, which can help with rare or inflected forms.", "The intended answer if TextBlog is a typo for TextBlob: TextBlob is a general NLP library, not an embedding algorithm; note that the option misspells the library name."]
       },
       theory: "index.html#bieu-dien-hoc-may"
     },
@@ -59,8 +71,12 @@ window.NLP_QUIZ_PARTS.push({
       answers: [1],
       status: "standard",
       explanation: {
-        vi: "Corpus là tập hợp văn bản hoặc dữ liệu ngôn ngữ được tổ chức để nghiên cứu và xử lý, nên B là mô tả phù hợp. Tham số chương trình và hiện tượng đa nghĩa không phải định nghĩa của corpus.",
-        en: "A corpus is an organized collection of texts or language data for analysis and processing, matching B. Program parameters and ambiguity do not define a corpus."
+        vi: "Corpus là tập hợp văn bản hoặc dữ liệu ngôn ngữ được tổ chức để nghiên cứu và xử lý, nên B là mô tả phù hợp. Tham số chương trình và hiện tượng đa nghĩa không phải định nghĩa của corpus. Ví dụ đời thường: tập bài đánh giá nhà hàng được lưu để phân tích ý kiến khách hàng là một corpus.",
+        en: "A corpus is an organized collection of texts or language data for analysis and processing, matching B. Program parameters and ambiguity do not define a corpus. Everyday example: a saved collection of restaurant reviews for analyzing customer opinions is a corpus."
+      },
+      optionExplanations: {
+        vi: ["Tham số và đối số là khái niệm lập trình, không phải tập hợp văn bản ngôn ngữ như một corpus.", "Đúng: tập văn bản máy đọc được từ giao tiếp tự nhiên có thể tạo thành corpus; ví dụ kho tin tức dùng để nghiên cứu từ vựng.", "Đây mô tả một tình huống diễn giải mơ hồ, không phải một tập dữ liệu.", "Không đúng vì C không phải định nghĩa corpus, nên không phải tất cả lựa chọn còn lại đều đúng; chỉ B phù hợp."],
+        en: ["Parameters and arguments are programming concepts, not a collection of linguistic texts such as a corpus.", "Correct: machine-readable texts from natural communication can form a corpus; for example, a news archive used to study vocabulary.", "This describes an ambiguity in interpretation, not a collection of data.", "Incorrect because C does not define a corpus, so not all the other options are correct; only B fits."]
       },
       theory: "index.html#corpus-pipeline",
       references: ["https://www.nltk.org/book/ch02.html"]
@@ -75,8 +91,12 @@ window.NLP_QUIZ_PARTS.push({
       answers: [2],
       status: "standard",
       explanation: {
-        vi: "Loại các từ chức năng phổ biến theo một danh sách là stop word removal, được lựa chọn C gọi tắt là Stop word. Stemming và lemmatization biến đổi dạng từ thay vì loại các từ này khỏi câu.",
-        en: "Removing common function words using a list is stop word removal, abbreviated as Stop word in option C. Stemming and lemmatization change word forms rather than remove these words from a sentence."
+        vi: "Loại các từ chức năng phổ biến theo một danh sách là stop word removal, được lựa chọn C gọi tắt là Stop word. Stemming và lemmatization biến đổi dạng từ thay vì loại các từ này khỏi câu. Ví dụ đời thường: khi tìm chủ đề của “the cat is sleeping”, một bộ lọc có thể bỏ the và is để giữ từ nội dung.",
+        en: "Removing common function words using a list is stop word removal, abbreviated as Stop word in option C. Stemming and lemmatization change word forms rather than remove these words from a sentence. Everyday example: when finding the topic of “the cat is sleeping,” a filter might remove the and is while retaining content words."
+      },
+      optionExplanations: {
+        vi: ["Stemming rút gọn từ về stem, như connected → connect; nó không phải thao tác loại and, is, a khỏi câu.", "Lemmatization đổi dạng từ về lemma theo từ loại và ngữ cảnh, như are → be; nó không xóa các từ chức năng theo danh sách.", "Đây là lựa chọn được nhắm tới: Stop word gọi tên nhóm từ thường bị loại; tên thao tác đầy đủ là stop-word removal.", "Derivation tạo từ mới bằng hình vị, như teach → teacher, chứ không lọc từ nối hoặc mạo từ khỏi câu."],
+        en: ["Stemming reduces a word to a stem, as in connected → connect; it does not remove and, is, or a from a sentence.", "Lemmatization maps a form to its lemma using grammatical information, as in are → be; it does not delete listed function words.", "This is the intended choice: stop word names the group commonly removed; the full operation is stop-word removal.", "Derivation forms a new word with morphology, as in teach → teacher, rather than filtering conjunctions or articles from text."]
       },
       theory: "index.html#corpus-pipeline",
       references: ["https://www.nltk.org/book/ch02.html"]
@@ -91,8 +111,12 @@ window.NLP_QUIZ_PARTS.push({
       answers: [2],
       status: "conditional",
       explanation: {
-        vi: "Một cửa sổ gồm ba từ liên tiếp có n-2 vị trí bắt đầu khi n ít nhất bằng 3 và không thêm token biên. Với câu ngắn hơn hoặc có padding, phải điều chỉnh cách đếm; công thức không padding tổng quát là max(n-2, 0).",
-        en: "A window of three consecutive words has n-2 starting positions when n is at least 3 and no boundary tokens are added. Shorter sentences or padding change the count; the general unpadded formula is max(n-2, 0)."
+        vi: "Một cửa sổ gồm ba từ liên tiếp có n-2 vị trí bắt đầu khi n ít nhất bằng 3 và không thêm token biên. Với câu ngắn hơn hoặc có padding, phải điều chỉnh cách đếm; công thức không padding tổng quát là max(n-2, 0). Ví dụ đời thường: câu gồm 5 từ có các nhóm ba từ ở vị trí 1–3, 2–4 và 3–5, tổng cộng 3 trigram.",
+        en: "A window of three consecutive words has n-2 starting positions when n is at least 3 and no boundary tokens are added. Shorter sentences or padding change the count; the general unpadded formula is max(n-2, 0). Everyday example: a five-word sentence has triples at positions 1–3, 2–4, and 3–5, for 3 trigrams."
+      },
+      optionExplanations: {
+        vi: ["n đếm số từ chứ không phải số cửa sổ ba từ; với câu 5 từ, đáp án n sẽ cho 5 nhưng chỉ có 3 cửa sổ.", "n-1 là số cặp từ liên tiếp (bigrams) không padding; với 5 từ sẽ có 4 cặp.", "Đúng: mỗi lần trượt cửa sổ ba từ thêm một vị trí cho đến từ cuối, cho n-2; 5 từ tạo 3 trigram.", "n-3 đếm thiếu một vị trí: từ 1 đến n có thể bắt đầu bộ ba ở vị trí 1 đến n-2."],
+        en: ["n counts words, not three-word windows; for five words, n gives 5 although there are only 3 windows.", "n-1 counts adjacent pairs (bigrams) without padding; five words yield 4 pairs.", "Correct: a three-word window can start at positions 1 through n-2; five words yield 3 trigrams.", "n-3 misses one start position: a triple can start at every position from 1 through n-2."]
       },
       theory: "index.html#ngram"
     },
@@ -106,8 +130,12 @@ window.NLP_QUIZ_PARTS.push({
       answers: [0],
       status: "standard",
       explanation: {
-        vi: "FSA mô hình hóa việc đọc chuỗi bằng một tập trạng thái hữu hạn và các chuyển trạng thái, nên A là mô tả phù hợp nhất. Trong bộ nhận dạng hình thức, điều kiện chấp nhận còn được xác định bởi trạng thái đầu và các trạng thái kết thúc.",
-        en: "An FSA processes a sequence using finitely many states and transitions, making A the closest description. A formal recognizer also specifies its initial state and accepting states."
+        vi: "FSA mô hình hóa việc đọc chuỗi bằng một tập trạng thái hữu hạn và các chuyển trạng thái, nên A là mô tả phù hợp nhất. Trong bộ nhận dạng hình thức, điều kiện chấp nhận còn được xác định bởi trạng thái đầu và các trạng thái kết thúc. Ví dụ đời thường: máy bán vé có thể chuyển từ “chưa đủ tiền” sang “đủ tiền” khi nhận từng đồng xu.",
+        en: "An FSA processes a sequence using finitely many states and transitions, making A the closest description. A formal recognizer also specifies its initial state and accepting states. Everyday example: a ticket machine can move from “not enough credit” to “paid” as it receives coins."
+      },
+      optionExplanations: {
+        vi: ["Đây là mô tả gần đúng nhất: mô hình có trạng thái và chuyển trạng thái hữu hạn; hành động không phải thành phần bắt buộc của mọi FSA.", "Mô tả này nói về finite-state transducer (FST), ánh xạ giữa hai biểu diễn; FSA thông thường nhận diện chuỗi thay vì ánh xạ hai dạng.", "Mô tả này giống một bộ phân đoạn hình thái nhận corpus và tạo phân tích từ, không phải định nghĩa FSA tổng quát.", "Không đúng vì A mô tả phù hợp FSA; việc một số chi tiết A giản lược không làm cho mọi lựa chọn đều sai."],
+        en: ["This is the closest description: the model has finitely many states and transitions; actions are not required components of every FSA.", "This describes a finite-state transducer (FST), which maps between representations; an ordinary FSA recognizes strings rather than mapping two forms.", "This sounds like a morphological segmentation system taking a corpus and analyzing word forms, not a general FSA definition.", "Incorrect because A is a suitable description of an FSA; some simplification in A does not make every option wrong."]
       },
       theory: "index.html#regex-automata"
     },
@@ -121,8 +149,12 @@ window.NLP_QUIZ_PARTS.push({
       answers: [1],
       status: "standard",
       explanation: {
-        vi: "Chia câu hoặc đoạn văn thành token được gọi là tokenization, nên phát biểu sai. Stemming rút gọn dạng từ về một stem và là bước xử lý khác.",
-        en: "Splitting a sentence or paragraph into tokens is tokenization, so the statement is false. Stemming reduces word forms to a stem and is a different operation."
+        vi: "Chia câu hoặc đoạn văn thành token được gọi là tokenization, nên phát biểu sai. Stemming rút gọn dạng từ về một stem và là bước xử lý khác. Ví dụ đời thường: câu “I walk home” được tách thành I, walk, home; đó là tokenization chứ không phải stemming.",
+        en: "Splitting a sentence or paragraph into tokens is tokenization, so the statement is false. Stemming reduces word forms to a stem and is a different operation. Everyday example: splitting “I walk home” into I, walk, and home is tokenization, not stemming."
+      },
+      optionExplanations: {
+        vi: ["True không đúng: tách văn bản thành các token là tokenization; ví dụ “can't” có thể được tách theo quy tắc tokenizer.", "Đúng: phát biểu đánh đồng tokenization với stemming nên là sai; stemming xử lý dạng từ như playing → play."] ,
+        en: ["True is incorrect: dividing text into tokens is tokenization; for example, a tokenizer applies its rules to “can't.”", "Correct: the statement confuses tokenization with stemming and is false; stemming changes word forms, as in playing → play."]
       },
       theory: "index.html#corpus-pipeline",
       references: ["https://www.nltk.org/book/ch03.html"]

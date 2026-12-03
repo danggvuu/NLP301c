@@ -61,6 +61,12 @@
 .quiz-feedback h3 { margin-bottom: 8px; }
 #quiz-short-answer { font-weight: 700; }
 .quiz-page #quiz-answer { font-weight: 650; white-space: pre-line; overflow-wrap: anywhere; }
+.quiz-choice-explanations { margin: 18px 0; padding: 14px 16px; border-left: 3px solid var(--study-blue); border-radius: 0 8px 8px 0; background: var(--study-tint); }
+.quiz-choice-explanations h4 { margin: 0 0 10px; font-size: 1rem; }
+.quiz-choice-explanations ol { display: grid; gap: 12px; margin: 0; padding-left: 24px; }
+.quiz-choice-explanations li { padding-left: 4px; }
+.quiz-choice-explanations li strong { display: block; overflow-wrap: anywhere; }
+.quiz-choice-explanations li p { margin: 4px 0 0; font-size: 0.92rem; line-height: 1.6; }
 .quiz-page .quiz-source-key { color: var(--study-muted); font-size: 0.82rem; }
 .quiz-caution { padding: 12px; border-radius: 6px; background: var(--quiz-warn-bg); color: var(--quiz-warn); font-size: 0.9rem; }
 #quiz-explanation { white-space: pre-line; overflow-wrap: anywhere; }

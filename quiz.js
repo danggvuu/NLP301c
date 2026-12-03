@@ -44,6 +44,9 @@
         if (question.type === 'single' && question.answers.length !== 1) throw new Error('Invalid single answer');
         if (question.answers.some(answer => !Number.isInteger(answer) || answer < 0 || answer >= question.options.length)) throw new Error('Invalid answer index');
         if (!question.explanation?.vi || !question.explanation?.en) throw new Error('Missing explanation');
+        if (question.optionExplanations && ['vi', 'en'].some(language =>
+          !Array.isArray(question.optionExplanations[language]) || question.optionExplanations[language].length !== question.options.length || question.optionExplanations[language].some(text => typeof text !== 'string' || !text.trim())
+        )) throw new Error('Invalid option explanations');
       }
     } catch (error) {
       element('quiz-loading').textContent = t('Chưa nạp đủ bộ câu hỏi. Hãy tải lại trang; các bài lý thuyết vẫn mở được từ menu.', 'The question bank did not load completely. Reload this page; the theory pages remain available from the menu.');
@@ -181,6 +184,7 @@
         'quiz-home-link': ['Trang chủ', 'Home'],
         'quiz-exit': ['Trang chủ', 'Home'],
         'quiz-desktop-title': ['Lời giải', 'Explanation'],
+        'quiz-choice-explanations-title': ['Giải thích từng lựa chọn', 'Why each option is right or wrong'],
         'quiz-explanation-empty': ['Chọn đáp án bên trái để đọc giải thích tại đây.', 'Choose an answer on the left to read its explanation here.'],
         'quiz-open-settings': ['Tùy chọn', 'Settings'],
         'quiz-close-panel': ['Đóng', 'Close'],
@@ -345,6 +349,18 @@
         element('quiz-caution').hidden = !question.note;
         element('quiz-caution').textContent = question.note ? question.note[language()] || question.note.vi : '';
         element('quiz-explanation').textContent = question.explanation[language()] || question.explanation.vi;
+        const choiceExplanations = question.optionExplanations?.[language()] || question.optionExplanations?.vi || [];
+        const choiceList = element('quiz-choice-explanations-list');
+        choiceList.replaceChildren(...choiceExplanations.map((text, index) => {
+          const item = document.createElement('li');
+          const heading = document.createElement('strong');
+          const detail = document.createElement('p');
+          heading.textContent = `${letters[index]}. ${question.options[index]}`;
+          detail.textContent = text;
+          item.append(heading, detail);
+          return item;
+        }));
+        element('quiz-choice-explanations').hidden = choiceExplanations.length !== question.options.length;
         element('quiz-theory').href = typeof question.theory === 'string' && question.theory.startsWith('index.html#') ? question.theory : 'index.html#ly-thuyet-fe';
         const references = [];
         for (const value of question.references || []) {
