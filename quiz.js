@@ -44,7 +44,7 @@
         if (question.type === 'single' && question.answers.length !== 1) throw new Error('Invalid single answer');
         if (question.answers.some(answer => !Number.isInteger(answer) || answer < 0 || answer >= question.options.length)) throw new Error('Invalid answer index');
         if (!question.explanation?.vi || !question.explanation?.en) throw new Error('Missing explanation');
-        if (question.optionExplanations && ['vi', 'en'].some(language =>
+        if (!question.optionExplanations || ['vi', 'en'].some(language =>
           !Array.isArray(question.optionExplanations[language]) || question.optionExplanations[language].length !== question.options.length || question.optionExplanations[language].some(text => typeof text !== 'string' || !text.trim())
         )) throw new Error('Invalid option explanations');
       }
