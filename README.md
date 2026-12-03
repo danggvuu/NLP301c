@@ -1,4 +1,5 @@
 # Ôn thi NLP301c FE trên điện thoại
+https://fuexam.me/
 
 **FE = Final Exam (thi cuối kỳ).** Trang học tập trung vào lý thuyết NLP301c, kèm tài liệu PE để tra cứu. Repository mang tên `NLP302c`, nên địa chỉ GitHub Pages vẫn có đuôi `/NLP302c/`.
 
