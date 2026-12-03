@@ -1,5 +1,6 @@
 .quiz-page { --quiz-good: #166534; --quiz-good-bg: #f0fdf4; --quiz-bad: #b91c1c; --quiz-bad-bg: #fef2f2; --quiz-warn: #92400e; --quiz-warn-bg: #fffbeb; }
 .quiz-page [hidden] { display: none !important; }
+.quiz-page .quiz-card:focus-visible, .quiz-page .quiz-feedback:focus-visible { outline: none; }
 .quiz-page.has-language-switcher { padding-bottom: calc(var(--quiz-controls-height, 120px) + 16px); }
 .quiz-page.quiz-panel-open { overflow: hidden; }
 .quiz-container { max-width: 900px; margin-top: 0; }
