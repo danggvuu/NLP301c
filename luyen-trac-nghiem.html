@@ -97,12 +97,19 @@
               <progress id="quiz-progress" value="0" max="195" aria-label="Tiến độ luyện tập"></progress>
               <div id="quiz-tools">
                 <h3 id="label-tools">Tìm câu hỏi và lọc chủ đề</h3>
-                <div class="quiz-filters">
-                  <label><span id="label-search">Tìm kiếm</span><input type="search" id="quiz-search" placeholder="Tìm từ khóa hoặc mã Q009" autocomplete="off"></label>
-                  <label><span id="label-topic">Chủ đề</span><select id="quiz-topic"></select></label>
-                  <label><span id="label-filter">Nhóm câu</span><select id="quiz-filter"></select></label>
-                </div>
-                <p id="quiz-matches" role="status"></p>
+              <div class="quiz-filters">
+                <label><span id="label-search">Tìm kiếm</span><input type="search" id="quiz-search" placeholder="Tìm từ khóa hoặc mã Q009" autocomplete="off"></label>
+                <label><span id="label-topic">Chủ đề</span><select id="quiz-topic"></select></label>
+                <label><span id="label-filter">Nhóm câu</span><select id="quiz-filter"></select></label>
+              </div>
+              <fieldset class="quiz-range">
+                <legend id="label-range">Làm lại một khoảng câu</legend>
+                <label><span id="label-range-start">Từ câu</span><input type="number" id="quiz-range-start" min="1" max="195" step="1" inputmode="numeric"></label>
+                <label><span id="label-range-end">Đến câu</span><input type="number" id="quiz-range-end" min="1" max="195" step="1" inputmode="numeric"></label>
+                <div class="quiz-range-actions"><button class="quiz-button quiz-primary" type="button" id="quiz-range-run">Làm lại đoạn này</button><button class="quiz-button" type="button" id="quiz-range-clear" hidden>Thoát khoảng câu</button></div>
+                <p id="quiz-range-help">Tiến độ trong khoảng sẽ được xóa; các câu ngoài khoảng vẫn giữ nguyên.</p>
+              </fieldset>
+              <p id="quiz-matches" role="status"></p>
                 <div class="quiz-tool-actions">
                   <button class="quiz-button" type="button" id="quiz-shuffle">Xáo câu hỏi</button>
                   <button class="quiz-button" type="button" id="quiz-source-order">Thứ tự gốc</button>

@@ -82,6 +82,9 @@
     }
     let order = Array.isArray(saved.order) && saved.order.length === bank.length && new Set(saved.order).size === bank.length && saved.order.every(id => byID.has(id)) ? saved.order : [...originalOrder];
     let currentID = byID.has(saved.currentID) ? saved.currentID : order[0];
+    let activeRange = Number.isInteger(saved.range?.start) && Number.isInteger(saved.range?.end) && saved.range.start >= 1 && saved.range.end <= bank.length && saved.range.start <= saved.range.end
+      ? { start: saved.range.start, end: saved.range.end }
+      : null;
     let viewIDs = [...order];
     let activeTopic = 'all';
     let activeFilter = 'all';
@@ -139,6 +142,10 @@
     }
 
     function openPanel(mode) {
+      if (mode === 'settings' && !activeRange && !element('quiz-range-start').value && !element('quiz-range-end').value) {
+        element('quiz-range-start').value = currentID || 1;
+        element('quiz-range-end').value = currentID || 1;
+      }
       if (mode === 'feedback' && desktop.matches) {
         if (panelMode) closePanel(false);
         syncControls();
@@ -169,7 +176,7 @@
 
     function save() {
       try {
-        localStorage.setItem(storageKey, JSON.stringify({ bankVersion, currentID, order, answers }));
+        localStorage.setItem(storageKey, JSON.stringify({ bankVersion, currentID, order, answers, range: activeRange }));
         storageAvailable = true;
       } catch (_) {
         storageAvailable = false;
@@ -206,6 +213,12 @@
         'quiz-shuffle': ['Xáo câu hỏi', 'Shuffle questions'],
         'quiz-source-order': ['Thứ tự gốc', 'Source order'],
         'quiz-reset': ['Làm lại toàn bộ', 'Reset this quiz'],
+        'label-range': ['Làm lại một khoảng câu', 'Redo a question range'],
+        'label-range-start': ['Từ câu', 'From question'],
+        'label-range-end': ['Đến câu', 'Through question'],
+        'quiz-range-run': ['Làm lại đoạn này', 'Redo this range'],
+        'quiz-range-clear': ['Thoát khoảng câu', 'Exit range'],
+        'quiz-range-help': ['Nhập số Q theo thứ tự gốc (1–195). Tiến độ trong khoảng sẽ bị xóa; các câu ngoài khoảng vẫn giữ nguyên.', 'Enter Q numbers in source order (1–195). Progress in this range will be cleared; questions outside it stay unchanged.'],
         'label-answers': ['Các lựa chọn', 'Answer choices'],
         'quiz-check': ['Kiểm tra', 'Check'],
         'quiz-reveal': ['Xem đáp án và giải thích', 'Show answer and explanation'],
@@ -229,6 +242,13 @@
       const option = (value, label) => { const node = document.createElement('option'); node.value = value; node.textContent = label; return node; };
       element('quiz-topic').replaceChildren(option('all', t('Tất cả chủ đề', 'All topics')), ...Object.entries(topics).filter(([key]) => bank.some(question => question.topic === key)).map(([key, values]) => option(key, t(...values))));
       element('quiz-topic').value = activeTopic;
+      element('quiz-range-start').max = bank.length;
+      element('quiz-range-end').max = bank.length;
+      element('quiz-range-clear').hidden = !activeRange;
+      if (activeRange) {
+        element('quiz-range-start').value = activeRange.start;
+        element('quiz-range-end').value = activeRange.end;
+      }
       element('quiz-filter').replaceChildren(...[
         ['all', 'Tất cả câu', 'All questions'], ['unseen', 'Chưa xem đáp án', 'Not yet reviewed'],
         ['wrong', 'Đã trả lời sai', 'Answered incorrectly'], ['flagged', 'Có đính chính / lưu ý', 'Corrections and caveats']
@@ -272,6 +292,7 @@
     function renderQuestion() {
       const question = byID.get(currentID);
       const empty = !question || !viewIDs.length;
+      element('quiz-range-clear').hidden = !activeRange;
       element('quiz-card').hidden = empty;
       element('quiz-pagination').hidden = empty;
       element('quiz-empty').hidden = !empty;
@@ -285,6 +306,9 @@
       const index = viewIDs.indexOf(currentID);
       const outcome = result(question);
       element('quiz-position').textContent = `${t('Câu', 'Question')} ${index + 1}/${viewIDs.length} · Q${String(question.id).padStart(3, '0')}`;
+      element('quiz-matches').textContent = activeRange
+        ? t(`Đang làm lại Q${String(activeRange.start).padStart(3, '0')}–Q${String(activeRange.end).padStart(3, '0')} · ${viewIDs.length} câu`, `Redoing Q${String(activeRange.start).padStart(3, '0')}–Q${String(activeRange.end).padStart(3, '0')} · ${viewIDs.length} questions`)
+        : t(`${viewIDs.length} câu phù hợp`, `${viewIDs.length} matching questions`);
       element('quiz-status').textContent = t(...(statusLabels[question.status] || statusLabels.standard));
       element('quiz-status').dataset.status = question.status;
       element('quiz-topic-label').textContent = t(...(topics[question.topic] || topics.other));
@@ -390,6 +414,7 @@
     function refreshView() {
       viewIDs = order.filter(id => {
         const question = byID.get(id);
+        if (activeRange && (id < activeRange.start || id > activeRange.end)) return false;
         if (activeTopic !== 'all' && question.topic !== activeTopic) return false;
         if (query && !searchIndex.get(id).includes(query)) return false;
         if (activeFilter === 'unseen' && getRecord(question).revealed) return false;
@@ -438,6 +463,44 @@
     element('quiz-search').addEventListener('input', event => { query = normalize(event.target.value.trim()); refreshView(); });
     element('quiz-topic').addEventListener('change', event => { activeTopic = event.target.value; refreshView(); });
     element('quiz-filter').addEventListener('change', event => { activeFilter = event.target.value; refreshView(); });
+    for (const id of ['quiz-range-start', 'quiz-range-end']) {
+      element(id).addEventListener('input', event => event.target.setCustomValidity(''));
+    }
+    element('quiz-range-run').addEventListener('click', () => {
+      const start = Number(element('quiz-range-start').value);
+      const end = Number(element('quiz-range-end').value);
+      const startInput = element('quiz-range-start');
+      const endInput = element('quiz-range-end');
+      startInput.setCustomValidity('');
+      endInput.setCustomValidity('');
+      if (!Number.isInteger(start) || start < 1 || start > bank.length) {
+        startInput.setCustomValidity(t(`Nhập số câu từ 1 đến ${bank.length}.`, `Enter a question number from 1 to ${bank.length}.`));
+        startInput.reportValidity();
+        return;
+      }
+      if (!Number.isInteger(end) || end < start || end > bank.length) {
+        endInput.setCustomValidity(t(`Câu cuối phải từ ${start} đến ${bank.length}.`, `The final question must be between ${start} and ${bank.length}.`));
+        endInput.reportValidity();
+        return;
+      }
+      if (!window.confirm(t(`Làm lại Q${String(start).padStart(3, '0')}–Q${String(end).padStart(3, '0')}? Tiến độ của các câu trong khoảng sẽ bị xóa; tiến độ các câu khác được giữ nguyên.`, `Redo Q${String(start).padStart(3, '0')}–Q${String(end).padStart(3, '0')}? Progress in this range will be cleared; all other question progress will be kept.`))) return;
+
+      for (let id = start; id <= end; id++) delete answers[id];
+      activeRange = { start, end };
+      order = [...originalOrder];
+      activeTopic = 'all';
+      activeFilter = 'all';
+      query = '';
+      element('quiz-search').value = '';
+      updateLabels();
+      currentID = start;
+      refreshView();
+      goTo(start);
+    });
+    element('quiz-range-clear').addEventListener('click', () => {
+      activeRange = null;
+      refreshView();
+    });
     element('quiz-check').addEventListener('click', () => {
       const question = byID.get(currentID);
       const record = getRecord(question);
@@ -520,6 +583,7 @@
       for (const id of Object.keys(answers)) delete answers[id];
       order = [...originalOrder];
       currentID = order[0];
+      activeRange = null;
       activeTopic = 'all';
       activeFilter = 'all';
       query = '';
