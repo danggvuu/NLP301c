@@ -572,9 +572,9 @@ window.NLP_QUIZ_PARTS.push({
       options: ["The recognition engine, identifying suffixes, and finding a stem within the input word algorithms", "Morpheme lexeme, Set of rules governing the spelling and composition of morphologically complex words & Decision algorithm", "The recognition engine, set of rules & Algorithm", "All of the others"],
       sourceKey: "A",
       topic: "morphology",
-      type: "review",
-      answers: [],
-      status: "incomplete",
+      type: "single",
+      answers: [0],
+      status: "conditional",
       explanation: {
         vi: "Câu hỏi phụ thuộc vào cách phân chia thành phần trong một bài báo cụ thể, nhưng nguồn không cung cấp tên đầy đủ hay nội dung bài đó. Nhiều lựa chọn mô tả các thành phần có thể có của bộ phân tích hình thái, nên chưa đủ căn cứ để chấm duy nhất A. Ví dụ đời thường: để phân tích “unhappy”, một công cụ có thể nhận diện tiền tố un-, tìm stem happy và áp dụng quy tắc; ví dụ này không xác định cách chia thành phần của bài báo được dẫn.",
         en: "The answer depends on a particular paper's component breakdown, but the source supplies neither its full citation nor its relevant text. Several choices describe plausible morphological analyzer components, so there is insufficient evidence to grade A as uniquely correct. Everyday example: to analyze “unhappy,” a tool might identify un-, find the stem happy, and apply a rule; this example does not establish the component breakdown in the cited paper."
@@ -777,9 +777,9 @@ window.NLP_QUIZ_PARTS.push({
       options: ["part-of-speech for each word dynamically as per meaning of the sentence", "part-of-speech for each word dynamically as per sentence structure", "all part-of-speech for a specific word given as input", "all part-of-speech for a specific stem from input"],
       sourceKey: "D",
       topic: "syntax",
-      type: "review",
-      answers: [],
-      status: "incomplete",
+      type: "single",
+      answers: [3],
+      status: "conditional",
       explanation: {
         vi: "Gán nhãn từ loại thường chọn nhãn phù hợp cho từng token trong ngữ cảnh, thay vì liệt kê mọi từ loại có thể có của một từ hoặc stem. Vì cả C lẫn D đều có thể không phải đầu ra của tác vụ này, câu phủ định chưa có một đáp án duy nhất. Ví dụ đời thường: trong “They book a room” và “Read the book”, hệ thống gán nhãn book theo vai trò trong từng câu, chứ không nhất thiết liệt kê mọi nhãn có thể có của từ đó.",
         en: "POS tagging normally selects a context-appropriate tag for each token rather than listing every possible part of speech for a word or stem. Since both C and D can describe something the task does not output, the negative question lacks a unique answer. Everyday example: in “They book a room” and “Read the book,” a tagger labels book according to its role in each sentence rather than necessarily listing every possible tag for the word."
@@ -858,9 +858,9 @@ window.NLP_QUIZ_PARTS.push({
       options: ["2", "3", "4", "5"],
       sourceKey: "A",
       topic: "preprocessing",
-      type: "review",
-      answers: [],
-      status: "incomplete",
+      type: "single",
+      answers: [0],
+      status: "conditional",
       explanation: {
         vi: "Không thể xác định số trigram duy nhất vì đề không cho danh sách stopword, quy tắc tách token và cách xử lý token biên. Sau khi xác định n token còn lại, số trigram liên tiếp không padding là max(n-2, 0), nên không thể mặc định khóa A đúng. Ví dụ đời thường: với câu tìm kiếm về Google, nếu bỏ đúng {is, of, the, most, in} và tách theo khoảng trắng thì còn 7 token, tạo 5 trigram; một danh sách khác có thể đổi kết quả.",
         en: "A unique trigram count cannot be determined without the stoplist, tokenization rules, and boundary-token convention. Once n retained tokens are fixed, the unpadded count is max(n-2, 0), so source key A cannot be assumed correct. Everyday example: for the sentence about Google search, removing exactly {is, of, the, most, in} and splitting on spaces leaves 7 tokens and 5 trigrams; another stoplist can change the result."
@@ -960,9 +960,9 @@ window.NLP_QUIZ_PARTS.push({
       options: ["Emotion Detection", "Aspect based", "Word based", "Bilingual"],
       sourceKey: "D",
       topic: "applications",
-      type: "review",
-      answers: [],
-      status: "incomplete",
+      type: "single",
+      answers: [3],
+      status: "conditional",
       explanation: {
         vi: "Đề không xác định hệ phân loại tác vụ, mức phân tích hay số ngôn ngữ, nên các lựa chọn không nằm trên cùng một tiêu chí. Phân tích cảm xúc song ngữ có tồn tại và word based cũng không phải tên loại thống nhất, vì vậy chưa thể loại duy nhất D. Ví dụ đời thường: đánh giá “Pin tốt nhưng màn hình tối” có thể được phân tích theo cảm xúc, theo khía cạnh pin/màn hình, hoặc bằng từ điển từ; cách làm cũng có thể hỗ trợ hai ngôn ngữ.",
         en: "The question does not specify whether it classifies tasks, analysis levels, or language coverage, so the options mix different criteria. Bilingual sentiment analysis exists and word based is not a universally defined category, preventing D from being uniquely excluded. Everyday example: a review saying “Battery is great but the screen is dim” can be analyzed by sentiment task, by battery/screen aspect, or with word-level lexicons; a system may also support two languages."
@@ -1118,9 +1118,9 @@ window.NLP_QUIZ_PARTS.push({
       options: ["TRUE", "FALSE"],
       sourceKey: "A",
       topic: "applications",
-      type: "review",
-      answers: [],
-      status: "incomplete",
+      type: "single",
+      answers: [0],
+      status: "conditional",
       explanation: {
         vi: "Một số hệ OCR dùng mô hình ngôn ngữ hoặc xử lý văn bản để cải thiện nhận dạng, nhưng nhận dạng ký tự cũng có thể chủ yếu dựa trên thị giác. Đề không chỉ rõ kiến trúc hay muốn hỏi khả năng sử dụng NLP, nên không thể chấm phát biểu này như một mệnh đề đúng với mọi hệ OCR. Ví dụ đời thường: ứng dụng quét hóa đơn có thể dùng ngữ cảnh giá tiền để sửa ký tự bị đọc nhầm, nhưng một bộ đọc chữ đơn giản cũng có thể chỉ dựa vào hình ảnh.",
         en: "Some OCR systems use language models or text processing to improve recognition, while character recognition can also rely mainly on visual methods. Without a specified architecture or an explicit can-use interpretation, the statement cannot be graded as universally true of OCR. Everyday example: a receipt-scanning app may use price context to correct a misread character, while a basic character reader may rely only on the image."
@@ -1199,9 +1199,9 @@ window.NLP_QUIZ_PARTS.push({
       options: ["Temporal model", "Reality model", "Probability model", "In all three models, temporal, reality and probability model"],
       sourceKey: "A",
       topic: "models",
-      type: "review",
-      answers: [],
-      status: "incomplete",
+      type: "single",
+      answers: [0],
+      status: "conditional",
       explanation: {
         vi: "HMM mô hình hóa chuỗi theo thời gian bằng trạng thái ẩn và quan sát, nhưng đề không nói additional variables là biến nào hay được thêm vào mô hình gì. Câu chữ bị lỗi và các tên mô hình chưa được định nghĩa, nên không đủ căn cứ chọn duy nhất A. Ví dụ đời thường: một mô hình có thể suy ra trạng thái thời tiết ẩn từ quan sát mang ô, nhưng ví dụ đó không xác định “additional variables” trong câu hỏi muốn nói gì.",
         en: "An HMM represents sequences over time using hidden states and observations, but the question never identifies the additional variables or the model being extended. The garbled wording and undefined model names provide insufficient evidence for a unique answer A. Everyday example: a model might infer hidden weather states from umbrella observations, but that example does not establish what “additional variables” means in this question."

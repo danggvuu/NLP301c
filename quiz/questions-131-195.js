@@ -550,7 +550,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 152,
     prompt: "What are the possible values of the variable?",
     options: ["Variables", "Literals", "Discrete variable", "Possible states of the world"],
-    sourceKey: "D", topic: "probability", type: "review", answers: [], status: "incomplete",
+    sourceKey: "D", topic: "probability", type: "single", answers: [3], status: "conditional",
     explanation: {
       vi: "Đề không xác định biến nào, miền giá trị của nó hoặc hệ biểu diễn đang sử dụng. D có thể phù hợp trong một mô hình trạng thái thế giới cụ thể, nhưng không thể suy ra chỉ từ câu hỏi hiện có. Ví dụ thực tế: biến 'phương tiện đi làm' có thể nhận các giá trị đi bộ, xe buýt hoặc xe máy; biến 'nhiệt độ' lại có miền số. Phải biết biến được định nghĩa thế nào trước khi chọn mô tả miền giá trị.",
       en: "The question does not identify the variable, its domain, or the representation being used. D could fit a particular possible-world model, but the supplied question alone does not establish it. Practical example: a commute-mode variable might take walking, bus, or motorbike as values, whereas temperature has a numerical domain. The variable must be defined before its possible values can be characterized."
@@ -695,7 +695,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 157,
     prompt: "Different learning methods does not include?",
     options: ["Memorization", "Analogy", "Deduction", "Introduction"],
-    sourceKey: "D", topic: "models", type: "review", answers: [], status: "conditional",
+    sourceKey: "D", topic: "models", type: "single", answers: [3], status: "conditional",
     explanation: {
       vi: "Nếu đọc nguyên văn, Introduction không phải tên phương pháp học trong danh sách thuật ngữ thường gặp. Tuy nhiên nó có thể là lỗi chép của induction, vốn là một phương pháp học, nên chưa đủ cơ sở ép chấm D. Ví dụ thực tế: học tuyến xe buýt có thể bằng ghi nhớ số tuyến, so sánh với tuyến quen, suy ra từ quy tắc hoặc quy nạp từ nhiều chuyến đi; nếu Introduction định chỉ induction thì danh sách không còn cùng một đáp án loại trừ.",
       en: "Read literally, Introduction is not a usual learning-method label in this list. It may, however, be a transcription error for induction, which is a learning method, so D should not be forced without clarification. Practical example: one can learn bus routes by memorizing numbers, comparing familiar routes, applying rules, or inducing patterns from trips; if Introduction means induction, the intended exclusion changes."
@@ -774,7 +774,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 160,
     prompt: "How does the Statistical Approach work?",
     options: ["It uses statistical methods to resolve some of the difficulties in symbolic approach. It does this by harnessing various mathematical techniques and often using large text corpora to develop approximately generalized models of linguistic phenomena based on actual examples.", "It performs extensive analysis of linguistic phenomena through explicit representation of facts about language and well-understood knowledge representation schemas and associated algorithms.", "It harnesses various mathematical techniques and often uses large text corpora to develop approximately generalized models of linguistic phenomena based on actual examples.", "All of the others"],
-    sourceKey: "A", topic: "models", type: "review", answers: [], status: "conditional",
+    sourceKey: "A", topic: "models", type: "single", answers: [0], status: "conditional",
     explanation: {
       vi: "A và C đều mô tả việc học mô hình ngôn ngữ từ ví dụ bằng kỹ thuật toán học và ngữ liệu, vì nội dung C đã nằm trong A. B mô tả cách tiếp cận ký hiệu, nên D không phù hợp và câu chọn một đáp án không thể loại C một cách công bằng. Ví dụ thực tế: bộ lọc thư rác học từ nhiều email đã quan sát để ước lượng mẫu từ đáng ngờ; quá trình này khớp cả mô tả dài ở A lẫn phần mô tả ngữ liệu ở C, khác với việc chỉ viết tay luật chặn từ.",
       en: "A and C both describe developing language models from examples with mathematical techniques and corpora, because C is contained within A. B describes a symbolic approach, so D does not fit and a single-answer question cannot fairly reject C. Practical example: a spam filter learns suspicious word patterns from observed emails; this matches both A's longer description and C's corpus-based description, unlike relying solely on hand-written blocking rules."
@@ -907,7 +907,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 165,
     prompt: "Which of the following is not true input for the LP?",
     options: ["Image", "Text", "Types input", "Speech"],
-    sourceKey: "A", topic: "foundations", type: "review", answers: [], status: "conditional",
+    sourceKey: "A", topic: "foundations", type: "single", answers: [0], status: "conditional",
     explanation: {
       vi: "Nếu chỉ xét một pipeline ngôn ngữ văn bản hoặc tiếng nói truyền thống, ảnh có thể không phải đầu vào trực tiếp được giáo trình dự kiến. Tuy nhiên ảnh chứa chữ qua OCR và hệ thống ngôn ngữ đa phương thức vẫn có thể cung cấp đầu vào, nên không thể khẳng định A luôn là đầu vào không hợp lệ. Ví dụ thực tế: ứng dụng dịch biển hiệu có thể nhận ảnh chụp rồi OCR lấy chữ, trong khi ứng dụng dịch tin nhắn chỉ nhận văn bản gõ; câu trả lời phụ thuộc việc đang xét đầu vào toàn hệ thống hay riêng mô-đun xử lý văn bản.",
       en: "For a traditional text-or-speech language pipeline, an image may be outside the directly intended input types. However, text-bearing images through OCR and multimodal language systems can provide inputs, so A cannot universally be declared invalid. Practical example: a sign-translation app accepts a photo and extracts text with OCR, whereas a message translator accepts typed text; the answer depends on whether input means the whole system's input or only the text-processing module's input."
@@ -988,7 +988,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 168,
     prompt: "Input layer ved sim unped per rature), one or more hiddenlayers and a output layer (w. one output per target",
     options: ["What needs to be chosen?", "Feedforeword network", "Neural network", "Recurrent network"],
-    sourceKey: "C", topic: "models", type: "review", answers: [], status: "incomplete",
+    sourceKey: "C", topic: "models", type: "single", answers: [2], status: "conditional",
     explanation: {
       vi: "Mảnh câu về lớp đầu vào, lớp ẩn và lớp đầu ra phù hợp với mô tả chung của mạng nơ-ron. Nó cũng phù hợp với mạng truyền thẳng ở B, trong khi phần đề bị hỏng không cung cấp tiêu chí phân biệt B và C. Ví dụ thực tế: mạng dự đoán tiền điện từ số giờ bật điều hòa có thể nhận các đặc trưng ở lớp vào, xử lý ở lớp ẩn và xuất một số tiền; mô tả này vừa gọi được là neural network vừa có thể là feedforward network nếu không có kết nối hồi quy.",
       en: "The fragment about input, hidden, and output layers fits a general neural-network description. It also fits the feedforward network in B, and the damaged prompt provides no criterion that distinguishes B from C. Practical example: a network predicting an electricity bill can take air-conditioner usage features, process hidden layers, and output a cost; it is both a neural network and potentially a feedforward network if it has no recurrent connections."
@@ -1017,7 +1017,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 169,
     prompt: "In add-k smoothing method, for a small k value, what would be perplexity?",
     options: ["High perplexity", "Zero perplexity", "Low perplexity", "Perplexity is not disturbed"],
-    sourceKey: "A", topic: "probability", type: "review", answers: [], status: "conditional",
+    sourceKey: "A", topic: "probability", type: "single", answers: [0], status: "conditional",
     explanation: {
       vi: "Ảnh hưởng của k đến perplexity phụ thuộc số đếm, kích thước từ vựng, cách xử lý OOV và phân bố dữ liệu đánh giá. k nhỏ có thể làm xác suất sự kiện chưa thấy rất thấp nhưng không đảm bảo perplexity luôn cao, nên cần chọn k bằng tập xác thực. Ví dụ thực tế: bộ gợi ý sau 'uống' đã thấy 'trà' 99 trong 100 lần, với V = 10 và k = 0,01 thì P(trà | uống) xấp xỉ 0,989, còn một từ trong từ vựng chưa đi sau 'uống' có xác suất khoảng 0,0001. Tập kiểm tra chủ yếu dùng 'trà' hay từ hiếm sẽ cho perplexity rất khác nhau.",
       en: "The effect of k on perplexity depends on counts, vocabulary size, OOV handling, and the evaluation distribution. A small k can assign very low probability to unseen events but does not guarantee high perplexity, so k should be selected with validation data. Practical example: after drink, a predictor has seen tea 99 times out of 100; with V = 10 and k = 0.01, P(tea | drink) is about 0.989, while an in-vocabulary word never seen after drink gets about 0.0001. A test set dominated by tea versus rare continuations yields very different perplexities."
@@ -1071,7 +1071,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 171,
     prompt: "For HMM Model, with N hidden states, V observable states, what is the dimension of State Transition Probability Matrix",
     options: ["N×V", "N×1", "N*N", "1 For HMM Model, with N hidden states, V observable states, what is the dimension of Emission Probability *N"],
-    sourceKey: "C", topic: "models", type: "review", answers: [], status: "incomplete",
+    sourceKey: "C", topic: "models", type: "single", answers: [2], status: "conditional",
     explanation: {
       vi: "Theo ký hiệu HMM thường dùng và quy ước mỗi hàng là một trạng thái, ma trận chuyển A có kích thước N×N như lựa chọn C, còn ma trận phát B có kích thước N×V. Lựa chọn D chứa mảnh của một câu hỏi về ma trận phát, nên bản ghi bị lẫn nội dung và được để ôn tập thay vì âm thầm dựng lại đề. Ví dụ thực tế: HMM thời tiết có N = 2 trạng thái nắng/mưa và V = 3 quan sát mang ô/mặc áo mưa/không mang gì; bảng chuyển thời tiết là 2×2, bảng phát quan sát là 2×3 và phân bố trạng thái ban đầu có hai phần tử.",
       en: "In common HMM notation with states as rows, transition matrix A is N×N as in option C, while emission matrix B is N×V. Option D contains an embedded emission-matrix question fragment, so the mixed record remains for review instead of being silently reconstructed. Practical example: a weather HMM has N = 2 hidden states, sunny/rainy, and V = 3 observations, umbrella/raincoat/neither; its transition table is 2×2, emission table 2×3, and initial-state distribution has two entries."
@@ -1208,7 +1208,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 176,
     prompt: "Rule-based POS taggers doesnt possess which of the following properties",
     options: ["The rules in Rule-based POS tagging are built auto", "These taggers are knowledge-driven taggers", "These taggers are consist of many hand written rules", "The information is coded in the form of rules."],
-    sourceKey: "A", topic: "models", type: "review", answers: [], status: "conditional",
+    sourceKey: "A", topic: "models", type: "single", answers: [0], status: "conditional",
     explanation: {
       vi: "A chỉ là đáp án dự kiến khi 'rule-based' được giới hạn ở bộ gán nhãn có luật viết tay theo cách trình bày truyền thống. Các bộ gán nhãn dựa trên biến đổi như Brill có thể học luật tự động, nên A không phải thuộc tính luôn sai của toàn bộ nhóm này. Ví dụ thực tế: để gán can là danh từ trong 'the can rusted', chuyên gia có thể viết luật đổi nhãn sau the; bộ học biến đổi cũng có thể học một luật ngữ cảnh tương tự từ lỗi trên dữ liệu gán nhãn. Cùng hình thức luật không đồng nghĩa cùng cách tạo luật.",
       en: "A is intended only if 'rule-based' is restricted to traditional hand-written-rule taggers. Transformation-based taggers such as Brill can learn rules automatically, so A is not universally false for the entire category. Practical example: to tag can as a noun in 'the can rusted', an expert can write a rule changing a tag after the; a transformation learner can also learn a similar context rule from errors on annotated data. Sharing a rule format does not imply the same rule-generation process."
@@ -1428,7 +1428,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 184,
     prompt: "Which of the following instances the regular expression Ib(one|two|three)lb* can recognize?",
     options: ["\"one\"", "\"onetwo\"", "'TWO\"", "\"Onetwothree\""],
-    sourceKey: "A", topic: "preprocessing", type: "review", answers: [], status: "incomplete",
+    sourceKey: "A", topic: "preprocessing", type: "single", answers: [0], status: "conditional",
     explanation: {
       vi: "Biểu thức nguyên văn Ib(one|two|three)lb* hợp lệ về cú pháp nhưng yêu cầu các chữ I, b, l thực sự, nên không khớp lựa chọn nào đã cho. Chỉ khi giả định lỗi OCR và thay bằng \\b(?:one|two|three)\\b thì 'one' mới là đáp án dự kiến; đó là giả định sửa đề chứ không phải mẫu gốc. Ví dụ thực tế: khi lọc tin nhắn đặt vé, mẫu giả định đã sửa có thể tìm one trong 'one ticket', còn mẫu nguyên văn lại tìm chuỗi như 'Ibonel'. Cần phân biệt chữ l với ký hiệu ranh giới từ \\b trước khi đánh giá kết quả.",
       en: "The literal expression Ib(one|two|three)lb* is syntactically valid but requires actual I, b, and l characters, so none of the supplied choices matches. Only an assumed OCR repair to \\b(?:one|two|three)\\b makes 'one' the intended answer; that is a repair assumption rather than the original pattern. Practical example: when filtering booking messages, the hypothetically repaired pattern can find one in 'one ticket', whereas the literal pattern looks for strings such as 'Ibonel'. The letter l must be distinguished from the word-boundary notation \\b before judging matches."
@@ -1619,7 +1619,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 191,
     prompt: "Which of the following is not a learning approach for QA system",
     options: ["Unsupervised approach", "Supervised approach", "Knowledge based approach", "Sense disambiguation approach"],
-    sourceKey: "D", topic: "applications", type: "review", answers: [], status: "conditional",
+    sourceKey: "D", topic: "applications", type: "single", answers: [3], status: "conditional",
     explanation: {
       vi: "D có vẻ là đáp án giáo trình dự kiến vì phân giải nghĩa từ thường là một tác vụ thành phần chứ không phải một họ phương pháp học tổng quát. Tuy nhiên cách tiếp cận dựa trên tri thức ở C cũng không nhất thiết là một phương pháp học, nên từ 'learning' khiến phân loại này không có đáp án duy nhất chắc chắn. Ví dụ thực tế: hệ hỏi đáp giờ mở cửa có thể học từ cặp hỏi-đáp đã gán nhãn hoặc tra cơ sở tri thức của cửa hàng; bước phân biệt bank là ngân hàng hay bờ sông có thể hỗ trợ hiểu câu hỏi, nhưng không tự xác định hệ học theo kiểu nào.",
       en: "D appears to be the intended course answer because word-sense disambiguation is usually a component task rather than a general learning paradigm. However, the knowledge-based approach in C is not necessarily a learning method either, so the word 'learning' prevents a securely unique answer. Practical example: a shop-hours QA system may learn from labeled question-answer pairs or query a store knowledge base; distinguishing the financial and river senses of bank can support question interpretation without specifying the system's learning paradigm."
@@ -1673,7 +1673,7 @@ window.NLP_QUIZ_PARTS=window.NLP_QUIZ_PARTS||[];window.NLP_QUIZ_PARTS.push({star
     id: 193,
     prompt: "History of Natural Language Processing does not include",
     options: ["Automata Theory", "Compression Algorithms", "CFG by Chomsky", "Predicate and First Order Logic"],
-    sourceKey: "B", topic: "foundations", type: "review", answers: [], status: "conditional",
+    sourceKey: "B", topic: "foundations", type: "single", answers: [1], status: "conditional",
     explanation: {
       vi: "Một bài giảng lịch sử cụ thể có thể liệt kê automata, CFG và logic mà không đưa thuật toán nén vào danh sách. Tuy nhiên nén dữ liệu có liên hệ với lý thuyết thông tin và mô hình ngôn ngữ, nên không thể loại B khỏi toàn bộ lịch sử NLP nếu thiếu phạm vi tài liệu lớp. Ví dụ thực tế: khi nén kho tin nhắn, một bộ mã dựa trên xác suất có thể dùng mã ngắn cho những từ hoặc chuỗi thường gặp; việc dự đoán tốt chuỗi ngôn ngữ vì thế có liên hệ với hiệu quả nén, dù giáo trình nhập môn có thể không dành một mục lịch sử riêng cho nó.",
       en: "A particular history lecture may list automata, CFGs, and logic while omitting compression algorithms. Compression is nevertheless connected to information theory and language modeling, so B cannot be excluded from all NLP history without the course's scope. Practical example: when compressing message archives, a probability-based code can assign shorter codes to frequent words or sequences; effective language prediction is therefore linked to compression efficiency, even if an introductory lecture gives compression no separate historical section."

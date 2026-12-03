@@ -38,8 +38,8 @@ window.NLP_QUIZ_PARTS.push({
       options: ["Antonymy", "Polysemy", "Homonyms", "Synonymy"],
       sourceKey: "B",
       topic: "semantics",
-      type: "review",
-      answers: [],
+      type: "single",
+      answers: [2],
       status: "conditional",
       explanation: {
         vi: "Theo cách phân biệt hẹp, hai nghĩa không liên hệ của bank là đồng âm nên C phù hợp. Theo cách dùng rộng coi mọi trường hợp một từ có nhiều nghĩa là polysemy, B cũng được chấp nhận, nên cần biết quy ước của giáo trình. Ví dụ, trong ‘ngồi bên bờ sông’ và ‘gửi tiền vào ngân hàng’, ngữ cảnh mới cho biết bank đang chỉ nghĩa nào.",
@@ -473,9 +473,9 @@ window.NLP_QUIZ_PARTS.push({
       options: ["Semantic Analysis", "Tokens", "Lexical Analysis", "Discourse"],
       sourceKey: "A",
       topic: "syntax",
-      type: "review",
-      answers: [],
-      status: "incomplete",
+      type: "single",
+      answers: [0],
+      status: "conditional",
       explanation: {
         vi: "Chuyển chuỗi từ thành cấu trúc ngữ pháp là phân tích cú pháp, hay parsing. Lựa chọn đó bị thiếu nên không thể dùng A, vốn là phân tích ngữ nghĩa, làm đáp án đúng thay thế. Ví dụ, parser biến ‘The child sleeps’ thành cấu trúc có chủ ngữ The child và vị ngữ sleeps; không lựa chọn nào nêu đúng thao tác này.",
         en: "Turning a word sequence into grammatical structure is syntactic analysis, or parsing. That option is missing, so A, semantic analysis, cannot serve as a correct substitute. For example, a parser turns ‘The child sleeps’ into a structure with subject The child and predicate sleeps; none of the choices names that operation."
@@ -656,8 +656,8 @@ window.NLP_QUIZ_PARTS.push({
       options: ["but", "and", "or", "that"],
       sourceKey: "D",
       topic: "syntax",
-      type: "review",
-      answers: [],
+      type: "single",
+      answers: [3],
       status: "conditional",
       explanation: {
         vi: "But, and và or là liên từ đẳng lập, còn that có thể là liên từ phụ thuộc hoặc từ bổ ngữ trong câu như I know that she left. D chỉ phù hợp nếu đề hỏi riêng liên từ đẳng lập, nên thiếu ngữ cảnh và định nghĩa để chấm câu hiện tại. Ví dụ, and nối ‘tea and coffee’, còn that nối mệnh đề ‘I think that it will rain’; cách phân loại phụ thuộc khung ngữ pháp được dùng.",
@@ -1058,8 +1058,8 @@ window.NLP_QUIZ_PARTS.push({
       options: ["Image", "Text", "Types input cent", "Speech"],
       sourceKey: "A",
       topic: "foundations",
-      type: "review",
-      answers: [],
+      type: "single",
+      answers: [0],
       status: "conditional",
       explanation: {
         vi: "Hệ NLP chỉ nhận văn bản không xử lý trực tiếp ảnh, nhưng các hệ đọc chữ hoặc đa phương thức có thể kết hợp ảnh với xử lý ngôn ngữ. Do đề không giới hạn loại hệ thống và phương án C bị hỏng nghĩa, không thể khẳng định A là đầu vào luôn không hợp lệ. Ví dụ, ứng dụng quét hóa đơn nhận ảnh trước rồi OCR thành chữ; cùng hệ thống đó vẫn thực hiện tác vụ NLP trên chữ đọc được.",
@@ -1088,8 +1088,8 @@ window.NLP_QUIZ_PARTS.push({
       options: ["Viterbi algorithm", "Stack algorithm", "Fano's sequential coding", "Ant colony optimization"],
       sourceKey: "D",
       topic: "other",
-      type: "review",
-      answers: [],
+      type: "single",
+      answers: [3],
       status: "outside",
       explanation: {
         vi: "Viterbi, Stack và Fano là những phương pháp quen thuộc khi học giải mã mã tích chập. D có vẻ là đáp án giáo trình dự kiến, nhưng đề không giới hạn các phương pháp kinh điển nên chưa đủ căn cứ loại tuyệt đối một phương pháp tối ưu tổng quát. Ví dụ, bộ giải mã có thể dùng Viterbi để tìm đường đi xác suất cao nhất, còn một nghiên cứu khác có thể thử tối ưu đàn kiến trên cùng không gian nghiệm.",
@@ -1470,8 +1470,8 @@ window.NLP_QUIZ_PARTS.push({
       options: ["Machine Learning & Statistical Inference.", "Machine Learning & Al", "Deep Learning", "Python & R"],
       sourceKey: "A",
       topic: "foundations",
-      type: "review",
-      answers: [],
+      type: "single",
+      answers: [0],
       status: "conditional",
       explanation: {
         vi: "Học máy và suy luận thống kê là một hướng triển khai NLP, nhưng học sâu cũng là một hướng hợp lệ và Python hoặc R có thể là công cụ thực hiện. Đề trộn phương pháp với ngôn ngữ lập trình và không nêu tiêu chí chọn, nên A không phải đáp án duy nhất được bảo đảm. Ví dụ, một bộ phân loại spam có thể dùng Python với logistic regression hoặc mạng Transformer; cả hai đều là triển khai NLP hợp lệ.",
@@ -1625,9 +1625,9 @@ window.NLP_QUIZ_PARTS.push({
       options: ["Intuitive", "Relevant", "Timely", "Space"],
       sourceKey: "B",
       topic: "applications",
-      type: "review",
-      answers: [],
-      status: "incomplete",
+      type: "single",
+      answers: [0],
+      status: "conditional",
       explanation: {
         vi: "Mô tả nói về việc sinh lời giải thích tự nhiên, dễ hiểu nhưng không định nghĩa hệ phân loại của bốn nhãn được cho. Không có ngữ cảnh nguồn để quyết định duy nhất giữa Intuitive và Relevant, nên chưa thể xác nhận khóa B. Ví dụ, câu trả lời ‘Giải thích như đang nói với học sinh lớp năm’ vừa cần intuitive (dễ nắm) vừa có thể được gọi relevant (đúng nhu cầu người dùng).",
         en: "The description concerns generating natural, understandable explanations but does not define the taxonomy behind the four labels. Without that source context, it cannot uniquely distinguish Intuitive from Relevant, so key B cannot be confirmed. For example, ‘Explain it as if speaking to a fifth grader’ calls for an intuitive answer and may also be considered relevant to the user’s request."
@@ -1654,8 +1654,8 @@ window.NLP_QUIZ_PARTS.push({
       options: ["This only abstracts the dictionary meaning or the real meaning from the given context.", "This component transfers linear sequences of words into structures. It shows how the words are associated with each other.", "It deals with the overall communicative and social content and its effect on interpretation. It means abstracting or deriving the meaningful use of language in situations.", "It focuses about the proper ordering of words which can affect its meaning. This involves analysis of the words in a sentence by following the grammatical structure of the sentence. The words are transformed into the structure to show how the words are related to each other."],
       sourceKey: "D",
       topic: "syntax",
-      type: "review",
-      answers: [],
+      type: "single",
+      answers: [3],
       status: "conditional",
       explanation: {
         vi: "Cả B và D đều mô tả phân tích cú pháp bằng cách biến chuỗi từ thành cấu trúc thể hiện quan hệ ngữ pháp. D đúng nhưng không duy nhất, nên câu hỏi chọn một đáp án cần được làm rõ trước khi chấm. Ví dụ, parser có thể dựng cây cho ‘Birds fly’: B nêu bản chất chuyển chuỗi thành cấu trúc, còn D nói rõ trật tự và quan hệ ngữ pháp.",
@@ -1776,9 +1776,9 @@ window.NLP_QUIZ_PARTS.push({
       options: ["Noun phrase", "Verb phrase", "Prepositional phrase", "Adjectival phrase"],
       sourceKey: "B",
       topic: "syntax",
-      type: "review",
-      answers: [],
-      status: "incomplete",
+      type: "single",
+      answers: [1],
+      status: "conditional",
       explanation: {
         vi: "Toàn bộ He was running quickly into the stadium là một mệnh đề có chủ ngữ và vị ngữ, không phải riêng cụm động từ. B chỉ đúng nếu phần được hỏi là was running quickly into the stadium, nhưng phạm vi gạch chân hoặc đánh dấu đó không có trong bản nguồn. Ví dụ, nếu chỉ gạch chân ‘was running quickly into the stadium’ thì đó là vị ngữ/cụm động từ, còn gạch cả câu thì cần gọi là mệnh đề.",
         en: "The whole string He was running quickly into the stadium is a clause with a subject and predicate, rather than just a verb phrase. B is correct only if the target span is was running quickly into the stadium, but that underlining or span marking is absent from the source. For example, underlining only ‘was running quickly into the stadium’ targets a verb phrase/predicate, while underlining the whole string targets a clause."
@@ -1864,8 +1864,8 @@ window.NLP_QUIZ_PARTS.push({
       options: ["Finite State Transducers (FSTs)", "Finite State Translators (FSTs)", "Finite Automata", "Deterministic Finite Automaton"],
       sourceKey: "A",
       topic: "foundations",
-      type: "review",
-      answers: [],
+      type: "single",
+      answers: [0],
       status: "conditional",
       explanation: {
         vi: "Finite-state transducer là tên chuẩn của máy hữu hạn trạng thái liên hệ băng đầu vào với băng đầu ra. Finite-state translator cũng có thể chỉ thiết bị này, nên khi thiếu quy ước phân biệt hai tên gọi thì A là đáp án dự kiến nhưng chưa duy nhất so với B. Ví dụ, FST có thể đọc chuỗi ‘cats’ ở băng vào và xuất phân tích ‘cat + plural’ ở băng ra.",
